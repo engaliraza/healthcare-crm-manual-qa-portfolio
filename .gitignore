@@ -16,7 +16,7 @@ Thumbs.db
 # Playwright working files (curated results are kept in qa/results and evidence)
 test-results/
 playwright-report/
-qa/automation/.tmp/
+/.qa-tmp/
 # Never part of the public repository
 private*/
 *interview*/

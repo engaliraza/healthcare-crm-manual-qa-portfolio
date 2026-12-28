@@ -1,0 +1,50 @@
+// Joins requirements, test cases, execution records and defects. Every document and the workbook read from here,
+// so all published figures come from the same records.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import * as R from '../qa/data/requirements.mjs';
+import { TEST_CASES, SCENARIOS, REGRESSION_SETS } from '../qa/data/test-cases.mjs';
+import { DEFECTS, FINDINGS_NOT_DEFECTS } from '../qa/data/defects.mjs';
+import { SESSIONS } from '../qa/data/exploratory.mjs';
+import { RUNS } from '../qa/data/runs.mjs';
+
+export const ROOT = resolve(import.meta.dirname, '..');
+const read = (p) => JSON.parse(readFileSync(resolve(ROOT, p), 'utf8'));
+export const EVIDENCE = existsSync(resolve(ROOT, 'evidence/index.json')) ? read('evidence/index.json') : [];
+
+export const runs = RUNS.map((meta) => ({ ...meta, ...read(`qa/results/${meta.id}.json`), id: meta.id, title: meta.title }));
+const known = new Set(readdirSync(resolve(ROOT, 'qa/results')).filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', '')));
+for (const k of known) if (!RUNS.some((r) => r.id === k)) throw new Error(`Run ${k} is not listed in runs.mjs`);
+
+/** What was observed, plus the difference if there was one. */
+export const actualText = (r) => [...r.actual, ...(r.stopped ? [`Execution stopped here. ${r.stopped}`] : [])].join('\n');
+export const methodOf = (c, r) => (!r ? 'Not executed' : c.id === 'REG-02' ? 'Result of member cases' : 'Automated browser execution');
+export const evidenceFor = (caseId, runId) => EVIDENCE.filter((e) => e.case === caseId && (!runId || e.run === runId));
+const FINAL = RUNS.at(-1).id;
+export const finalRun = runs.at(-1);
+
+let n = 0;
+export const executions = runs.flatMap((run) => run.records.map((r) => {
+  const c = TEST_CASES.find((x) => x.id === r.id);
+  const defects = DEFECTS.filter((d) => d.failedIn.some((f) => f.run === run.id && f.cases.includes(r.id)));
+  return { no: `EX-${String(++n).padStart(4, '0')}`, run: run.id, phase: run.phase, case: r.id, module: c.module, build: r.build, browser: r.browser, method: methodOf(c, r), status: r.status, actual: actualText(r), difference: r.differences.join('\n') || r.stopped, date: r.startedAt.slice(0, 10), time: r.startedAt.slice(11, 16), seconds: Math.round(r.durationMs / 100) / 10, defects: defects.map((d) => d.id), evidence: evidenceFor(r.id, run.id).map((e) => e.id) };
+}));
+export const cases = TEST_CASES.map((c) => {
+  const last = executions.filter((e) => e.case === c.id && e.run === FINAL).at(-1);
+  const defects = DEFECTS.filter((d) => d.failedIn.some((f) => f.cases.includes(c.id)));
+  const retested = defects.length ? (last?.status === 'Passed' ? 'Passed' : last?.status ?? 'Not executed') : 'Not needed';
+  return { ...c, scenarioName: SCENARIOS[c.scenario], last, status: last?.status ?? 'Not executed', defects: defects.map((d) => d.id), retest: retested, evidence: evidenceFor(c.id).map((e) => e.id) };
+});
+export const count = (list, key, value) => list.filter((x) => x[key] === value).length;
+export const stats = (() => {
+  const s = { total: cases.length, passed: count(cases, 'status', 'Passed'), failed: count(cases, 'status', 'Failed'), blocked: count(cases, 'status', 'Blocked'), notExecuted: count(cases, 'status', 'Not executed') };
+  s.executed = s.passed + s.failed; s.passRate = s.passed / s.executed; s.executionRate = s.executed / s.total;
+  s.requirements = R.REQUIREMENTS.length;
+  s.covered = R.REQUIREMENTS.filter((r) => cases.some((c) => c.reqs.includes(r.id))).length;
+  s.verified = R.REQUIREMENTS.filter((r) => { const m = cases.filter((c) => c.reqs.includes(r.id)); return m.some((c) => c.status === 'Passed') && !m.some((c) => c.status === 'Failed'); }).length;
+  s.natural = DEFECTS.filter((d) => d.kind === 'Natural'); s.controlled = DEFECTS.filter((d) => d.kind === 'Controlled');
+  s.open = DEFECTS.filter((d) => !d.status.startsWith('Closed')).length;
+  s.executions = executions.length;
+  return s;
+})();
+export { R, TEST_CASES, SCENARIOS, REGRESSION_SETS, DEFECTS, FINDINGS_NOT_DEFECTS, SESSIONS, RUNS };

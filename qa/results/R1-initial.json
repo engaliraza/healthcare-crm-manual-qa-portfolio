@@ -1,0 +1,2636 @@
+{
+ "run": "R1-initial",
+ "title": "First execution of the initial build",
+ "date": "2026-12-28",
+ "environment": "Windows 11, Node.js server on this computer, browser window 1280 x 860, browser time zone Asia/Karachi",
+ "records": [
+  {
+   "id": "AUT-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Intake Coordinator: heading and role: Dashboard, Intake Coordinator",
+    "Intake Coordinator: menu: [Dashboard, Patients, Referrals, Schedule, Insurance, Reports]",
+    "Admissions Manager: heading and role: Dashboard, Admissions Manager",
+    "Admissions Manager: menu: [Dashboard, Patients, Referrals, Approvals, Schedule, Insurance, Reports]",
+    "Clinician: heading and role: Dashboard, Clinician",
+    "Clinician: menu: [Dashboard, Patients, Referrals, Schedule]",
+    "Billing User: heading and role: Dashboard, Billing User",
+    "Billing User: menu: [Dashboard, Patients, Referrals, Insurance, Reports]",
+    "Records Viewer: heading and role: Dashboard, Records Viewer",
+    "Records Viewer: menu: [Dashboard, Patients, Referrals, Schedule, Reports]",
+    "System Administrator: heading and role: Dashboard, System Administrator",
+    "System Administrator: menu: [Dashboard, Users, Audit log]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "AUT-01-1.png",
+     "caption": "Dashboard after login as Intake Coordinator"
+    }
+   ],
+   "startedAt": "2026-12-28T23:25:04.794Z",
+   "durationMs": 7100
+  },
+  {
+   "id": "AUT-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Message for a wrong password: The username or password is not correct.",
+    "Message for an unknown username: The username or password is not correct.",
+    "Message for empty fields: Enter your username and password.",
+    "Request with this browser session: 401"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "AUT-02-1.png",
+     "caption": "Message after a wrong password"
+    }
+   ],
+   "startedAt": "2026-12-28T23:25:12.045Z",
+   "durationMs": 1736
+  },
+  {
+   "id": "AUT-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Attempts 1 to 4: The username or password is not correct.",
+    "Attempt 5: Too many failed attempts. Try again in a few minutes.",
+    "Correct password directly afterwards: Too many failed attempts. Try again in a few minutes."
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "AUT-03-1.png",
+     "caption": "Account locked after five failures"
+    }
+   ],
+   "startedAt": "2026-12-28T23:25:13.829Z",
+   "durationMs": 3325
+  },
+  {
+   "id": "AUT-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Round 1, message after the fourth failure: The username or password is not correct.",
+    "Round 1: correct password accepted, dashboard shown",
+    "Round 2, message after the fourth failure: The username or password is not correct.",
+    "Round 2: correct password accepted, dashboard shown"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:17.204Z",
+   "durationMs": 4913
+  },
+  {
+   "id": "AUT-05",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Page after logout: Log in",
+    "Page after Back: Log in",
+    "Patient name visible after Back: false",
+    "Page at the direct address: Log in",
+    "Request with the old session: 401 session_ended"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:22.167Z",
+   "durationMs": 1850
+  },
+  {
+   "id": "AUT-06",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Dialog after saving: Your session has ended",
+    "Values in the form after login: [Session, Keeper, 1990-05-05, 202-555-0170]"
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /patients/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [
+    {
+     "file": "AUT-06-1.png",
+     "caption": "Login dialog above the form after a timeout"
+    }
+   ],
+   "startedAt": "2026-12-28T23:25:24.077Z",
+   "durationMs": 16068
+  },
+  {
+   "id": "AUT-07",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Answers at 2-second intervals with a 3-second limit (8 seconds in total): [200, 200, 200, 200]",
+    "Screen after 8 seconds: Referrals"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:46.972Z",
+   "durationMs": 10712
+  },
+  {
+   "id": "AUT-08",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Screen after login as Billing User: You do not have access",
+    "Address: /patients/new",
+    "Dialogs still open: 0",
+    "Menu: [Dashboard, Patients, Referrals, Insurance, Reports]"
+   ],
+   "differences": [
+    "Screen after login as Billing User: observed You do not have access, required Dashboard",
+    "Address: observed /patients/new, required /"
+   ],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "AUT-08-1.png",
+     "caption": "Screen after a different user logged in"
+    }
+   ],
+   "startedAt": "2026-12-28T23:25:57.765Z",
+   "durationMs": 7055
+  },
+  {
+   "id": "AUT-09",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Login of the inactive account: The username or password is not correct.",
+    "Caspian Reedley: account state \"Inactive\"",
+    "Open session of Caspian after the next action: Your session has ended",
+    "Referral rows shown: 0",
+    "After activation the login succeeds"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:10.754Z",
+   "durationMs": 2944
+  },
+  {
+   "id": "DSH-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Intake Coordinator: figures, compared with their lists: [Pending approval 7, Approved, not booked 5, Scheduled 7, Admitted 5]",
+    "Admissions Manager: figures, compared with their lists: [Pending approval 7, Approved, not booked 5, Scheduled 7, Admitted 5]",
+    "Clinician: figures, compared with their lists: [Pending approval 7, Approved, not booked 5, Scheduled 7, Admitted 5]",
+    "Billing User: figures, compared with their lists: [Policies: pending 8, Policies: verified 11, Policies: not eligible 1, Policies: expired 2]",
+    "Records Viewer: figures, compared with their lists: [Pending approval 6, Approved, not booked 4, Scheduled 7, Admitted 3]",
+    "System Administrator: figures, compared with their lists: [Active users 8, Inactive users 1, Audit entries today 6]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "DSH-01-1.png",
+     "caption": "Dashboard of the Admissions Manager"
+    }
+   ],
+   "startedAt": "2026-12-28T23:25:18.252Z",
+   "durationMs": 9734
+  },
+  {
+   "id": "DSH-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Panel: O'Thornby, Maeve REF-1025 · Intensive Outpatient Urgent 7 days waiting / Winterbourne, Tabitha REF-1026 · Residential Programme 6 days waiting / Larkspur, Odette REF-1027 · Residential Programme 5 days waiting / Millbrook, Seraphina REF-1028 · Partial Day Programme 4 days waiting / Silverbrook, Evander REF-1029 · Outpatient Assessment 3 days waiting",
+    "First entry: [true, true]",
+    "Days waiting: 7, 6, 5, 4, 3"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:28.191Z",
+   "durationMs": 833
+  },
+  {
+   "id": "DSH-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Panel: [Duskwell, Frost-Vale, Hazelgrove, Quillfeather, Wynterset, Nightjar]",
+    "Panel after the cancellation of REF-1016: [Duskwell, Frost-Vale, Hazelgrove, Quillfeather, Nightjar]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:29.058Z",
+   "durationMs": 1432
+  },
+  {
+   "id": "DSH-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Sum of bars, stated total, list total: [32, 32, 32]",
+    "Change of Pending approval, Approved, total: [-1, 1, 0]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:30.542Z",
+   "durationMs": 1540
+  },
+  {
+   "id": "DSH-05",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Clinician: task count and list: [5, 5]",
+    "Referrals without a note: REF-1026, REF-1028, REF-1029, REF-1030, REF-1031",
+    "Clinician: tasks afterwards: Your tasks Nothing needs your action right now.",
+    "Manager: task count, list, own referral included: [6, 6, false]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:32.141Z",
+   "durationMs": 3460
+  },
+  {
+   "id": "PAT-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Form: New patient"
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /patients/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:32.442Z",
+   "durationMs": 10198
+  },
+  {
+   "id": "PAT-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Without first name: First name is required.",
+    "Without last name: Last name is required.",
+    "Without date of birth: Date of birth is required.",
+    "Without contact phone: Contact phone is required.",
+    "Fields marked on the empty form: [First name, Last name, Date of birth, Contact phone]",
+    "Direct request without phone: 422",
+    "Patients added: 0"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "PAT-02-1.png",
+     "caption": "Save without a contact phone"
+    },
+    {
+     "file": "PAT-02-2.png",
+     "caption": "Validation messages on the empty patient form"
+    }
+   ],
+   "startedAt": "2026-12-28T23:27:45.624Z",
+   "durationMs": 4689
+  },
+  {
+   "id": "PAT-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /patients/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:50.373Z",
+   "durationMs": 9898
+  },
+  {
+   "id": "PAT-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /patients/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:02.663Z",
+   "durationMs": 9943
+  },
+  {
+   "id": "PAT-05",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Empty phone: Contact phone is required."
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /patients/WF-10001/edit. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:16.631Z",
+   "durationMs": 10340
+  },
+  {
+   "id": "PAT-06",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Warning: This patient may already exist",
+    "Without a reason: Reason needs at least 10 characters."
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /patients/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:29.543Z",
+   "durationMs": 10135
+  },
+  {
+   "id": "PAT-07",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "\"quill\": Quillfeather, Ines WF-10003 2 Nov 1992 (202) 555-0103 1 25 N",
+    "\"INES\": Quillfeather, Ines WF-10003 2 Nov 1992 (202) 555-0103 1 25 N",
+    "\"Ines Quillfeather\": Quillfeather, Ines WF-10003 2 Nov 1992 (202) 555-0103 1 25 N",
+    "\"  quillfeather  \": Quillfeather, Ines WF-10003 2 Nov 1992 (202) 555-0103 1 25 N",
+    "\"WF-10003\": Quillfeather, Ines WF-10003 2 Nov 1992 (202) 555-0103 1 25 N",
+    "\"555-0103\": Quillfeather, Ines WF-10003 2 Nov 1992 (202) 555-0103 1 25 N",
+    "\"zzzz\": No patient matches.",
+    "Total after clearing: 28"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "PAT-07-1.png",
+     "caption": "Empty state of the patient search"
+    }
+   ],
+   "startedAt": "2026-12-28T23:28:42.974Z",
+   "durationMs": 4016
+  },
+  {
+   "id": "PAT-08",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Restricted patients: 5",
+    "Restricted with an open referral: 5",
+    "Restricted without an open referral: 0",
+    "First row, oldest first: Stillwater, Ambrose",
+    "First row, youngest first: Merriweather, Calliope",
+    "Page: 28 patients, page 3 of 3",
+    "Rows after setting a filter on page 3: 5"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:04.877Z",
+   "durationMs": 5468
+  },
+  {
+   "id": "PAT-09",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /patients/WF-10001/edit. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:10.405Z",
+   "durationMs": 10767
+  },
+  {
+   "id": "PAT-10",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /patients/WF-10002/edit. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:29.002Z",
+   "durationMs": 10088
+  },
+  {
+   "id": "INT-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Sections of the form: [Patient, Referral]"
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [
+    {
+     "file": "INT-01-1.png",
+     "caption": "New referral with a new patient, before saving"
+    }
+   ],
+   "startedAt": "2026-12-28T23:25:45.897Z",
+   "durationMs": 11030
+  },
+  {
+   "id": "INT-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Without source type: Choose a source type.",
+    "Without referring provider: Choose the referring provider.",
+    "Without programme: Choose a programme.",
+    "Without facility: Choose a facility.",
+    "Without received date: Received date is required.",
+    "Without reason for referral: Reason for referral is required.",
+    "Without last name: Last name is required.",
+    "Without date of birth: Date of birth is required.",
+    "Without contact phone: Contact phone is required.",
+    "Direct request without a reason: 422 Reason for referral is required.",
+    "Referrals and patients named Testwell: [32, 0]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INT-02-1.png",
+     "caption": "Referral refused because of a missing phone number"
+    }
+   ],
+   "startedAt": "2026-12-28T23:26:00.949Z",
+   "durationMs": 8737
+  },
+  {
+   "id": "INT-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "2026-12-15: Date of birth cannot be in the future.",
+    "2025-02-29: Enter a real calendar date.",
+    "1906-12-13: Date of birth cannot be more than 120 years ago."
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [
+    {
+     "file": "INT-03-1.png",
+     "caption": "Date of birth in the future"
+    }
+   ],
+   "startedAt": "2026-12-28T23:26:09.753Z",
+   "durationMs": 13184
+  },
+  {
+   "id": "INT-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Warning for \"BRAM\" \"thistlewood \": Thistlewood, Bram WF-10002 · born 29 Jul 1971 Use this patient",
+    "Link: /patients/WF-10002",
+    "Warning for \"Bram  \" \"Thistlewood\": Thistlewood, Bram WF-10002 · born 29 Jul 1971 Use this patient",
+    "Link: /patients/WF-10002",
+    "Patients named Thistlewood: 1"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INT-04-1.png",
+     "caption": "Duplicate patient warning"
+    }
+   ],
+   "startedAt": "2026-12-28T23:26:30.518Z",
+   "durationMs": 2365
+  },
+  {
+   "id": "INT-05",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:33.063Z",
+   "durationMs": 10894
+  },
+  {
+   "id": "INT-06",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Chosen patient: Merriweather, Calliope WF-10017 · born 12 Sep 2003 Change patient"
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:47.262Z",
+   "durationMs": 10915
+  },
+  {
+   "id": "INT-07",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "External list: [Old Quarry Hospital, Social Work, Provider Alpha (fictional), Saltmarsh Community Clinic, Thistle Lane Counselling]",
+    "Provider after changing the source: (none)",
+    "Internal list: [Community Outreach Desk, Night Helpline, Outpatient Assessment Team]",
+    "Direct requests: wrong type, inactive provider: [422, 422]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:02.668Z",
+   "durationMs": 1626
+  },
+  {
+   "id": "INT-08",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "2026-12-15: Received date cannot be in the future.",
+    "2025-12-13: Received date cannot be more than 365 days ago."
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:04.349Z",
+   "durationMs": 13389
+  },
+  {
+   "id": "INT-09",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "9 characters: Reason for referral needs at least 10 characters.",
+    "1,001 characters: Reason for referral can have at most 1,000 characters.",
+    "12 spaces: Reason for referral is required."
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:21.624Z",
+   "durationMs": 15759
+  },
+  {
+   "id": "INT-10",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Second referral, same programme: This patient already has an open referral for Residential Programme (REF-1027)."
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [
+    {
+     "file": "INT-10-1.png",
+     "caption": "Second open referral for the same programme is refused"
+    }
+   ],
+   "startedAt": "2026-12-28T23:27:42.228Z",
+   "durationMs": 10974
+  },
+  {
+   "id": "INT-11",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/REF-1027/edit. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:58.063Z",
+   "durationMs": 9868
+  },
+  {
+   "id": "INT-12",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "The duplicate warning appears",
+    "Chosen patient: Cobblestone, Rosalind",
+    "Referral fields: [Intensive Outpatient, Family doctor recommends a residential stay.]"
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:10.482Z",
+   "durationMs": 10296
+  },
+  {
+   "id": "INT-13",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "After assignment: Dr Anselm Birchall\nChange",
+    "After the change: Odile Crane, Nurse Practitioner\nChange",
+    "Latest history entry: 14 Dec 2026, 09:00 ET Clinician assigned REF-1027, by Imogen Fairweather Clinician: Dr Anselm Birchall → Odile Crane, Nurse Practitioner",
+    "Dr Fenwick Moss offered: false",
+    "Control on the admitted referral: 0",
+    "Direct request: 409 locked"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:23.401Z",
+   "durationMs": 1919
+  },
+  {
+   "id": "INT-14",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Entry: Letter from family doctor Referral letter · received 14 Dec 2026 · logged by Imogen Fairweather",
+    "Without type and title: Choose a document type. | Title is required.",
+    "Future date: Received date cannot be in the future.",
+    "Text above the register: This register records which documents arrived. Files are not uploaded in this release.",
+    "Entries added: 1"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:25.359Z",
+   "durationMs": 2482
+  },
+  {
+   "id": "INT-15",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Note of 9 characters: Clinical note needs at least 10 characters.",
+    "Saved note: NOTE-MARKER-9001 Prefers a morning call. Linnea Marsh, 14 Dec 2026, 09:00 ET",
+    "Admissions Manager: note shown, field to write: [true, 0]",
+    "Intake Coordinator: marker on page, in data: [false, false]",
+    "Billing User: marker on page, in data: [false, false]",
+    "Records Viewer: marker on page, in data: [false, false]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INT-15-1.png",
+     "caption": "Clinical note as Clinician"
+    }
+   ],
+   "startedAt": "2026-12-28T23:28:27.877Z",
+   "durationMs": 3209
+  },
+  {
+   "id": "INT-16",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "\"REF-1014\": [REF-1014]",
+    "\"quill\": [REF-1014]",
+    "\"WF-10003\": [REF-1014]",
+    "Pending and urgent, by date: [REF-1025, REF-1031]",
+    "After reload: [REF-1025, REF-1031]",
+    "After Back: [REF-1025, REF-1031]",
+    "Filters after Back: [pending, urgent]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:31.145Z",
+   "durationMs": 3817
+  },
+  {
+   "id": "ADM-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "REF-1027 in the queue: true",
+    "Status: Approved",
+    "Decided: 14 Dec 2026, 09:00 ET, Marguerite Ashdown",
+    "Decided on: 14 Dec 2026, 09:00 ET, Marguerite Ashdown",
+    "REF-1027 in the queue after approval: false",
+    "Status for the Intake Coordinator: Approved"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-01-1.png",
+     "caption": "Approvals queue"
+    },
+    {
+     "file": "ADM-01-2.png",
+     "caption": "Approved referral with approver and time"
+    }
+   ],
+   "startedAt": "2026-12-28T23:28:35.003Z",
+   "durationMs": 1682
+  },
+  {
+   "id": "ADM-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Approve and Reject controls: [0, 0]",
+    "Approvals address: You do not have access",
+    "Direct approval request: 403: You do not have access to this action.",
+    "Status and approver: [Pending approval, null]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-02-1.png",
+     "caption": "REF-1027 as Intake Coordinator: no decision controls"
+    }
+   ],
+   "startedAt": "2026-12-28T23:28:36.725Z",
+   "durationMs": 1088
+  },
+  {
+   "id": "ADM-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Manager A: Approved",
+    "Manager B: This action is not possible while the status is \"Approved\". Marguerite Ashdown already decided it.",
+    "Status after reload: Approved",
+    "Decided: 14 Dec 2026, 09:00 ET, Marguerite Ashdown"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-03-1.png",
+     "caption": "Second decision is refused"
+    }
+   ],
+   "startedAt": "2026-12-28T23:28:37.852Z",
+   "durationMs": 1569
+  },
+  {
+   "id": "ADM-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Without a reason: Reason is required.",
+    "Status: Rejected",
+    "Shown to the Intake Coordinator: Rejected “The medication list is missing.”"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-04-1.png",
+     "caption": "Rejection without a reason is refused"
+    }
+   ],
+   "startedAt": "2026-12-28T23:28:39.466Z",
+   "durationMs": 2104
+  },
+  {
+   "id": "ADM-05",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Approve and Reject controls: [0, 0]",
+    "Explanation: You created this referral, so another Admissions Manager must decide it.",
+    "Direct requests: [own_referral, own_referral]",
+    "Status: pending",
+    "Decision by Tobias Wexcombe: Approved"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-05-1.png",
+     "caption": "Own referral: decision not offered"
+    }
+   ],
+   "startedAt": "2026-12-28T23:28:41.609Z",
+   "durationMs": 1754
+  },
+  {
+   "id": "ADM-06",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Queue: [REF-1025, REF-1026, REF-1027, REF-1028, REF-1029, REF-1030, REF-1031]",
+    "Same referrals in the filtered list: [REF-1025, REF-1026, REF-1027, REF-1028, REF-1029, REF-1030, REF-1031]",
+    "Queue without own referrals: [REF-1025, REF-1026, REF-1027, REF-1028, REF-1030, REF-1031]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:43.405Z",
+   "durationMs": 1589
+  },
+  {
+   "id": "ADM-07",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/REF-1024/edit. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:45.020Z",
+   "durationMs": 9784
+  },
+  {
+   "id": "ADM-08",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "9 characters: Reason needs at least 10 characters.",
+    "501 characters: Reason can have at most 500 characters.",
+    "10 characters: Rejected",
+    "500 characters: Rejected"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:57.028Z",
+   "durationMs": 3484
+  },
+  {
+   "id": "ADM-09",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "REF-1012, today and verified: Admitted",
+    "REF-1013, today, policy pending: refused: No verified insurance policy. Ask Billing to verify a policy, or mark the referral as self-pay.",
+    "REF-1014, later date: refused: The appointment is on Wed 16 Dec 2026. Admission is possible from that date.",
+    "Admit control on REF-1019: 0",
+    "Direct request for REF-1019: wrong_status"
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /schedule/book. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [
+    {
+     "file": "ADM-09-1.png",
+     "caption": "Admission refused without a verified policy"
+    }
+   ],
+   "startedAt": "2026-12-28T23:29:00.581Z",
+   "durationMs": 13166
+  },
+  {
+   "id": "ADM-10",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Without an outcome: Choose a discharge outcome.",
+    "Status: Discharged",
+    "History: 14 Dec 2026, 09:00 ET Discharged REF-1005, by Marguerite Ashdown Status: Admitted → Discharged “Completed programme”",
+    "Actions offered: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:29:17.466Z",
+   "durationMs": 1731
+  },
+  {
+   "id": "ADM-11",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Without a reason: Reason is required.",
+    "Status: Withdrawn",
+    "Wynterset in the week view: false"
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /schedule/book. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:29:19.246Z",
+   "durationMs": 11442
+  },
+  {
+   "id": "ADM-12",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "REF-1027 (pending): actions offered: [approve, reject, withdraw]",
+    "REF-1027: status afterwards: pending",
+    "REF-1019 (approved): actions offered: [withdraw]",
+    "REF-1019: status afterwards: approved",
+    "REF-1012 (scheduled): actions offered: [admit, withdraw]",
+    "REF-1012: status afterwards: scheduled",
+    "REF-1005 (admitted): actions offered: [discharge]",
+    "REF-1005: status afterwards: admitted",
+    "REF-1001 (discharged): actions offered: []",
+    "REF-1001: status afterwards: discharged",
+    "REF-1024 (rejected): actions offered: [resubmit, withdraw]",
+    "REF-1024: status afterwards: rejected",
+    "REF-1003 (withdrawn): actions offered: []",
+    "REF-1003: status afterwards: withdrawn",
+    "Combinations refused: 33"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-12-1.png",
+     "caption": "Actions offered for a rejected referral"
+    }
+   ],
+   "startedAt": "2026-12-28T23:29:33.598Z",
+   "durationMs": 3284
+  },
+  {
+   "id": "SCH-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Referral chosen in the form: REF-1019"
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /schedule/book. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [
+    {
+     "file": "SCH-01-1.png",
+     "caption": "Booking form before saving"
+    }
+   ],
+   "startedAt": "2026-12-28T23:29:36.928Z",
+   "durationMs": 10437
+  },
+  {
+   "id": "SCH-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Book appointment on the referral: 0",
+    "Booking form: Approval is required before booking. The status of REF-1027 is “Pending approval”.",
+    "Save button disabled: true",
+    "Direct request: 409 not_approved",
+    "Appointments of REF-1027: 0"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-02-1.png",
+     "caption": "Booking blocked before approval"
+    }
+   ],
+   "startedAt": "2026-12-28T23:29:51.226Z",
+   "durationMs": 1598
+  },
+  {
+   "id": "SCH-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /schedule/book. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:29:52.870Z",
+   "durationMs": 10514
+  },
+  {
+   "id": "SCH-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "New time: Fri 18 Dec 2026, 15:00–16:00 EST"
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /schedule/book. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:04.753Z",
+   "durationMs": 12969
+  },
+  {
+   "id": "SCH-05",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Browser time zone: Asia/Karachi",
+    "Dashboard: Quillfeather, Ines Admission Suite A, Riverside Wed 16 Dec 2026 23:30 EST",
+    "Schedule, column: Wed 16 Dec 23:30–00:30 EST Quillfeather, Ines Admission Suite A",
+    "Referral: Appointments Wed 16 Dec 2026, 23:30–00:30 EST Admission Suite A, Riverside Booked Reschedule Cancel booking",
+    "Patient record: Appointments Wed 16 Dec 2026, 23:30–00:30 EST Admission Suite A, Riverside · REF-1014 Booked",
+    "Report for 16 December: 16 Dec 2026 23:30 00:30 EST Riverside Admission Suite A REF-1014 Quillfeather, Ines WF-10003 Booked",
+    "Export: [REF-1014 2026-12-16 23:30 EST]",
+    "Listed in the report for 17 December: false"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-05-1.png",
+     "caption": "Appointment report for 16 December 2026"
+    }
+   ],
+   "startedAt": "2026-12-28T23:25:25.126Z",
+   "durationMs": 3609
+  },
+  {
+   "id": "SCH-06",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "10:30 for 60 minutes: Admission Suite B is already booked from 11:00 to 13:00 EST on Fri 18 Dec 2026 (REF-1017).",
+    "11:00 for 120 minutes: Admission Suite B is already booked from 11:00 to 13:00 EST on Fri 18 Dec 2026 (REF-1017).",
+    "11:30 for 30 minutes: Admission Suite B is already booked from 11:00 to 13:00 EST on Fri 18 Dec 2026 (REF-1017).",
+    "12:45 for 30 minutes: Admission Suite B is already booked from 11:00 to 13:00 EST on Fri 18 Dec 2026 (REF-1017)."
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /schedule/book. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [
+    {
+     "file": "SCH-06-1.png",
+     "caption": "Booking at 11:30 in a room that is occupied from 11:00 to 13:00"
+    }
+   ],
+   "startedAt": "2026-12-28T23:25:28.821Z",
+   "durationMs": 14748
+  },
+  {
+   "id": "SCH-07",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "12:30 MST: This patient already has an appointment from 14:00 to 15:00 EST on Mon 14 Dec 2026 (REF-1012)."
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /schedule/book. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:50.222Z",
+   "durationMs": 11527
+  },
+  {
+   "id": "SCH-08",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "14 December, 09:00: The start must be in the future."
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /schedule/book. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:05.502Z",
+   "durationMs": 11915
+  },
+  {
+   "id": "SCH-09",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /schedule/book. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:25.980Z",
+   "durationMs": 11459
+  },
+  {
+   "id": "SCH-10",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /schedule/book. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:40.893Z",
+   "durationMs": 11735
+  },
+  {
+   "id": "SCH-11",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Start times offered: [96, true]",
+    "Durations offered: [30 minutes, 60 minutes, 90 minutes, 120 minutes]",
+    "Direct requests: [422, 422, 422, 422, 422]",
+    "Appointments of REF-1019: 0"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:56.694Z",
+   "durationMs": 1828
+  },
+  {
+   "id": "SCH-12",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Reason of 4 characters: Reason needs at least 5 characters.",
+    "Status: Approved",
+    "Booking task: 6",
+    "REF-1018 in the list: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:58.609Z",
+   "durationMs": 2474
+  },
+  {
+   "id": "SCH-13",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "14:30 in the same room: Mon 14 Dec 2026, 14:30–15:30 EST",
+    "15:00 in Suite B: refused: Admission Suite B is already booked from 15:30 to 16:30 EST on Mon 14 Dec 2026 (REF-1013).",
+    "Time afterwards: [14:30 Admission Suite A]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:01.122Z",
+   "durationMs": 2618
+  },
+  {
+   "id": "SCH-14",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Tab 1: Fri 18 Dec 2026, 10:00–11:00 EST",
+    "Tab 2: refused: This appointment was changed by someone else. Reload to see the current time.",
+    "Time afterwards: [10:00]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:03.775Z",
+   "durationMs": 3309
+  },
+  {
+   "id": "SCH-15",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Next week: Tue 22 Dec 09:00–10:00 MST Tansley, Marigold Admission Suite M1",
+    "Shown for Riverside, Mesa: [0, 1]",
+    "Buttons in the appointment dialog: [Close]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:07.147Z",
+   "durationMs": 1761
+  },
+  {
+   "id": "SCH-16",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Hint for 17 December: This room has no other booking on this date.",
+    "00:00 for 30 minutes: Admission Suite A is already booked from 23:30 to 00:30 EST on Wed 16 Dec 2026 (REF-1014)."
+   ],
+   "differences": [
+    "Hint for 17 December: observed This room has no other booking on this date., required text containing 00:30"
+   ],
+   "stopped": "After saving, the address is still /schedule/book. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [
+    {
+     "file": "SCH-16-1.png",
+     "caption": "Booking hint for the day after a late appointment"
+    }
+   ],
+   "startedAt": "2026-12-28T23:27:08.982Z",
+   "durationMs": 12735
+  },
+  {
+   "id": "SCH-17",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Booking form: {\"REF-1019\":[\"Approved\",\"Verified\"],\"REF-1021\":[\"Approved\",\"Not eligible\"],\"REF-1022\":[\"Approved\",\"Self-pay\"]}",
+    "Referral pages: [Verified, Not eligible]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:29.908Z",
+   "durationMs": 2380
+  },
+  {
+   "id": "INS-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "\"ABC12\" (5 characters): Member identifier has 6 to 15 letters and digits, without spaces or symbols.",
+    "\"AAAAAAAAAAAAAAAA\" (16 characters): Member identifier has 6 to 15 letters and digits, without spaces or symbols.",
+    "\"ab 12345\" (8 characters): Member identifier has 6 to 15 letters and digits, without spaces or symbols.",
+    "\"AB-12345\" (8 characters): Member identifier has 6 to 15 letters and digits, without spaces or symbols.",
+    "\"ABC123\" (6 characters): saved",
+    "\"ABCDE1234567890\" (15 characters): saved",
+    "\"  abc12345  \" (8 characters): saved",
+    "Stored identifiers: [ABC123, ABC12345, ABCDE1234567890]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:11.282Z",
+   "durationMs": 6518
+  },
+  {
+   "id": "INS-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Changes offered at Pending, Verified, Expired, Pending: [[\"Set to verified\",\"Set to not eligible\"], [\"Set to expired\"], [\"Back to pending\"], [\"Set to verified\",\"Set to not eligible\"]]",
+    "Latest entries: 14 Dec 2026, 09:00 ET Verification changed · Policy WF-10001, by Osric Penhallow Verification: Expired → Pending / 14 Dec 2026, 09:00 ET Verification changed · Policy WF-10001, by Osric Penhallow Verification: Verified → Expired / 14 Dec 2026, 09:00 ET Verification changed · Policy WF-10001, by Osric Penhallow Verification: Pending → Verified",
+    "History shows old and new status: [true, true, true]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INS-02-1.png",
+     "caption": "Policy set to Verified by the Billing User"
+    }
+   ],
+   "startedAt": "2026-12-28T23:28:17.826Z",
+   "durationMs": 1337
+  },
+  {
+   "id": "INS-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Referrals listed: [REF-1020, REF-1021, REF-1022, REF-1023, REF-1024]",
+    "Counts above zero: {\"Approved\":4,\"Rejected\":1}",
+    "Total and sum of counts: [5, 5]",
+    "Rows in the export: [REF-1020, REF-1021, REF-1022, REF-1023, REF-1024]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INS-03-1.png",
+     "caption": "Referral status report, 3 to 5 December 2026"
+    }
+   ],
+   "startedAt": "2026-12-28T23:28:36.130Z",
+   "durationMs": 802
+  },
+  {
+   "id": "INS-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "16 changes sent",
+    "Changes accepted: [pending to verified, pending to not_eligible, verified to expired, not_eligible to pending, expired to pending]",
+    "Unexpected status afterwards: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:19.192Z",
+   "durationMs": 1756
+  },
+  {
+   "id": "INS-05",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "\"CLM778201 \": This patient already has a Copperleaf Mutual policy with member identifier CLM778201 (status: Verified).",
+    "\" CLM778201\": This patient already has a Copperleaf Mutual policy with member identifier CLM778201 (status: Verified).",
+    "\"clm778201\": This patient already has a Copperleaf Mutual policy with member identifier CLM778201 (status: Verified).",
+    "\"CLM778201\": This patient already has a Copperleaf Mutual policy with member identifier CLM778201 (status: Verified).",
+    "Policies of the patient: [\"CLM778201\" Verified]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INS-05-1.png",
+     "caption": "Result of adding \"CLM778201 \" with a trailing space"
+    },
+    {
+     "file": "INS-05-2.png",
+     "caption": "Policies of WF-10002 afterwards"
+    }
+   ],
+   "startedAt": "2026-12-28T23:28:20.983Z",
+   "durationMs": 4196
+  },
+  {
+   "id": "INS-06",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Same identifier, other payer: saved",
+    "Same identifier and payer, other patient: saved",
+    "Status: Insurance Copperleaf Mutual Member identifier CLM778201 · 1 Jan 2026 to open Pending Correct Add policy"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:25.204Z",
+   "durationMs": 2010
+  },
+  {
+   "id": "INS-07",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Correct the member identifier: saved",
+    "WF-10002: Insurance Copperleaf Mutual Member identifier CLM778299 · 1 Jul 2025 to open · checked by Osric Penhallow Pending Correct Add policy",
+    "WF-10002 status: Pending",
+    "History: 14 Dec 2026, 09:00 ET Policy edited · Policy WF-10002, by Imogen Fairweather Member identifier: CLM778201 → CLM778299 Verification: Verified → Pending",
+    "Correct the group number: saved",
+    "WF-10004 status: Verified"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:27.239Z",
+   "durationMs": 2214
+  },
+  {
+   "id": "INS-08",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "End one day before start: End date cannot be before the start date.",
+    "End equal to start: saved",
+    "End after start: saved",
+    "Verify a policy that has ended: This policy ended on 2026-11-30 and cannot be verified."
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:29.479Z",
+   "durationMs": 3097
+  },
+  {
+   "id": "INS-09",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Intake Coordinator: verify controls: 0",
+    "Billing User: Add policy, Correct: [0, 0]",
+    "Direct requests: verify, add, correct: [403, 403, 403]",
+    "Policy unchanged: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:32.618Z",
+   "durationMs": 1069
+  },
+  {
+   "id": "INS-10",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Status values with filter Pending: [Pending]",
+    "Payers with both filters: [true]",
+    "With search: 1",
+    "After clearing: 22",
+    "Totals: 22 policies, 8 pending, 3 pending with this payer"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:33.722Z",
+   "durationMs": 2372
+  },
+  {
+   "id": "INS-11",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Empty form: Choose a payer. | Member identifier is required. | Policy holder is required. | Start date is required.",
+    "Required fields only: saved",
+    "Policy on the record: Insurance Pinwheel Health Plan Member identifier RCB1982056 · 1 Jan 2026 to open Pending Correct Add policy",
+    "Status: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:09.299Z",
+   "durationMs": 1940
+  },
+  {
+   "id": "CON-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Billing User: search results: [0]",
+    "Billing User: found in reports, exports and insurance: []",
+    "Billing User: dashboard total: 29 of 32 referrals",
+    "Billing User: direct addresses: [Record not available, Record not available]",
+    "Records Viewer: search results: [0]",
+    "Records Viewer: found in reports, exports and insurance: []",
+    "Records Viewer: dashboard total: 28 of 32 referrals",
+    "Records Viewer: direct addresses: [Record not available, Record not available]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "CON-01-1.png",
+     "caption": "Restricted record at its direct address"
+    }
+   ],
+   "startedAt": "2026-12-28T23:27:08.845Z",
+   "durationMs": 3095
+  },
+  {
+   "id": "CON-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Report before the withdrawal contains REF-1026: true",
+    "Record before the withdrawal: Tabitha Winterbourne",
+    "Withdrawal without a reason: Reason is required.",
+    "Consent state for the Intake Coordinator: Withdrawn",
+    "Open record after reload: Record not available",
+    "Saved report on screen contains REF-1026: false",
+    "Saved report export contains REF-1026: false"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "CON-02-1.png",
+     "caption": "Saved report after the withdrawal"
+    }
+   ],
+   "startedAt": "2026-12-28T23:27:12.021Z",
+   "durationMs": 3464
+  },
+  {
+   "id": "CON-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Page shown: {\"Billing User\":\"Tabitha Winterbourne\",\"Records Viewer\":\"Record not available\",\"Clinician\":\"Tabitha Winterbourne\"}"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:15.522Z",
+   "durationMs": 1820
+  },
+  {
+   "id": "CON-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Billing User: consent ends today, consent ended yesterday: [Thaddeus Nightjar, Record not available]",
+    "WF-10020: Billing User, Records Viewer 1 Dec 2026 to 14 Dec 2026 · Signed form Active Withdraw",
+    "WF-10024: Billing User, Records Viewer 17 Nov 2026 to 13 Dec 2026 · Recorded call Expired"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "CON-04-1.png",
+     "caption": "Consent on its last valid day"
+    }
+   ],
+   "startedAt": "2026-12-28T23:27:17.429Z",
+   "durationMs": 1959
+  },
+  {
+   "id": "CON-05",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "No role: 1 field needs attention. Nothing was saved. | Choose at least one role.",
+    "Granted tomorrow: 1 field needs attention. Nothing was saved. | The granted date cannot be in the future.",
+    "Expiry before granted date: 1 field needs attention. Nothing was saved. | The expiry date cannot be before the granted date.",
+    "No method: 1 field needs attention. Nothing was saved. | Choose how the consent was obtained.",
+    "Expiry equal to granted date: saved",
+    "State on the same day: Active"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "CON-05-1.png",
+     "caption": "Consent form validation"
+    }
+   ],
+   "startedAt": "2026-12-28T23:27:19.447Z",
+   "durationMs": 4284
+  },
+  {
+   "id": "CON-06",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Controls for the expired and the withdrawn consent: [[\"Record consent\"], [\"Record consent\"]]",
+    "Withdrawal of the expired consent: 409: Only an active consent can be withdrawn.",
+    "States listed: [Active, Withdrawn]",
+    "Billing User opens the record: Desmond Oakhollow"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:23.795Z",
+   "durationMs": 2905
+  },
+  {
+   "id": "CON-07",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Without a reason: Reason is required.",
+    "Mark on the record: WF-10003 \nRestricted",
+    "Billing User search while restricted: 0",
+    "Billing User search after removal: 1",
+    "Control for the Intake Coordinator: 0",
+    "Direct request of the Intake Coordinator: 403"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "CON-07-1.png",
+     "caption": "Record marked as restricted"
+    }
+   ],
+   "startedAt": "2026-12-28T23:27:26.783Z",
+   "durationMs": 4068
+  },
+  {
+   "id": "CON-08",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Pages are identical: true",
+    "Text of both pages: Record not available There is no record at this address that you can open. Check the number, or go back to the list. Go to dashboard",
+    "/patients/WF-10014 answers like /patients/WF-99999: true",
+    "/referrals/REF-1023 answers like /referrals/REF-9999: true",
+    "/referrals?search=REF-1023 answers like /referrals?search=REF-9999: true",
+    "Answer: 404 This record is not available."
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:31.014Z",
+   "durationMs": 1380
+  },
+  {
+   "id": "RB-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Intake Coordinator: menu: [Dashboard, Patients, Referrals, Schedule, Insurance, Reports]",
+    "Intake Coordinator: screens refused: [/approvals, /users, /audit]",
+    "Admissions Manager: menu: [Dashboard, Patients, Referrals, Approvals, Schedule, Insurance, Reports]",
+    "Admissions Manager: screens refused: [/users, /audit]",
+    "Clinician: menu: [Dashboard, Patients, Referrals, Schedule]",
+    "Clinician: screens refused: [/patients/new, /patients/WF-10001/edit, /referrals/new, /approvals, /schedule/book, /insurance, /reports, /users, /audit]",
+    "Billing User: menu: [Dashboard, Patients, Referrals, Insurance, Reports]",
+    "Billing User: screens refused: [/patients/new, /patients/WF-10001/edit, /referrals/new, /approvals, /schedule, /schedule/book, /users, /audit]",
+    "Records Viewer: menu: [Dashboard, Patients, Referrals, Schedule, Reports]",
+    "Records Viewer: screens refused: [/patients/new, /patients/WF-10001/edit, /referrals/new, /approvals, /schedule/book, /insurance, /users, /audit]",
+    "System Administrator: menu: [Dashboard, Users, Audit log]",
+    "System Administrator: screens refused: [/patients, /patients/new, /patients/WF-10001, /patients/WF-10001/edit, /referrals, /referrals/new, /referrals/REF-1027, /approvals, /schedule, /schedule/book, /insurance, /reports]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "RB-01-1.png",
+     "caption": "Billing User opens the schedule address"
+    }
+   ],
+   "startedAt": "2026-12-28T23:26:14.630Z",
+   "durationMs": 17350
+  },
+  {
+   "id": "RB-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Record: Ines Quillfeather",
+    "Insurance section: Insurance Lanternway Benefits Member identifier LWB5520917 · group LW-22 · 1 Jan 2026 to 30 Jun 2027 · checked by Osric Penhallow Verified Set to expired",
+    "Shows \"Lanternway Benefits\": true",
+    "Shows \"LWB5520917\": true",
+    "Shows \"1 Jan 2026\": true",
+    "Shows \"30 Jun 2027\": true",
+    "Shows \"Verified\": true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "RB-02-1.png",
+     "caption": "Insurance details as Billing User"
+    }
+   ],
+   "startedAt": "2026-12-28T23:26:32.112Z",
+   "durationMs": 1133
+  },
+  {
+   "id": "RB-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Referral page: clinical texts found: []",
+    "Data received by the page: clinical texts found: []",
+    "Search for the marker: Referrals\nExport CSV\nReferral number, patient or patient number\nSearch\nStatus\nAll\nPending approval\nApproved\nScheduled\nAdmitted\nDischarged\nRejected\nWithdrawn\nSource\nAll\nExternal provider\nInternal department\nPriority\nAll\nRoutine\nUrgent\nFacility\nAll\nRiverside\nMesa\nClear filters\nNo referral matches.\n\nChange the search or clear the filters.\n\n0 referrals",
+    "Export file: referrals.csv",
+    "Referral list export: columns: [referral, patient, patient_number, source, referring_provider, programme, facility, priority, received_date, status, assigned_clinician]",
+    "Referral list export: clinical texts found: []",
+    "Print view: clinical texts found: []",
+    "Referral report on screen: clinical texts found: []",
+    "Referral report export: clinical texts found: []",
+    "Control: clinical texts in the Clinician export: [NOTE-MARKER-7731, travels from another state]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "RB-03-1.png",
+     "caption": "REF-1014 as Billing User: no clinical notes section"
+    },
+    {
+     "file": "RB-03-2.png",
+     "caption": "Referral report as Billing User"
+    }
+   ],
+   "startedAt": "2026-12-28T23:26:33.280Z",
+   "durationMs": 2959
+  },
+  {
+   "id": "RB-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Controls on the list: []",
+    "Controls on the referral: []",
+    "Direct requests: {\"create\":403,\"edit\":403,\"approve\":403,\"reject\":403,\"withdraw\":403}",
+    "Referral unchanged: true",
+    "Number of referrals: 32"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:36.296Z",
+   "durationMs": 1574
+  },
+  {
+   "id": "RB-05",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Administrator message: Tobias Wexcombe: account updated.",
+    "Status of REF-1027 after Approve in the open page: Pending approval",
+    "Role label: Billing User",
+    "Menu: [Dashboard, Patients, Referrals, Insurance, Reports]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "RB-05-1.png",
+     "caption": "Open page after the role change"
+    }
+   ],
+   "startedAt": "2026-12-28T23:26:37.933Z",
+   "durationMs": 3531
+  },
+  {
+   "id": "RB-06",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Controls that change data: []",
+    "Answers to 24 changing requests: [403]",
+    "Records unchanged: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:41.575Z",
+   "durationMs": 2866
+  },
+  {
+   "id": "RB-07",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/REF-1024/edit. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:44.507Z",
+   "durationMs": 10033
+  },
+  {
+   "id": "RB-08",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "/patients: You do not have access",
+    "/patients/WF-10001: You do not have access",
+    "/referrals: You do not have access",
+    "/referrals/REF-1027: You do not have access",
+    "/schedule: You do not have access",
+    "/insurance: You do not have access",
+    "/reports: You do not have access",
+    "/approvals: You do not have access",
+    "Direct requests: [403]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:59.942Z",
+   "durationMs": 2163
+  },
+  {
+   "id": "RB-09",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "38 request types sent as 6 roles: 90 combinations permitted by the matrix, 138 not permitted",
+    "Differences from the matrix: []",
+    "Without login: [401]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:02.177Z",
+   "durationMs": 6458
+  },
+  {
+   "id": "REP-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Totals after each filter: 32, 7, 2, 2",
+    "Rows: [REF-1028, REF-1030]",
+    "Filters named on the report: Filters: From: 10 Dec 2026 · Status: Pending approval · Facility: Mesa"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:36.950Z",
+   "durationMs": 2394
+  },
+  {
+   "id": "REP-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Total on screen and rows in the export: [32, 32]",
+    "Riverside: screen, export: 22, 22",
+    "Facilities in the export: [Riverside]",
+    "Search \"thistlewood\": [REF-1011 Thistlewood, Bram]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:39.367Z",
+   "durationMs": 1385
+  },
+  {
+   "id": "REP-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Intake Coordinator: export offered, protected columns: [1, reason_for_referral]",
+    "Admissions Manager: export offered, protected columns: [1, reason_for_referral, clinical_notes]",
+    "Clinician: export offered, protected columns: [1, reason_for_referral, clinical_notes]",
+    "Billing User: export offered, protected columns: [1]",
+    "Records Viewer: export offered, protected columns: [1]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:40.779Z",
+   "durationMs": 3244
+  },
+  {
+   "id": "REP-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Column counts in the file: [12]",
+    "Patient: Marchwick, Élodie",
+    "Exported reason: '=HYPERLINK(\"http://example.com\",\"open\")\nSecond \"line\", with a comma and é"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:44.106Z",
+   "durationMs": 406
+  },
+  {
+   "id": "REP-05",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Appointment of REF-1018 cancelled",
+    "Facilities listed: [Mesa]",
+    "Referrals and states listed: [[\"REF-1018\"], [\"Cancelled\"]]",
+    "Export: [REF-1018 2026-12-22 Cancelled]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:44.547Z",
+   "durationMs": 2236
+  },
+  {
+   "id": "REP-06",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "PDF with 2 pages",
+    "Contains title, filters, date, role: [true, true, true, true]",
+    "Contains navigation or buttons: []",
+    "Text parts beyond the printable width: 0",
+    "Last column heading present: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "REP-06-1.png",
+     "caption": "Print layout of the referral report"
+    }
+   ],
+   "startedAt": "2026-12-28T23:28:46.817Z",
+   "durationMs": 2978
+  },
+  {
+   "id": "REP-07",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Saved report \"Pending this month\" is listed",
+    "REF-1027 in the saved report after withdrawal: false",
+    "Same name again: You already have a saved report with this name.",
+    "Listed for the other user: 0",
+    "Opened by its number by the other user: 404",
+    "Deleted: the list of saved reports is empty"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:04.752Z",
+   "durationMs": 5552
+  },
+  {
+   "id": "REP-08",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Message: The end date cannot be before the start date.",
+    "Tables and counts shown: [0, 0]",
+    "After the correction: 0 Pending approval 0 Approved 7 Scheduled 5 Admitted 0 Discharged 1 Rejected 1 Withdrawn 14 Total"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "REP-08-1.png",
+     "caption": "Message for a reversed date range"
+    }
+   ],
+   "startedAt": "2026-12-28T23:25:10.375Z",
+   "durationMs": 4656
+  },
+  {
+   "id": "REP-09",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Counts of the report, compared with the worklist: {\"Pending\":8,\"Verified\":11,\"Not eligible\":1,\"Expired\":2,\"Total\":22}",
+    "Rows in the export with status Pending: 8",
+    "Report types offered to the Intake Coordinator: [Referral status, Appointments]",
+    "Direct request: 403"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:15.099Z",
+   "durationMs": 2991
+  },
+  {
+   "id": "AUD-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /patients/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:44.421Z",
+   "durationMs": 10123
+  },
+  {
+   "id": "AUD-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Note saved",
+    "Audit log: entry, marker: [true, false]",
+    "Referral history: entry, marker: [true, false]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:57.185Z",
+   "durationMs": 1498
+  },
+  {
+   "id": "AUD-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Users and actions listed: [[\"tobias.wexcombe\"], [\"Approved\"]]",
+    "Dates listed: 5 Dec 2026, 10:20 ET, 4 Dec 2026, 10:20 ET, 2 Dec 2026, 10:20 ET, 1 Dec 2026, 10:20 ET",
+    "Patient last names (28) found in 15 pages of data: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:58.746Z",
+   "durationMs": 3345
+  },
+  {
+   "id": "AUD-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Buttons in the table: 0",
+    "Direct requests: [404]",
+    "Entry unchanged: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:02.142Z",
+   "durationMs": 905
+  },
+  {
+   "id": "USR-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Controls on the own row: 0",
+    "Direct requests: role change, deactivation: [409, 409]",
+    "Message: You cannot change your own role or deactivate your own account.",
+    "Own role afterwards: admin"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:13.792Z",
+   "durationMs": 807
+  },
+  {
+   "id": "USR-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "First reset: login page shown",
+    "Patient \"Vanish\" after the reset: 0",
+    "Lists and exports of both resets identical: true",
+    "Session opened before the reset: 401"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:03.085Z",
+   "durationMs": 3802
+  },
+  {
+   "id": "UX-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "36 combinations of screen and width opened",
+    "Pages that scroll sideways: []",
+    "Main action not visible: []",
+    "Table area at 390 pixels scrolls on its own: true",
+    "Menu at 390 pixels opens and leads to Patients"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "UX-01-1.png",
+     "caption": "Schedule at 768 pixels"
+    },
+    {
+     "file": "UX-01-2.png",
+     "caption": "Dashboard at 390 pixels"
+    }
+   ],
+   "startedAt": "2026-12-28T23:26:07.319Z",
+   "durationMs": 26867
+  },
+  {
+   "id": "UX-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Pages that scroll sideways at 320 pixels: [/: 38 px]"
+   ],
+   "differences": [
+    "Pages that scroll sideways at 320 pixels: observed [/: 38 px], required []"
+   ],
+   "stopped": "After saving, the address is still /schedule/book. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:34.227Z",
+   "durationMs": 12452
+  },
+  {
+   "id": "UX-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Focus after choosing the patient is still in the page: false"
+   ],
+   "differences": [
+    "Focus after choosing the patient is still in the page: observed false, required true"
+   ],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [
+    {
+     "file": "UX-03-1.png",
+     "caption": "Visible focus on Save referral"
+    }
+   ],
+   "startedAt": "2026-12-28T23:26:50.449Z",
+   "durationMs": 12437
+  },
+  {
+   "id": "UX-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Focus after opening: dialog",
+    "Focus during ten Tab presses: dialog, body",
+    "Focus after Escape: Reject",
+    "Status: Pending approval"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:06.657Z",
+   "durationMs": 1356
+  },
+  {
+   "id": "UX-05",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "13 screens and states scanned, up to 27 rules each",
+    "Serious or critical issues: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:08.089Z",
+   "durationMs": 29450
+  },
+  {
+   "id": "UX-06",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Summary: 4 fields need attention. Nothing was saved.",
+    "Field with focus: First name (required)",
+    "Invalid mark and connected text: [true First name is required., true Last name is required., true Date of birth is required., true Contact phone is required.]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:37.635Z",
+   "durationMs": 1277
+  },
+  {
+   "id": "UX-07",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /patients/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:38.942Z",
+   "durationMs": 11267
+  },
+  {
+   "id": "UX-08",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Message while offline: The server cannot be reached. Nothing was saved. Check the connection and try again.",
+    "Values kept: [Offline, 202-555-0160]"
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /patients/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [
+    {
+     "file": "UX-08-1.png",
+     "caption": "Save while the server cannot be reached"
+    }
+   ],
+   "startedAt": "2026-12-28T23:27:54.034Z",
+   "durationMs": 10744
+  },
+  {
+   "id": "UX-09",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Button during the save: Working…"
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:07.588Z",
+   "durationMs": 10293
+  },
+  {
+   "id": "UX-10",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Dialog when leaving an unchanged form: 0",
+    "Dialog when leaving a changed form: Leave without saving?",
+    "Value after staying: Unsaved",
+    "After discarding, the referral list opens"
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /patients/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [
+    {
+     "file": "UX-10-1.png",
+     "caption": "Warning about unsaved changes"
+    }
+   ],
+   "startedAt": "2026-12-28T23:28:20.515Z",
+   "durationMs": 10752
+  },
+  {
+   "id": "UX-11",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Loading state: 1",
+    "Error state: Something went wrong on the server.\nTry again",
+    "Total after Try again: 28",
+    "Days without appointments: 7"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:33.893Z",
+   "durationMs": 3149
+  },
+  {
+   "id": "CMP-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chrome 159.0.8154.113",
+   "status": "Failed",
+   "actual": [
+    "Missing phone: Contact phone is required."
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\". Message: \"1 field needs attention. Nothing was saved.\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:54.791Z",
+   "durationMs": 11121
+  },
+  {
+   "id": "CMP-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "edge 159.0.4402.78",
+   "status": "Failed",
+   "actual": [
+    "Missing phone: Contact phone is required."
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\". Message: \"1 field needs attention. Nothing was saved.\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:29:09.979Z",
+   "durationMs": 11730
+  },
+  {
+   "id": "CMP-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "firefox 162.0.1 (test build)",
+   "status": "Blocked",
+   "actual": [
+    "The browser did not start (spawn error of the local test build). The application was not tested in this browser."
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:24:57.164Z",
+   "durationMs": 0
+  },
+  {
+   "id": "CMP-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "webkit 27.2",
+   "status": "Failed",
+   "actual": [
+    "Missing phone: Contact phone is required."
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\". Message: \"1 field needs attention. Nothing was saved.\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:29:26.225Z",
+   "durationMs": 12193
+  },
+  {
+   "id": "SMK-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Intake Coordinator: Dashboard (Dashboard), Patients (Patients), Referrals (Referrals), Schedule (Schedule), Insurance (Insurance), Reports (Referral status report)",
+    "Admissions Manager: Dashboard (Dashboard), Patients (Patients), Referrals (Referrals), Approvals (Approvals), Schedule (Schedule), Insurance (Insurance), Reports (Referral status report)",
+    "Clinician: Dashboard (Dashboard), Patients (Patients), Referrals (Referrals), Schedule (Schedule)",
+    "Billing User: Dashboard (Dashboard), Patients (Patients), Referrals (Referrals), Insurance (Insurance), Reports (Referral status report)",
+    "Records Viewer: Dashboard (Dashboard), Patients (Patients), Referrals (Referrals), Schedule (Schedule), Reports (Referral status report)",
+    "System Administrator: Dashboard (Dashboard), Users (Users), Audit log (Audit log)",
+    "Script errors, failed requests and empty screens: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:28:37.091Z",
+   "durationMs": 12470
+  },
+  {
+   "id": "SMK-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Normal build: faulty, banner: [false, 0]",
+    "Normal build with fault settings: faulty: false",
+    "Faulty build: faulty, number of faults: [true, 10]",
+    "Faulty build: banner on four screens: [1, 1, 1, 1]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SMK-02-1.png",
+     "caption": "Banner of the controlled faulty build"
+    }
+   ],
+   "startedAt": "2026-12-28T23:28:49.661Z",
+   "durationMs": 2616
+  },
+  {
+   "id": "E2E-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [],
+   "differences": [],
+   "stopped": "After saving, the address is still /referrals/new. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:55.250Z",
+   "durationMs": 11225
+  },
+  {
+   "id": "E2E-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Tasks of Billing, Intake, Manager at the start: 8, 5, 6",
+    "New policy: saved",
+    "Change of the three task counts: [1, 1, -1]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:35.643Z",
+   "durationMs": 5856
+  },
+  {
+   "id": "REG-01",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Start: status for five roles: [Pending approval]",
+    "Start: appointment shown to: []",
+    "After approval: status for five roles: [Approved]",
+    "After approval: appointment shown to: []"
+   ],
+   "differences": [],
+   "stopped": "After saving, the address is still /schedule/book. A dialog is open: \"Leave without saving? You have unsaved changes on this page. They will be lost if you leave. Stay on this page Leave and discard\".",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:27:32.345Z",
+   "durationMs": 18924
+  },
+  {
+   "id": "REG-02",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Failed",
+   "actual": [
+    "Members executed in this run: 8",
+    "Passed: CON-01, RB-01, RB-03, RB-04, RB-06, RB-09, REP-03",
+    "Failed: RB-07"
+   ],
+   "differences": [
+    "Failed members: RB-07"
+   ],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:26:14.630Z",
+   "durationMs": 0
+  },
+  {
+   "id": "REG-03",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Billing User: note column, marker: [false, false]",
+    "Clinician: note column, marker: [true, true]",
+    "Admissions Manager: note column, marker: [true, true]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:41.548Z",
+   "durationMs": 896
+  },
+  {
+   "id": "REG-04",
+   "run": "R1-initial",
+   "build": "0.9.0",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Columns before the change: 13, with reason_for_referral and clinical_notes",
+    "Role change: 200",
+    "Protected columns on screen: []",
+    "Protected columns and marker in the export: [[], false]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:25:42.498Z",
+   "durationMs": 1863
+  }
+ ]
+}
