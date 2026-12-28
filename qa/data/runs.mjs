@@ -1,0 +1,8 @@
+// Catalogue of official execution runs, in order. The last one is the current result of every test case.
+export const RUNS = [
+  { id: 'R1-initial', phase: 'Initial application', title: 'First execution of the initial build', build: '0.9.0', purpose: 'Find out how good the untouched first build is.', reading: 'One defect (WF-001) stopped 40 cases at the same step. The cases behind it could not be judged in this run.' },
+  { id: 'R2-corrected', phase: 'Corrected application', title: 'Full execution after the first corrections', build: '0.9.1', purpose: 'Check the corrections and see what WF-001 had hidden.', reading: 'No scripted case failed. Exploratory sessions on the same build still found seven more defects.' },
+  { id: 'R3-retest', phase: 'Corrected application', title: 'Retest of the exploratory findings with related regression', build: '0.9.2', purpose: 'Repeat the failed situations as permanent cases and check the area around each fix.', reading: 'All corrections hold. One more defect (WF-014) was found by exploration on this build.' },
+  { id: 'R4-faulty', phase: 'Controlled faulty demonstration', title: 'Detection cases on the controlled faulty build', build: '1.0.0 faulty', purpose: 'Show that the suite detects known faults. Each case ran with exactly one fault active, so that one failure has one cause.', reading: 'Failing is the intended outcome: all ten faults were detected. This run says nothing about the quality of the normal application.' },
+  { id: 'R5-final', phase: 'Final regression-tested application', title: 'Full regression on the release candidate', build: '1.0.0', purpose: 'Give the current result for every case.', reading: 'Basis of all current figures in this portfolio.' },
+];

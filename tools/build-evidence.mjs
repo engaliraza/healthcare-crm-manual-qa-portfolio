@@ -1,0 +1,24 @@
+// Collects the pictures of the final run and of the defect reproduction, gives them identifiers and writes the gallery.
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { TEST_CASES } from '../qa/data/test-cases.mjs';
+import { DEFECTS } from '../qa/data/defects.mjs';
+import { RUNS } from '../qa/data/runs.mjs';
+const ROOT = resolve(import.meta.dirname, '..'); const final = RUNS.at(-1).id; const list = [];
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 46);
+for (const d of ['defects', 'execution']) { rmSync(resolve(ROOT, `evidence/${d}`), { recursive: true, force: true }); mkdirSync(resolve(ROOT, `evidence/${d}`), { recursive: true }); }
+const add = (o, from) => { const id = `EV-${String(list.length + 1).padStart(3, '0')}`; const file = `${o.folder}/${id}_${o.defect ?? o.case}_${slug(o.caption)}.png`; copyFileSync(from, resolve(ROOT, 'evidence', file)); list.push({ id, ...o, file }); };
+const repro = JSON.parse(readFileSync(resolve(ROOT, 'qa/results/reproduction.json'), 'utf8'));
+for (const d of DEFECTS) { const r = repro.find((x) => x.id === d.id); if (!r) throw new Error(`No reproduction for ${d.id}`); for (const phase of ['before', 'after']) for (const s of r[phase].shots) add({ folder: 'defects', kind: phase === 'before' ? 'Defect' : 'Corrected', defect: d.id, case: d.cases[0], run: 'Reproduction', build: r[phase].build, caption: s.caption }, resolve(ROOT, `.qa-tmp/repro/${s.file}`)); }
+const run = JSON.parse(readFileSync(resolve(ROOT, `qa/results/${final}.json`), 'utf8'));
+for (const c of TEST_CASES) for (const s of run.records.find((r) => r.id === c.id)?.evidence ?? []) add({ folder: 'execution', kind: 'Execution', case: c.id, run: final, build: run.records.find((r) => r.id === c.id).build, caption: s.caption }, resolve(ROOT, `.qa-tmp/runs/${final}/shots/${s.file}`));
+for (const f of readdirSync(resolve(ROOT, 'evidence/exports')).sort()) { const [, id, phase] = /^((?:CTL|WF)-\d+)-(before|after)/.exec(f); list.push({ id: `EV-${String(list.length + 1).padStart(3, '0')}`, folder: 'exports', kind: 'Export file', defect: id, case: DEFECTS.find((d) => d.id === id).cases[0], run: 'Reproduction', build: phase === 'before' ? 'faulty' : run.records[0].build, caption: `${phase === 'before' ? 'Exported file with the fault' : 'Exported file from the normal application'}`, file: `exports/${f}` }); }
+writeFileSync(resolve(ROOT, 'evidence/index.json'), JSON.stringify(list, null, 1));
+const img = (e) => `<a href="${e.file}"><img src="${e.file}" width="400" alt="${e.caption}"></a>`;
+let md = `# Evidence gallery\n\nAll pictures were taken from the running fictional application. Every person and record in them is invented. A red frame marks the relevant place; it was added when the picture was taken and is not part of the application.\n\n- [Defects: before and after](#defects-before-and-after)\n- [Execution of the final build](#execution-of-the-final-build)\n- [Exported files](#exported-files)\n${existsSync(resolve(ROOT, 'evidence/walkthrough')) ? '- [Silent walkthrough video](walkthrough/)\n' : ''}\n## Defects: before and after\n`;
+for (const kind of ['Natural', 'Controlled']) { md += `\n### ${kind === 'Natural' ? 'Natural defects, found by testing' : 'Controlled defects, built into the separate faulty build'}\n`; for (const d of DEFECTS.filter((x) => x.kind === kind)) { const of = (k) => list.filter((e) => e.defect === d.id && e.kind === k); md += `\n**${d.id}: ${d.title}** · found by ${d.cases[0]}\n\n| Before (${of('Defect')[0].build}) | After (${of('Corrected')[0].build}) |\n|---|---|\n`; const n = Math.max(of('Defect').length, of('Corrected').length); for (let i = 0; i < n; i++) { const a = of('Defect')[i]; const b = of('Corrected')[i]; md += `| ${a ? `${img(a)}<br>${a.id}: ${a.caption}` : ''} | ${b ? `${img(b)}<br>${b.id}: ${b.caption}` : ''} |\n`; } } }
+md += `\n## Execution of the final build\n\nRun ${final}. The complete record of every case, including those without a picture, is in [the result file](../qa/results/${final}.json).\n\n| Picture | Test case |\n|---|---|\n`;
+for (const e of list.filter((x) => x.kind === 'Execution')) md += `| ${img(e)}<br>${e.id}: ${e.caption} | ${e.case} ${TEST_CASES.find((c) => c.id === e.case).title} |\n`;
+md += `\n## Exported files\n\n| Evidence | File | Defect |\n|---|---|---|\n${list.filter((e) => e.kind === 'Export file').map((e) => `| ${e.id} | [${e.file}](${e.file}) | ${e.defect}, ${e.caption.toLowerCase()} |`).join('\n')}\n`;
+writeFileSync(resolve(ROOT, 'evidence/README.md'), md);
+const bytes = list.reduce((a, e) => a + statSync(resolve(ROOT, 'evidence', e.file)).size, 0); console.log(`${list.length} evidence items, ${(bytes / 1e6).toFixed(1)} MB`);
