@@ -32,10 +32,10 @@ export function SchedulePage() {
       const date = shiftDate(week, { days: i });
       const rows = x.rows.filter((a: Data) => a.date === date);
       return <section key={d} className={date === meta.today ? 'day today' : 'day'} aria-label={`${d} ${showDate(date)}`}><h2>{d} <span>{showDate(date).replace(/ \d{4}$/, '')}</span></h2>
-        {rows.length ? rows.map((a: Data) => <button type="button" key={a.id} className={`appt ${a.state}`} onClick={() => setChosen(a)}><strong>{a.start}–{a.end} {a.zone_label}</strong><span>{a.patient}</span><span className="muted">{a.room}{a.state === 'cancelled' ? ' · cancelled' : ''}</span></button>) : <p className="none">No appointments</p>}</section>;
+        {rows.length ? rows.map((a: Data) => <button type="button" key={a.id} className={`appt ${a.state}`} onClick={() => setChosen(a)}><strong>{a.time_label}</strong><span>{a.patient}</span><span className="muted">{a.room}{a.state === 'cancelled' ? ' · cancelled' : ''}</span></button>) : <p className="none">No appointments</p>}</section>;
     })}</div>}</Loaded>
     {chosen && <Dialog title={chosen.patient} onClose={() => setChosen(null)}>
-      <p><strong>{chosen.day_label}, {chosen.start}–{chosen.end} {chosen.zone_label}</strong><br />{chosen.room}, {chosen.facility}</p>
+      <p><strong>{chosen.day_label}, {chosen.time_label}</strong><br />{chosen.room}, {chosen.facility}</p>
       <p><Badge>{chosen.state_label}</Badge> <Link to={`/referrals/${chosen.ref}`}>{chosen.ref}</Link></p>{chosen.cancel_reason && <p>“{chosen.cancel_reason}”</p>}
       <AppointmentActions a={chosen} onDone={(m) => { setChosen(null); say(m); void load.reload(); }} />
     </Dialog>}
@@ -89,7 +89,10 @@ export function BookPage() {
   const { saved, goTo } = useAfterSave();
   const options = useLoad('/referrals?status=approved,scheduled&sort=patient');
   const referral = useLoad(f.values.referral ? `/referrals/${f.values.referral}` : null);
-  useEffect(() => { if (referral.data && !f.values.facility_id) f.set('facility_id', referral.data.facility_id); }, [referral.data]);
+  useEffect(() => {
+    const wanted = referral.data?.facility_id;
+    if (wanted && String(wanted) !== String(f.values.facility_id)) { f.set('facility_id', wanted); f.set('room_id', ''); }
+  }, [referral.data?.ref]);
   const r = referral.data;
   const blocked = r && !['approved', 'scheduled'].includes(r.status);
   const save = () => f.submit(() => ({ ...(f.values.referral ? {} : { referral: 'Choose a referral.' }), ...slotErrors(f.values) }), async () => {

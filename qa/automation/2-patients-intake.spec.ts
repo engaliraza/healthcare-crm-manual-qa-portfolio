@@ -99,6 +99,14 @@ tc('PAT-10', async (app, rec) => {
   rec.is('Message boxes, images, bold elements', [boxes, await a.page.locator('#content img').count(), await a.page.locator('#content b').count()], [0, 0, 0]); await rec.shot(a.page, 'Markup shown as plain text');
 });
 
+tc('PAT-11', async (app, rec) => {
+  const a = await app.as('intake', '/patients/WF-10001/edit'); const change = async () => { await fillPatient(a.page, { first: 'Bram', last: 'Thistlewood', dob: '1971-07-29' }); await a.button('Save patient').click(); await a.page.waitForTimeout(500); };
+  await change(); const open = await a.dialog().count(); await rec.shot(a.page, 'Editing WF-10001 into the name and date of birth of WF-10002');
+  rec.is('Warning', open ? await a.dialog().locator('h2').innerText() : `none, page is ${await a.h1()}`, 'This patient may already exist'); rec.is('Link', await a.dialog().getByRole('link').getAttribute('href'), '/patients/WF-10002'); rec.is('Stored name', (await a.send('GET', '/patients/WF-10001')).body.last_name, 'Larkspur');
+  await a.button('Back to the form').click(); await fillPatient(a.page, { first: 'Odette', last: 'Larkspur', dob: '1984-03-11', address: '4 Changed Lane' }); await newPatientSaved(a); rec.is('Only the address changed', [await a.h1(), await facts(a, 'Address')], ['Odette Larkspur', '4 Changed Lane']);
+  await a.open('/patients/WF-10001/edit'); await change(); await a.dialog().locator('textarea').fill('Different person, passport checked.'); await a.button('Keep as a separate record').click(); await landed(a.page, /WF-10001$/); await a.page.getByText('passport checked').waitFor(); rec.is('Saved with a reason', await a.h1(), 'Bram Thistlewood'); rec.has('Latest history entry', (await a.page.locator('.history li').first().innerText()).replace(/\s+/g, ' '), 'Different person, passport checked.');
+});
+
 const start = async (a: Person, patient: 'new' | string) => { await a.open('/referrals/new'); if (patient === 'new') await a.page.getByText('New patient', { exact: true }).click(); else { await a.page.getByLabel('Find patient').fill(patient); await a.page.getByRole('button', { name: /^Select/ }).first().click(); await a.page.locator('.chosen strong').waitFor(); } };
 const trySave = async (a: Person) => { await a.button('Save referral').click(); await a.page.waitForTimeout(350); if (await a.page.locator('.notice.error').count()) return false; await landed(a.page, /REF-\d+$/); return true; };
 

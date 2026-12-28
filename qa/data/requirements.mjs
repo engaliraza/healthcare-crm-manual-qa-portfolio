@@ -80,7 +80,7 @@ export const REQUIREMENTS = [
   R('FR-REF-04', 'BR-01', 'Medium', 'Assign a clinician', 'A clinician from the active internal list can be assigned or changed until the patient is admitted.'),
   R('FR-REF-05', 'BR-02', 'High', 'Details are locked after approval', 'Referral details can be edited only while the referral is "Pending approval" or "Rejected". After approval only the assigned clinician can change.'),
   R('FR-REF-06', 'BR-01', 'Low', 'Document register', 'Received documents are listed with type, title, received date and who logged them. This release records the entry only; the screen says that files are not uploaded.'),
-  R('FR-REF-07', 'BR-03', 'Critical', 'Clinical information is limited to clinical and decision roles', 'Clinical notes are written by Clinicians and visible only to Clinicians and Admissions Managers. The reason for referral and the free-text reasons given with decisions are visible to those roles and to Intake Coordinators. Billing Users and Records Viewers receive none of these on any surface.'),
+  R('FR-REF-07', 'BR-03', 'Critical', 'Clinical information is limited to clinical and decision roles', 'Clinical notes are written by Clinicians and visible only to Clinicians and Admissions Managers. The reason for referral and all free-text reasons (decisions, withdrawals, cancellations) are visible to those roles and to Intake Coordinators. Billing Users and Records Viewers receive none of these on any surface.'),
   R('FR-REF-08', 'BR-01', 'High', 'Referral status model', 'A referral changes status only along the allowed transitions of the status model. Any other change is refused and the record stays as it was.'),
   R('FR-REF-09', 'BR-06', 'Medium', 'Referral history', 'Each status change is listed on the referral with user, date, time and, where one was given, the reason.'),
   R('FR-REF-10', 'BR-01', 'Medium', 'Find referrals', 'The list can be searched by referral number, patient name and patient number, filtered by status, source, priority and facility, and sorted. The filters stay after a reload and when returning with the Back button.'),
@@ -97,13 +97,15 @@ export const REQUIREMENTS = [
   R('FR-ADM-08', 'BR-01', 'Medium', 'Discharge a patient', 'Only an admitted referral can be discharged. A discharge outcome must be chosen.'),
   R('FR-ADM-09', 'BR-01', 'Medium', 'Withdraw a referral', 'A referral that is not admitted can be withdrawn with a reason. Booked appointments of that referral are cancelled in the same step.'),
 
+  R('FR-ADM-10', 'BR-06', 'High', 'Decide on current details', 'A status change is refused if the referral was changed after the page was opened. The message says who changed it and asks the user to read the current details. (Added after exploratory testing, defect WF-008.)'),
+
   // Scheduling
   R('FR-SCH-01', 'BR-04', 'High', 'Book an appointment', 'An approved referral can be booked with facility, room, date, start time and duration. The appointment appears on the schedule, the referral and the patient record, and the referral status becomes "Scheduled".'),
   R('FR-SCH-02', 'BR-02', 'High', 'No booking before approval', 'Booking is refused, from any path, unless the referral is "Approved" or "Scheduled".'),
   R('FR-SCH-03', 'BR-04', 'High', 'No overlapping room bookings', 'Two booked appointments cannot overlap in the same room. An appointment may start at the minute the previous one ends. Cancelled appointments do not block a room.'),
   R('FR-SCH-04', 'BR-04', 'High', 'No overlapping patient bookings', 'One patient cannot have two overlapping appointments, in any room or facility.'),
   R('FR-SCH-05', 'BR-04', 'Medium', 'Booking window and duration', 'The start must be in the future and at most 180 days ahead, on a quarter hour. The duration is 30, 60, 90 or 120 minutes.'),
-  R('FR-SCH-06', 'BR-04', 'High', 'Facility time everywhere', 'Appointment times are entered and shown in the local time of the facility with its zone abbreviation, on every screen, report, print and export, whatever the time zone of the browser.'),
+  R('FR-SCH-06', 'BR-04', 'High', 'Facility time everywhere', 'Appointment times are entered and shown in the local time of the facility with its zone abbreviation, on every screen, report, print and export, whatever the time zone of the browser. If clocks change during an appointment, both ends show their own abbreviation.'),
   R('FR-SCH-07', 'BR-04', 'Medium', 'Clock changes', 'A local time that does not exist because clocks go forward is refused with an explanation. A local time that occurs twice because clocks go back is booked as the first occurrence.'),
   R('FR-SCH-08', 'BR-06', 'Medium', 'Reschedule', 'Rescheduling releases the old slot, follows the same rules as booking and keeps the old and new time in the history.'),
   R('FR-SCH-09', 'BR-01', 'Medium', 'Cancel', 'Cancelling requires a reason of 5 to 300 characters and releases the slot. If no booked appointment remains, the referral returns to "Approved" and to the scheduling task list.'),
@@ -170,7 +172,7 @@ export const RULES = [
   { id: 'RULE-05', title: 'Restricted visibility', refs: ['FR-CON-02', 'FR-CON-03', 'FR-CON-05'], text: 'Visible = record is not restricted OR role is Intake Coordinator, Admissions Manager or Clinician OR an unwithdrawn consent names the role and granted date ≤ today ≤ expiry date.' },
   { id: 'RULE-06', title: 'Policy identity', refs: ['FR-INS-02', 'FR-INS-03'], text: 'Policy key = patient + payer + member identifier after trimming and capitalising.' },
   { id: 'RULE-07', title: 'Duplicate patient match', refs: ['FR-PAT-04'], text: 'Match = same date of birth AND same first and last name after trimming, reducing repeated spaces to one and ignoring case.' },
-  { id: 'RULE-08', title: 'Clinical information access', refs: ['FR-REF-07', 'FR-REP-03', 'FR-AUD-03'], text: 'Clinical notes: Clinician, Admissions Manager. Reason for referral and free-text decision reasons: the same two roles and Intake Coordinator. No other role, on any surface.' },
+  { id: 'RULE-08', title: 'Clinical information access', refs: ['FR-REF-07', 'FR-REP-03', 'FR-AUD-03'], text: 'Clinical notes: Clinician, Admissions Manager. Reason for referral and all other free-text reasons: the same two roles and Intake Coordinator. No other role, on any surface.' },
 ];
 
 // Role-permission matrix. F = full (create/change), V = view, – = no access. Test cases use this table as expected behaviour.

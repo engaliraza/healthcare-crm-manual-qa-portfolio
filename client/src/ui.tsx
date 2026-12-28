@@ -104,9 +104,10 @@ export function Dialog({ title, onClose, children, footer }: { title: string; on
     const opener = document.activeElement as HTMLElement | null;
     const box = ref.current!;
     if (!box.open) box.showModal();
+    if (!box.contains(document.activeElement) || !document.activeElement?.matches('input, select, textarea')) box.querySelector<HTMLElement>('.dialog-body :is(input, select, textarea)')?.focus();
     return () => { box.close(); if (opener?.isConnected) opener.focus(); };
   }, []);
-  return <dialog ref={ref} aria-labelledby={id} onCancel={(e) => { e.preventDefault(); onClose(); }}>
+  return <dialog ref={ref} aria-labelledby={id} onCancel={(e) => { if (e.target !== e.currentTarget) return; e.preventDefault(); onClose(); }}>
     <div className="dialog-head"><h2 id={id}>{title}</h2><button type="button" className="icon-btn" aria-label="Close" onClick={onClose}><X size={18} /></button></div>
     <div className="dialog-body">{children}</div>
     {footer && <div className="dialog-foot">{footer}</div>}
@@ -166,6 +167,19 @@ export function Filters({ search, filters }: { search?: string; filters: { key: 
     {filters.map((f) => <label key={f.key}><span>{f.label}</span><Select options={f.options} empty={f.empty ?? 'All'} value={params.get(f.key) ?? ''} onChange={(e) => put(f.key, e.target.value)} /></label>)}
     {active && <Button kind="quiet" onClick={() => setParams({})}>Clear filters</Button>}
   </form>;
+}
+
+/** Date filter that keeps its own value while typing and passes on complete dates only. */
+export function DateFilter({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  const [draft, setDraft] = useState(value);
+  useEffect(() => { setDraft(value); }, [value]);
+  // The browser reports no change when the last part of a date is deleted, so an empty field is checked separately.
+  const clearIfEmpty = (field: HTMLInputElement) => { if (value && !field.value && !field.validity.badInput) onChange(''); };
+  return <label><span>{label}</span><input type="date" value={draft} onChange={(e) => {
+    const v = e.target.value;
+    setDraft(v);
+    if (v >= '1900-01-01') onChange(v);
+  }} onKeyUp={(e) => clearIfEmpty(e.currentTarget)} onBlur={(e) => { clearIfEmpty(e.currentTarget); if (e.currentTarget.validity.badInput) setDraft(value); }} /></label>;
 }
 
 const FIELD: Record<string, string> = { first_name: 'First name', last_name: 'Last name', dob: 'Date of birth', phone: 'Contact phone', email: 'Email', address: 'Address', emergency_contact: 'Emergency contact', status: 'Status', source_type: 'Source type', provider: 'Referring provider', programme: 'Programme', facility: 'Facility', priority: 'Priority', funding: 'Funding', received_date: 'Received date', reason: 'Reason for referral', clinician: 'Clinician', appointment: 'Appointment', member_id: 'Member identifier', verification: 'Verification', payer: 'Payer', holder: 'Policy holder', group_no: 'Group number', start_date: 'Start date', end_date: 'End date', role: 'Role', account: 'Account' };

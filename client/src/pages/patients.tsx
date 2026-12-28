@@ -39,10 +39,10 @@ export function PatientFields({ values, set, errors, prefix = '', today }: { val
   </div>;
 }
 
-export function DuplicateDialog({ matches, onClose, onConfirm, onUse }: { matches: Data[]; onClose: () => void; onConfirm: (reason: string) => Promise<void>; onUse?: (mrn: string) => void }) {
+export function DuplicateDialog({ matches, onClose, onConfirm, onUse, confirm = 'Create a separate record' }: { confirm?: string; matches: Data[]; onClose: () => void; onConfirm: (reason: string) => Promise<void>; onUse?: (mrn: string) => void }) {
   const [reason, setReason] = useState('');
   const [error, setError] = useState('');
-  return <Dialog title="This patient may already exist" onClose={onClose} footer={<><Button onClick={onClose}>Back to the form</Button><Button kind="danger" onClick={async () => { if (reason.trim().length < 10) return setError('Reason needs at least 10 characters.'); await onConfirm(reason); }}>Create a separate record</Button></>}>
+  return <Dialog title="This patient may already exist" onClose={onClose} footer={<><Button onClick={onClose}>Back to the form</Button><Button kind="danger" onClick={async () => { if (reason.trim().length < 10) return setError('Reason needs at least 10 characters.'); await onConfirm(reason); }}>{confirm}</Button></>}>
     <p>A record with the same name and date of birth is already in the system:</p>
     <ul className="rows">{matches.map((m) => <li key={m.mrn}><div><Link to={`/patients/${m.mrn}`} target="_blank">{m.last_name}, {m.first_name}</Link><span className="muted">{m.mrn} · born {showDate(m.dob)}</span></div>{onUse && <Button onClick={() => onUse(m.mrn)}>Use this patient</Button>}</li>)}</ul>
     <p>If this is a different person, say how you know.</p>
@@ -76,7 +76,7 @@ function PatientEditor({ patient, reload }: { patient?: Data; reload?: () => voi
       <PatientFields values={f.values} set={f.set} errors={f.errors} today={meta.today} />
       <div className="form-foot"><Button kind="primary" type="submit" busy={f.busy}>Save patient</Button><Button onClick={() => navigate(-1)}>Cancel</Button></div>
     </form>
-    {matches && <DuplicateDialog matches={matches} onClose={() => setMatches(null)} onConfirm={async (reason) => { setMatches(null); await save({ confirm_duplicate: true, duplicate_reason: reason }); }} />}
+    {matches && <DuplicateDialog confirm={patient ? 'Keep as a separate record' : undefined} matches={matches} onClose={() => setMatches(null)} onConfirm={async (reason) => { setMatches(null); await save({ confirm_duplicate: true, duplicate_reason: reason }); }} />}
   </Page>;
 }
 
@@ -95,7 +95,7 @@ export function PatientDetail() {
         <Section title="Details"><Facts items={[['Date of birth', `${showDate(p.dob)} (age ${p.age})`], ['Contact phone', p.phone], ['Email', p.email], ['Address', p.address], ['Emergency contact', p.emergency_contact], ['Last update', `${showStamp(p.updated_at)}, ${p.updated_by_name}`]]} /></Section>
         <Section title="Referrals">{p.referrals.length ? <ul className="rows">{p.referrals.map((r: Data) => <li key={r.ref}><div><Link to={`/referrals/${r.ref}`}>{r.ref}</Link><span className="muted">{r.programme} · received {showDate(r.received_date)}</span></div><Badge>{REFERRAL_STATUS[r.status as 'pending']}</Badge></li>)}</ul> : <Empty title="No referrals for this patient." />}</Section>
         {p.policies && <Section title="Insurance"><PolicyTable patient={p} policies={p.policies} reload={load.reload} /></Section>}
-        {p.appointments && <Section title="Appointments">{p.appointments.length ? <ul className="rows">{p.appointments.map((a: Data) => <li key={a.id}><div><strong>{a.day_label}, {a.start}–{a.end} {a.zone_label}</strong><span className="muted">{a.room}, {a.facility} · {a.ref}</span></div><Badge>{a.state_label}</Badge></li>)}</ul> : <Empty title="No appointments for this patient." />}</Section>}
+        {p.appointments && <Section title="Appointments">{p.appointments.length ? <ul className="rows">{p.appointments.map((a: Data) => <li key={a.id}><div><strong>{a.day_label}, {a.time_label}</strong><span className="muted">{a.room}, {a.facility} · {a.ref}</span></div><Badge>{a.state_label}</Badge></li>)}</ul> : <Empty title="No appointments for this patient." />}</Section>}
         {p.consents && <Section title="Consent" aside={can(user.role, 'consent.edit') && <Button onClick={() => setAsk('consent')}>Record consent</Button>}>
           <p className="hint">{p.restricted ? 'This record is restricted. Billing Users and Records Viewers see it only while an active consent names their role.' : 'This record is not restricted, so consent does not limit who can see it.'}</p>
           {p.consents.length ? <ul className="rows">{p.consents.map((c: Data) => <li key={c.id}><div><strong>{c.roles.map((r: Role) => ROLE_LABEL[r]).join(', ')}</strong><span className="muted">{showDate(c.granted_on)} to {showDate(c.expires_on)} · {c.method}{c.withdrawn_reason ? ` · “${c.withdrawn_reason}”` : ''}</span></div><div className="right"><Badge>{c.state}</Badge>{c.state === 'Active' && can(user.role, 'consent.edit') && <Button onClick={() => setAsk(c)}>Withdraw</Button>}</div></li>)}</ul> : <Empty title="No consent recorded." />}

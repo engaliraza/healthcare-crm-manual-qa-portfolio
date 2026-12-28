@@ -137,14 +137,14 @@ export function ReferralDetail() {
             ...(r.decided_at ? [['Decided', `${showStamp(r.decided_at)}, ${r.decided_by_name}`] as [string, string]] : []), ['Assigned clinician', <Clinician r={r} onDone={() => done('Clinician assigned.')} />]]} />
             {'reason' in r && <div className="prose"><h3>Reason for referral</h3><p>{r.reason}</p></div>}</Section>
           {r.notes && <Section title="Clinical notes">{can(user.role, 'note.add') && <NoteForm refNo={r.ref} onDone={() => done('Clinical note saved.')} />}{r.notes.length ? <ul className="notes">{r.notes.map((n: Data) => <li key={n.id}><p>{n.body}</p><span className="muted">{n.created_by_name}, {showStamp(n.created_at)}</span></li>)}</ul> : <Empty title="No clinical notes yet." />}</Section>}
-          {r.appointments && <Section title="Appointments">{r.appointments.length ? <ul className="rows">{r.appointments.map((a: Data) => <li key={a.id}><div><strong>{a.day_label}, {a.start}–{a.end} {a.zone_label}</strong><span className="muted">{a.room}, {a.facility}{a.cancel_reason ? ` · “${a.cancel_reason}”` : ''}</span></div><div className="right"><Badge>{a.state_label}</Badge><AppointmentActions a={a} onDone={done} /></div></li>)}</ul> : <Empty title="No appointments yet." />}</Section>}
+          {r.appointments && <Section title="Appointments">{r.appointments.length ? <ul className="rows">{r.appointments.map((a: Data) => <li key={a.id}><div><strong>{a.day_label}, {a.time_label}</strong><span className="muted">{a.room}, {a.facility}{a.cancel_reason ? ` · “${a.cancel_reason}”` : ''}</span></div><div className="right"><Badge>{a.state_label}</Badge><AppointmentActions a={a} onDone={done} /></div></li>)}</ul> : <Empty title="No appointments yet." />}</Section>}
           {r.documents && <Section title="Document register"><p className="hint">This register records which documents arrived. Files are not uploaded in this release.</p>
             {r.documents.length ? <ul className="rows">{r.documents.map((x: Data) => <li key={x.id}><div><strong>{x.title}</strong><span className="muted">{x.type} · received {showDate(x.received_date)} · logged by {x.created_by_name}</span></div></li>)}</ul> : <Empty title="No documents logged." />}
             {can(user.role, 'document.add') && <DocumentForm refNo={r.ref} onDone={() => done('Document logged.')} />}</Section>}
         </div>
         <div><Section title="History"><History rows={r.history} /></Section></div>
       </div>
-      {ask && <ReasonDialog {...ASK[ask]} confirm={TRANSITIONS[ask].label} onClose={() => setAsk(null)} onConfirm={async (reason) => { await api(`/referrals/${r.ref}/actions/${ask}`, 'POST', { reason, version: r.version }); done(`${r.ref} is now “${REFERRAL_STATUS[TRANSITIONS[ask].to]}”.`); }} />}
+      {ask && <ReasonDialog {...ASK[ask]} confirm={TRANSITIONS[ask].label} onClose={() => { setAsk(null); void load.reload(); }} onConfirm={async (reason) => { await api(`/referrals/${r.ref}/actions/${ask}`, 'POST', { reason, version: r.version }); done(`${r.ref} is now “${REFERRAL_STATUS[TRANSITIONS[ask].to]}”.`); }} />}
     </Page>;
   }}</Loaded>;
 }

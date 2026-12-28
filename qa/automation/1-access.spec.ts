@@ -122,6 +122,15 @@ tc('AUT-08', async (app, rec) => {
   rec.is('Dialogs still open', open, 0);
   rec.is('Menu', await a.menu(), menuFor('billing'));
   await rec.shot(a.page, 'Screen after a different user logged in');
+  const b = await app.as('intake', '/patients/new', s);
+  await fillPatient(b.page, { first: 'Any', last: 'Leftover', dob: '1990-05-05', phone: '202-555-0170' });
+  await b.page.waitForTimeout(3600);
+  await b.button('Save patient').click();
+  await b.dialog().getByLabel('Username').fill(USERS.intake2);
+  await b.dialog().getByLabel('Password').fill(PASS);
+  await b.dialog().getByRole('button', { name: 'Log in' }).click();
+  await b.page.waitForTimeout(900);
+  rec.is('Same role, other user: screen, user, dialogs', [await b.h1(), await b.page.locator('.who strong').innerText(), await b.dialog().count()], ['Dashboard', 'Caspian Reedley', 0]);
 });
 tc('AUT-09', async (app, rec) => {
   const p = await app.guest();
@@ -274,6 +283,20 @@ tc('RB-07', async (app, rec) => {
     rec.is(`${NAME[who]}: history still lists the rejection`, /Rejected/.test(await a.page.getByRole('region', { name: 'History' }).innerText()), true);
     if (who === 'viewer') await rec.shot(a.page, 'REF-1024 as Records Viewer');
   }
+});
+tc('RB-10', async (app, rec) => {
+  const text = 'Patient was taken to hospital.';
+  const i = await app.as('intake', '/referrals/REF-1018');
+  await i.button('Cancel booking').click(); await confirm(i, 'Cancel appointment', text);
+  await i.page.getByRole('region', { name: 'Appointments' }).getByText('Cancelled').waitFor();
+  rec.is('Intake Coordinator sees the reason', (await i.page.getByRole('region', { name: 'Appointments' }).innerText()).includes(text), true);
+  const v = await app.as('viewer'); const shown: string[] = [];
+  for (const path of ['/referrals/REF-1018', '/patients/WF-10023', '/schedule?week=2026-12-21&cancelled=show']) { await v.open(path); await v.page.getByText(/Cancelled|cancelled/).first().waitFor(); if ((await v.text()).includes('hospital')) shown.push(path); }
+  await v.page.locator('.appt.cancelled').click(); if ((await v.dialog().innerText()).includes('hospital')) shown.push('schedule dialog');
+  await rec.shot(v.page, 'Cancelled appointment as Records Viewer');
+  rec.is('Places that show the reason to the Records Viewer', shown, []);
+  const data: string[] = []; for (const path of ['/referrals/REF-1018', '/patients/WF-10023', '/appointments', '/reports/appointments', '/reports/appointments/export.csv']) if ((await v.send('GET', path)).text.includes('hospital')) data.push(path);
+  rec.is('Data that contains the reason', data, []);
 });
 tc('RB-08', async (app, rec) => {
   const a = await app.as('admin');

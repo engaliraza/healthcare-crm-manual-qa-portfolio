@@ -11,6 +11,7 @@ body { margin: 0; font-variant-numeric: tabular-nums; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1 { font-size: 1.6rem; line-height: 1.2; font-weight: 680; letter-spacing: -.012em; }
+h1, .eyebrow, .chosen { overflow-wrap: anywhere; } .rows > li > div { overflow-wrap: break-word; } .page-head > div:first-child, .chosen > div, .rows > li > div:first-child { min-width: 0; }
 h1:focus { outline: none; }
 h2 { font-size: 1rem; font-weight: 660; }
 h3 { font-size: .87rem; font-weight: 640; }

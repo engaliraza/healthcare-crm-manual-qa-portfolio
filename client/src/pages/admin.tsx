@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { api, showStamp, toQuery, useLoad, type Data } from '../api.ts';
-import { Badge, Button, Dialog, Empty, Filters, Loaded, Notice, Page, Pager, Section, Select, Table, fieldName } from '../ui.tsx';
+import { Badge, Button, DateFilter, Dialog, Empty, Filters, Loaded, Notice, Page, Pager, Section, Select, Table, fieldName } from '../ui.tsx';
 import { useUser } from '../shell.tsx';
 import { ROLE_LABEL, type Role } from '../../../shared/domain.ts';
 
@@ -34,7 +34,7 @@ export function AuditPage() {
   return <Page title="Audit log">
     <p className="lead">Entries name records by number. Patient values are not shown here.</p>
     <div className="filters no-print"><label><span>User</span><Select options={load.data?.users ?? []} empty="All" value={params.get('user') ?? ''} onChange={(e) => put('user', e.target.value)} /></label><label><span>Action</span><Select options={load.data?.actions ?? []} empty="All" value={params.get('action') ?? ''} onChange={(e) => put('action', e.target.value)} /></label>
-      <label><span>From</span><input type="date" value={params.get('from') ?? ''} onChange={(e) => put('from', e.target.value)} /></label><label><span>To</span><input type="date" value={params.get('to') ?? ''} onChange={(e) => put('to', e.target.value)} /></label>{toQuery(Object.fromEntries(params)) && <Button kind="quiet" onClick={() => setParams({})}>Clear filters</Button>}</div>
+      <DateFilter label="From" value={params.get('from') ?? ''} onChange={(v) => put('from', v)} /><DateFilter label="To" value={params.get('to') ?? ''} onChange={(v) => put('to', v)} />{toQuery(Object.fromEntries(params)) && <Button kind="quiet" onClick={() => setParams({})}>Clear filters</Button>}</div>
     <Loaded load={load} rows={10}>{(x) => <><Table label="Audit entries" rows={x.rows} empty={<Empty title="No entry matches." />} columns={[{ key: 'at', label: 'Time', render: (a) => showStamp(a.at), className: 'nowrap' }, { key: 'username', label: 'User' }, { key: 'action', label: 'Action' }, { key: 'entity', label: 'Record type' }, { key: 'ref', label: 'Record' },
       { key: 'changes', label: 'Changed', render: (a) => a.changes.map((c: Data) => ('after' in c ? `${fieldName(c.field)}: ${c.before} → ${c.after}` : fieldName(c.field))).join(', ') }]} /><Pager {...x as { page: number; pages: number; total: number }} noun="entrie" /></>}</Loaded>
   </Page>;

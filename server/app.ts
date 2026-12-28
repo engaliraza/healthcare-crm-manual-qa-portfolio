@@ -95,8 +95,8 @@ export function createApp() {
     return Object.fromEntries(Object.entries(errors).map(([k, m]) => [prefix + k, m]));
   };
   /** RULE-07. Stops with a warning unless the user confirmed a separate record and gave a reason. */
-  const checkDuplicate = (b: Row) => {
-    const matches = all('SELECT mrn, first_name, last_name, dob FROM patients WHERE dob = ?', d.cleanText(b.dob))
+  const checkDuplicate = (b: Row, except = '') => {
+    const matches = all('SELECT mrn, first_name, last_name, dob FROM patients WHERE dob = ? AND mrn <> ?', d.cleanText(b.dob), except)
       .filter((p) => d.nameKey(p.first_name) === d.nameKey(b.first_name) && d.nameKey(p.last_name) === d.nameKey(b.last_name));
     if (!matches.length) return '';
     if (!b.confirm_duplicate) throw refuse('A patient with the same name and date of birth already exists.', 'duplicate_patient', { matches });
@@ -140,10 +140,12 @@ export function createApp() {
       if (Number(req.body.version) !== before.version) throw refuse(`${before.updated_by_name} changed this record while you were editing. Your changes were not saved.`, 'stale');
       const v = patientValues(req.body);
       const changes = diff(before, v, PATIENT_FIELDS);
+      const identity = changes.some((c) => ['first_name', 'last_name', 'dob'].includes(c.field));
+      const reason = identity ? checkDuplicate(req.body, before.mrn) : '';
       if (changes.length) {
         run('UPDATE patients SET first_name=?, last_name=?, dob=?, phone=?, email=?, address=?, emergency_contact=?, version=version+1, updated_at=?, updated_by=? WHERE id=?',
           v.first_name, v.last_name, v.dob, v.phone, v.email, v.address, v.emergency_contact, nowIso(), u.id, before.id);
-        audit(u, 'Edited', 'Patient', before.mrn, { patientId: before.id, changes });
+        audit(u, 'Edited', 'Patient', before.mrn, { patientId: before.id, changes, reason });
       }
       return { mrn: before.mrn };
     }));
@@ -320,6 +322,7 @@ export function createApp() {
         const by = r.decided_by_name && ['approve', 'reject'].includes(action) ? ` ${r.decided_by_name} already decided it.` : '';
         throw refuse(`This action is not possible while the status is "${r.status_label}".${by}`, 'wrong_status');
       }
+      if (Number(req.body.version) !== r.version) throw refuse(`${r.updated_by_name} changed this referral after you opened it. Close this dialog, read the current details and then decide.`, 'stale');
       const reason = d.cleanText(req.body.reason);
       if (['reject', 'resubmit', 'withdraw'].includes(action)) {
         const problem = d.checkLength(reason, action === 'resubmit' ? 'Note' : 'Reason', 10, 500);
@@ -509,7 +512,7 @@ export function createApp() {
       let rows = q.listAppointments(u, { from: f.from, to: f.to, facility: f.facility, state: f.state });
       if (faulty('CF-04')) rows = rows.map((a) => ({ ...a, date: a.start_utc.slice(0, 10) }));
       return { title: 'Appointment report', counts: group(rows, ['Booked', 'Cancelled'], 'state_label'), rows, columns: [
-        { key: 'date', label: 'date' }, { key: 'start', label: 'start' }, { key: 'end', label: 'end' }, { key: 'zone_label', label: 'time_zone' }, { key: 'facility', label: 'facility' }, { key: 'room', label: 'room' },
+        { key: 'date', label: 'date' }, { key: 'start', label: 'start' }, { key: 'end', label: 'end' }, { key: 'zone_range', label: 'time_zone' }, { key: 'facility', label: 'facility' }, { key: 'room', label: 'room' },
         { key: 'ref', label: 'referral' }, { key: 'patient', label: 'patient' }, { key: 'mrn', label: 'patient_number' }, { key: 'state_label', label: 'state' }] };
     }
     const rows = q.listPolicies(u, { status: f.status, payer: f.payer });
