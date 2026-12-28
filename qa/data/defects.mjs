@@ -89,6 +89,12 @@ export const NATURAL = [
     expected: 'The date is accepted and the report is filtered.', actual: 'After the first digit of the year the field is cleared. The report stays unfiltered.',
     impact: 'Keyboard users cannot set a date range. Others may miss that the report is unfiltered.',
     rootCause: 'Each key press was written to the page address. The unfinished year 0002 was refused, and the redraw reset the field. Scripts did not notice, because they set the whole value at once.', fix: 'The field keeps its own value while typing and passes on complete dates only.', fixedIn: '0.9.2', regression: ['REP-01', 'REP-08', 'INS-03', 'AUD-03'] }),
+  D({ id: 'WF-014', title: 'A resubmitted referral still shows the old decision', module: 'Admissions decisions', reqs: ['FR-ADM-06', 'FR-ADM-02'], cases: ['ADM-07'], foundBy: 'Exploratory session CH-08', build: '0.9.2', severity: 'Medium', priority: 'P3',
+    why: 'Misleading, but the status itself is correct.',
+    preconditions: 'REF-1024 was rejected by Tobias Wexcombe on 6 December 2026.', data: 'Note "Letter received and logged today."', steps: ['As Intake Coordinator, open REF-1024 and resubmit it with the note.', 'Read the referral details.'],
+    expected: 'Status "Pending approval" and no decision. The earlier rejection is in the history.', actual: 'Status "Pending approval", but the details still say "Decided 6 Dec 2026, 10:20 ET, Tobias Wexcombe".',
+    impact: 'It looks as if the referral was already decided, so the next manager may skip it.',
+    rootCause: 'Resubmitting changed the status but left user and time of the earlier decision on the referral.', fix: 'Both are cleared on resubmission. The history is not changed.', fixedIn: '1.0.0', regression: ['ADM-01', 'ADM-04', 'ADM-07', 'E2E-01'] }),
 ];
 
 const steps = { login: (r) => `Log in to the faulty build as ${r}.` };

@@ -1,0 +1,710 @@
+{
+ "run": "R3-retest",
+ "title": "Retest of the exploratory findings with related regression",
+ "date": "2026-12-28",
+ "environment": "Windows 11, Node.js server on this computer, browser window 1280 x 860, browser time zone Asia/Karachi",
+ "records": [
+  {
+   "id": "AUT-08",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Screen after login as Billing User: Dashboard",
+    "Address: /",
+    "Dialogs still open: 0",
+    "Menu: [Dashboard, Patients, Referrals, Insurance, Reports]",
+    "Same role, other user: screen, user, dialogs: [Dashboard, Caspian Reedley, 0]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "AUT-08-1.png",
+     "caption": "Screen after a different user logged in"
+    }
+   ],
+   "startedAt": "2026-12-28T23:41:53.751Z",
+   "durationMs": 11896
+  },
+  {
+   "id": "PAT-03",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Saved name for O'Neill-Smith: Zelda O'Neill-Smith",
+    "Saved name for José: Zelda José",
+    "Saved name for St. Clair: Zelda St. Clair",
+    "Saved name for 60 letters: Zelda LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "Message for 61 letters: Last name can have at most 60 characters.",
+    "Message for Smith3: Last name can contain letters, spaces, hyphens, apostrophes and full stops only.",
+    "Message for Smith@: Last name can contain letters, spaces, hyphens, apostrophes and full stops only."
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:42:20.079Z",
+   "durationMs": 3255
+  },
+  {
+   "id": "PAT-05",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Empty phone: Contact phone is required.",
+    "Values: [(202) 555-0180, 99 New Street, Sampletown]",
+    "First history entry: 14 Dec 2026, 09:00 ET Edited WF-10001, by Imogen Fairweather Contact phone: 2025550101 → 2025550180 Address: 17 Invented Lane, Sampletown → 99 New Street, Sampletown",
+    "Names the user: true",
+    "Changed fields listed: 2",
+    "Shows old values: [true, true]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "PAT-05-1.png",
+     "caption": "History with old and new values"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:23.358Z",
+   "durationMs": 1433
+  },
+  {
+   "id": "PAT-06",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Warning: This patient may already exist",
+    "Without a reason: Reason needs at least 10 characters.",
+    "New record: WF-10029",
+    "History: 14 Dec 2026, 09:00 ET Created WF-10029, by Imogen Fairweather “Separate record confirmed: Different person, checked by address.”",
+    "Patients with this name: 2"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:42:24.811Z",
+   "durationMs": 767
+  },
+  {
+   "id": "PAT-11",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Warning: This patient may already exist",
+    "Link: /patients/WF-10002",
+    "Stored name: Larkspur",
+    "Only the address changed: [Odette Larkspur, 4 Changed Lane]",
+    "Saved with a reason: Bram Thistlewood",
+    "Latest history entry: 14 Dec 2026, 09:00 ET Edited WF-10001, by Imogen Fairweather First name: Odette → Bram Last name: Larkspur → Thistlewood Date of birth: 1984-03-11 → 1971-07-29 “Separate record confirmed: Different person, passport checked.”"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "PAT-11-1.png",
+     "caption": "Editing WF-10001 into the name and date of birth of WF-10002"
+    }
+   ],
+   "startedAt": "2026-12-28T23:41:53.752Z",
+   "durationMs": 2797
+  },
+  {
+   "id": "INT-04",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Warning for \"BRAM\" \"thistlewood \": Thistlewood, Bram WF-10002 · born 29 Jul 1971 Use this patient",
+    "Link: /patients/WF-10002",
+    "Warning for \"Bram  \" \"Thistlewood\": Thistlewood, Bram WF-10002 · born 29 Jul 1971 Use this patient",
+    "Link: /patients/WF-10002",
+    "Patients named Thistlewood: 1"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INT-04-1.png",
+     "caption": "Duplicate patient warning"
+    }
+   ],
+   "startedAt": "2026-12-28T23:41:56.585Z",
+   "durationMs": 1708
+  },
+  {
+   "id": "ADM-01",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "REF-1027 in the queue: true",
+    "Status: Approved",
+    "Decided: 14 Dec 2026, 09:00 ET, Marguerite Ashdown",
+    "Decided on: 14 Dec 2026, 09:00 ET, Marguerite Ashdown",
+    "REF-1027 in the queue after approval: false",
+    "Status for the Intake Coordinator: Approved"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-01-1.png",
+     "caption": "Approvals queue"
+    },
+    {
+     "file": "ADM-01-2.png",
+     "caption": "Approved referral with approver and time"
+    }
+   ],
+   "startedAt": "2026-12-28T23:41:58.334Z",
+   "durationMs": 2053
+  },
+  {
+   "id": "ADM-03",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Manager A: Approved",
+    "Manager B: This action is not possible while the status is \"Approved\". Marguerite Ashdown already decided it.",
+    "Status after reload: Approved",
+    "Decided: 14 Dec 2026, 09:00 ET, Marguerite Ashdown"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-03-1.png",
+     "caption": "Second decision is refused"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:00.435Z",
+   "durationMs": 2302
+  },
+  {
+   "id": "ADM-07",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Status after the correction: Rejected",
+    "Without a note: Note is required.",
+    "Status after resubmission: Pending approval",
+    "History contains rejection reason and note: [true, true]",
+    "In the queue: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-07-1.png",
+     "caption": "Resubmitted referral with preserved history"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:05.529Z",
+   "durationMs": 2766
+  },
+  {
+   "id": "ADM-13",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Programme and facility the manager sees: [Residential Programme, Riverside]",
+    "Intake Coordinator changed both",
+    "Approval from the outdated page: Imogen Fairweather changed this referral after you opened it. Close this dialog, read the current details and then decide.",
+    "Details after closing the dialog: [Outpatient Assessment, Mesa, Pending approval]",
+    "Second approval: Approved"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-13-1.png",
+     "caption": "Approval of a referral that changed in the meantime"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:02.808Z",
+   "durationMs": 2664
+  },
+  {
+   "id": "SCH-04",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "New time: Fri 18 Dec 2026, 15:00–16:00 EST",
+    "REF-1019 in the old slot: booked",
+    "Appointment: Appointments Fri 18 Dec 2026, 15:00–16:00 EST Assessment Room 1, Riverside · “Transport not available.” Cancelled",
+    "History: 14 Dec 2026, 09:00 ET Returned to scheduling REF-1016, by Imogen Fairweather Status: Scheduled → Approved 14 Dec 2026, 09:00 ET Cancelled · Appointment REF-1016, by Imogen Fairweather Appointment: 2026-12-18 15:00 EST, Assessment Room 1, Riverside → Cancelled “Transport not available.” 14 Dec 2026, 09:00 ET Rescheduled · Appoint",
+    "History has old slot, new slot, reason and user: [true, true, true, true]",
+    "Wynterset in the week view: false"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-04-1.png",
+     "caption": "History of a rescheduled and cancelled appointment"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:08.401Z",
+   "durationMs": 3303
+  },
+  {
+   "id": "SCH-05",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Browser time zone: Asia/Karachi",
+    "Dashboard: Quillfeather, Ines Admission Suite A, Riverside Wed 16 Dec 2026 23:30 EST",
+    "Schedule, column: Wed 16 Dec 23:30–00:30 EST Quillfeather, Ines Admission Suite A",
+    "Referral: Appointments Wed 16 Dec 2026, 23:30–00:30 EST Admission Suite A, Riverside Booked Reschedule Cancel booking",
+    "Patient record: Appointments Wed 16 Dec 2026, 23:30–00:30 EST Admission Suite A, Riverside · REF-1014 Booked",
+    "Report for 16 December: 16 Dec 2026 23:30 00:30 EST Riverside Admission Suite A REF-1014 Quillfeather, Ines WF-10003 Booked",
+    "Export: [REF-1014 2026-12-16 23:30 EST]",
+    "Listed in the report for 17 December: false"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-05-1.png",
+     "caption": "Appointment report for 16 December 2026"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:11.744Z",
+   "durationMs": 2678
+  },
+  {
+   "id": "SCH-09",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Riverside 01:30: booked",
+    "Riverside 02:30: 02:30 does not exist on this date in Riverside, because clocks go forward.",
+    "Riverside 03:00: booked",
+    "Mesa 02:30: booked",
+    "Stored times: [01:30 EST, 03:00 EDT, 02:30 MST]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-09-1.png",
+     "caption": "Local time that does not exist"
+    }
+   ],
+   "startedAt": "2026-12-28T23:41:53.960Z",
+   "durationMs": 3402
+  },
+  {
+   "id": "SCH-15",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Next week: Tue 22 Dec 09:00–10:00 MST Tansley, Marigold Admission Suite M1",
+    "Shown for Riverside, Mesa: [0, 1]",
+    "Buttons in the appointment dialog: [Close]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:41:59.657Z",
+   "durationMs": 1411
+  },
+  {
+   "id": "SCH-17",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Booking form: {\"REF-1019\":[\"Approved\",\"Verified\"],\"REF-1021\":[\"Approved\",\"Not eligible\"],\"REF-1022\":[\"Approved\",\"Self-pay\"]}",
+    "Referral pages: [Verified, Not eligible]",
+    "Facility for REF-1019, then REF-1022: [Riverside, Mesa]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:42:01.111Z",
+   "durationMs": 1927
+  },
+  {
+   "id": "SCH-18",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "01:30 and 04:00: [booked, booked]",
+    "Referral: [Sun 14 Mar 2027, 01:30 EST–03:00 EDT, Sun 14 Mar 2027, 04:00–04:30 EDT]",
+    "Report: [01:30 03:00 EST/EDT, 04:00 04:30 EDT]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-18-1.png",
+     "caption": "Appointments on the day of the clock change"
+    }
+   ],
+   "startedAt": "2026-12-28T23:41:57.394Z",
+   "durationMs": 2226
+  },
+  {
+   "id": "INS-03",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Referrals listed: [REF-1020, REF-1021, REF-1022, REF-1023, REF-1024]",
+    "Counts above zero: {\"Approved\":4,\"Rejected\":1}",
+    "Total and sum of counts: [5, 5]",
+    "Rows in the export: [REF-1020, REF-1021, REF-1022, REF-1023, REF-1024]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INS-03-1.png",
+     "caption": "Referral status report, 3 to 5 December 2026"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:09.823Z",
+   "durationMs": 1505
+  },
+  {
+   "id": "RB-03",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Referral page: clinical texts found: []",
+    "Data received by the page: clinical texts found: []",
+    "Search for the marker: Referrals\nExport CSV\nReferral number, patient or patient number\nSearch\nStatus\nAll\nPending approval\nApproved\nScheduled\nAdmitted\nDischarged\nRejected\nWithdrawn\nSource\nAll\nExternal provider\nInternal department\nPriority\nAll\nRoutine\nUrgent\nFacility\nAll\nRiverside\nMesa\nClear filters\nNo referral matches.\n\nChange the search or clear the filters.\n\n0 referrals",
+    "Export file: referrals.csv",
+    "Referral list export: columns: [referral, patient, patient_number, source, referring_provider, programme, facility, priority, received_date, status, assigned_clinician]",
+    "Referral list export: clinical texts found: []",
+    "Print view: clinical texts found: []",
+    "Referral report on screen: clinical texts found: []",
+    "Referral report export: clinical texts found: []",
+    "Control: clinical texts in the Clinician export: [NOTE-MARKER-7731, travels from another state]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "RB-03-1.png",
+     "caption": "REF-1014 as Billing User: no clinical notes section"
+    },
+    {
+     "file": "RB-03-2.png",
+     "caption": "Referral report as Billing User"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:05.739Z",
+   "durationMs": 3369
+  },
+  {
+   "id": "RB-07",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "History of the Intake Coordinator shows new and old text: [true, true]",
+    "Records Viewer: protected texts on the page: []",
+    "Records Viewer: protected texts in the received data: []",
+    "Records Viewer: history still lists the rejection: true",
+    "Billing User: protected texts on the page: []",
+    "Billing User: protected texts in the received data: []",
+    "Billing User: history still lists the rejection: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "RB-07-1.png",
+     "caption": "REF-1024 as Records Viewer"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:09.252Z",
+   "durationMs": 2960
+  },
+  {
+   "id": "RB-09",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "38 request types sent as 6 roles: 90 combinations permitted by the matrix, 138 not permitted",
+    "Differences from the matrix: []",
+    "Without login: [401]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:42:15.603Z",
+   "durationMs": 4349
+  },
+  {
+   "id": "RB-10",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Intake Coordinator sees the reason: true",
+    "Places that show the reason to the Records Viewer: []",
+    "Data that contains the reason: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "RB-10-1.png",
+     "caption": "Cancelled appointment as Records Viewer"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:12.285Z",
+   "durationMs": 3263
+  },
+  {
+   "id": "REP-01",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Totals after each filter: 32, 7, 2, 2",
+    "Rows: [REF-1028, REF-1030]",
+    "Filters named on the report: Filters: From: 10 Dec 2026 · Status: Pending approval · Facility: Mesa"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:42:11.363Z",
+   "durationMs": 2763
+  },
+  {
+   "id": "REP-08",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Message: The end date cannot be before the start date.",
+    "Tables and counts shown: [0, 0]",
+    "After the correction: 0 Pending approval 0 Approved 7 Scheduled 5 Admitted 0 Discharged 1 Rejected 1 Withdrawn 14 Total"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "REP-08-1.png",
+     "caption": "Message for a reversed date range"
+    }
+   ],
+   "startedAt": "2026-12-28T23:41:53.749Z",
+   "durationMs": 1465
+  },
+  {
+   "id": "REP-10",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Report: field after typing, errors while typing: [2026-12-12, []]",
+    "Report: filter line: Filters: From: 12 Dec 2026",
+    "Audit log: field, address: [2026-12-12, ?from=2026-12-12]",
+    "Report after deleting the date: Filters: none"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "REP-10-1.png",
+     "caption": "Report after typing a date"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:14.158Z",
+   "durationMs": 6265
+  },
+  {
+   "id": "AUD-03",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Users and actions listed: [[\"tobias.wexcombe\"], [\"Approved\"]]",
+    "Dates listed: 5 Dec 2026, 10:20 ET, 4 Dec 2026, 10:20 ET, 2 Dec 2026, 10:20 ET, 1 Dec 2026, 10:20 ET",
+    "Patient last names (28) found in 15 pages of data: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:41:55.252Z",
+   "durationMs": 2741
+  },
+  {
+   "id": "UX-01",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "36 combinations of screen and width opened",
+    "Pages that scroll sideways: []",
+    "Main action not visible: []",
+    "Table area at 390 pixels scrolls on its own: true",
+    "Menu at 390 pixels opens and leads to Patients"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "UX-01-1.png",
+     "caption": "Schedule at 768 pixels"
+    },
+    {
+     "file": "UX-01-2.png",
+     "caption": "Dashboard at 390 pixels"
+    }
+   ],
+   "startedAt": "2026-12-28T23:41:58.174Z",
+   "durationMs": 26087
+  },
+  {
+   "id": "UX-02",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Pages that scroll sideways at 320 pixels: []",
+    "Booking form completed and saved at 320 pixels"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "UX-02-1.png",
+     "caption": "Referral at 320 pixels"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:24.296Z",
+   "durationMs": 3086
+  },
+  {
+   "id": "UX-04",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Focus after opening: dialog",
+    "Focus during ten Tab presses: dialog, body",
+    "Focus after Escape: Reject",
+    "Status: Pending approval"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:42:27.399Z",
+   "durationMs": 590
+  },
+  {
+   "id": "UX-13",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Open dialogs: Wynterset, Alaric + Cancel this appointment?",
+    "Focus: TEXTAREA",
+    "After one Escape: Wynterset, Alaric",
+    "After the second Escape: none",
+    "Focus afterwards: 10:00–11:00 EST\nWynterset, Alaric\nAssessment Room 1"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-28T23:42:28.011Z",
+   "durationMs": 1255
+  },
+  {
+   "id": "UX-14",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "Name on the record: ZeldaLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "Pages that scroll sideways: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "UX-14-1.png",
+     "caption": "Long name at 390 pixels"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:29.285Z",
+   "durationMs": 2202
+  },
+  {
+   "id": "E2E-01",
+   "run": "R3-retest",
+   "build": "0.9.2",
+   "browser": "chromium 161.0.8219.4",
+   "status": "Passed",
+   "actual": [
+    "REF-1033 and policy ORL1234567 saved for WF-10029",
+    "Booking for today: booked",
+    "Admission before verification: No verified insurance policy. Ask Billing to verify a policy, or mark the referral as self-pay.",
+    "Status sequence: [Pending approval, Rejected, Pending approval, Approved, Scheduled, Admitted, Discharged]",
+    "History, oldest first: [Created, Rejected, Resubmitted, Approved, Booked, Scheduled, Admitted, Discharged]",
+    "Users: [Imogen, Marguerite, Imogen, Marguerite, Imogen, Imogen, Marguerite, Marguerite]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "E2E-01-1.png",
+     "caption": "Complete history from creation to discharge"
+    }
+   ],
+   "startedAt": "2026-12-28T23:42:03.073Z",
+   "durationMs": 6658
+  }
+ ]
+}

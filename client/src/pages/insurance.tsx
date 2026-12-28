@@ -12,7 +12,7 @@ function StatusControl({ policy, reload }: { policy: Data; reload: () => void })
   if (!can(user.role, 'insurance.verify')) return null;
   return <>
     <span className="inline-actions">{POLICY_TRANSITIONS[policy.status as PolicyStatus].map((s) => <Button key={s} onClick={() => setTo(s)}>{VERB[s]}</Button>)}</span>
-    {to && <ReasonDialog title={`${VERB[to]}?`} intro={<>{policy.payer}, member identifier <strong>{policy.member_id}</strong>. The status changes from “{policy.status_label}” to “{POLICY_STATUS[to]}”.</>} confirm={VERB[to]} onClose={() => setTo(null)}
+    {to && <ReasonDialog title={`${VERB[to]}?`} intro={<>{policy.payer}, member identifier <strong>{policy.member_id}</strong>. The status changes from “{policy.status_label}” to “{POLICY_STATUS[to]}”.</>} confirm={VERB[to]} onClose={() => { setTo(null); reload(); }}
       onConfirm={async () => { await api(`/policies/${policy.id}/status`, 'POST', { status: to, version: policy.version }); setTo(null); say(`Policy ${policy.member_id} is now “${POLICY_STATUS[to]}”.`); reload(); }} />}
   </>;
 }

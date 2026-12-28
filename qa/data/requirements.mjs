@@ -264,6 +264,7 @@ export const OPEN_QUESTIONS = [
   { id: 'OQ-03', text: 'When a policy expires after admission, should the referral be flagged?', handling: 'Not covered in this release.' },
   { id: 'OQ-04', text: 'How long should audit entries be kept?', handling: 'No retention rule is defined; nothing is deleted except by the demonstration reset.' },
   { id: 'OQ-05', text: 'Should an Admissions Manager be allowed to edit a referral and then ask a second manager to approve it if the first manager is the only person on shift?', handling: 'RULE-02 is applied strictly.' },
+  { id: 'OQ-06', text: 'What is the maximum length of address, emergency contact, policy holder and group number?', handling: 'No limit is defined. Long values were shown correctly; a limit should be agreed.' },
 ];
 
 // Questions raised in the original draft pack and how the requirements now answer them.

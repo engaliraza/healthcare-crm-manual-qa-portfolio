@@ -1,0 +1,145 @@
+[
+ {
+  "id": "WF-001",
+  "before": {
+   "build": "0.9.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Confirmation: Patient WF-10029 created.. Dialog: Leave without saving?. Address: /patients/new",
+   "shots": [
+    {
+     "file": "WF-001-before-1.png",
+     "caption": "The patient is saved and the warning about unsaved changes appears at the same time"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Confirmation: Patient WF-10029 created.. Dialog: none. Address: /patients/WF-10029",
+   "shots": [
+    {
+     "file": "WF-001-after-1.png",
+     "caption": "The saved record opens"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "WF-007",
+  "before": {
+   "build": "0.9.1",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Dialog: none. Patients named Thistlewood: 2",
+   "shots": [
+    {
+     "file": "WF-007-before-1.png",
+     "caption": "Two patients with the same name and date of birth, no warning was shown"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Dialog: This patient may already exist. Patients named Thistlewood: 1",
+   "shots": [
+    {
+     "file": "WF-007-after-1.png",
+     "caption": "The warning links to the existing patient"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "WF-014",
+  "before": {
+   "build": "0.9.2",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Status: Pending approval. Decision in the details: Decided 6 Dec 2026, 10:20 ET, Tobias Wexcombe",
+   "shots": [
+    {
+     "file": "WF-014-before-1.png",
+     "caption": "Details of REF-1024 after the resubmission"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Status: Pending approval. Decision in the details: none",
+   "shots": [
+    {
+     "file": "WF-014-after-1.png",
+     "caption": "Details of REF-1024 after the resubmission"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "CTL-01",
+  "before": {
+   "build": "1.0.0 faulty (CF-01)",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Columns: referral, patient, patient_number, source, referring_provider, programme, facility, priority, received_date, status, assigned_clinician, clinical_notes. Marker in the file: yes",
+   "shots": [
+    {
+     "file": "CTL-01-before-1.png",
+     "caption": "REF-1014 as Billing User: the screen shows no clinical notes"
+    },
+    {
+     "file": "CTL-01-before-2.png",
+     "caption": "The exported file contains the clinical notes"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Columns: referral, patient, patient_number, source, referring_provider, programme, facility, priority, received_date, status, assigned_clinician. Marker in the file: no",
+   "shots": [
+    {
+     "file": "CTL-01-after-1.png",
+     "caption": "REF-1014 as Billing User: the screen shows no clinical notes"
+    },
+    {
+     "file": "CTL-01-after-2.png",
+     "caption": "The exported file has no clinical notes column"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "CTL-08",
+  "before": {
+   "build": "1.0.0 faulty (CF-08)",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Account role: Billing User. Role in the open session: Admissions Manager. Status of REF-1027: Approved",
+   "shots": [
+    {
+     "file": "CTL-08-before-1.png",
+     "caption": "Approved by a user who is a Billing User by now"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Account role: Billing User. Role in the open session: Billing User. Status of REF-1027: Pending approval",
+   "shots": [
+    {
+     "file": "CTL-08-after-1.png",
+     "caption": "The approval is refused and the role on the left has changed"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ }
+]

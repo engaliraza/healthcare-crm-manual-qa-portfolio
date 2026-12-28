@@ -14,12 +14,12 @@ export const FAULT_FOR: Record<string, string> = { 'RB-03': 'CF-01', 'INS-05': '
 
 export type Server = { url: string; child: ChildProcess; stop: () => Promise<void>; output: () => string };
 let nextPort = 0;
-export async function startServer(options: { env?: Record<string, string>; db?: string; faults?: string[]; script?: string } = {}): Promise<Server> {
+export async function startServer(options: { root?: string; env?: Record<string, string>; db?: string; faults?: string[]; script?: string } = {}): Promise<Server> {
   const port = Number(process.env.PORT_BASE ?? 4500) + (Number(process.env.TEST_PARALLEL_INDEX ?? 0) * 40) + (nextPort++ % 40);
   mkdirSync(resolve(TMP, 'db'), { recursive: true });
   const db = options.db ?? resolve(TMP, `db/${process.pid}-${port}.db`);
   const script = options.script ?? (options.faults?.length ? 'server/start-faulty.ts' : 'server/start.ts');
-  const child = spawn(process.execPath, [script, ...(options.faults ?? [])], { cwd: ROOT, env: { ...process.env, PORT: String(port), DEMO_DB: db, ...options.env } });
+  const child = spawn(process.execPath, [script, ...(options.faults ?? [])], { cwd: options.root ?? ROOT, env: { ...process.env, PORT: String(port), DEMO_DB: db, ...options.env } });
   let text = '';
   child.stdout.on('data', (d) => { text += d; });
   child.stderr.on('data', (d) => { text += d; });

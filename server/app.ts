@@ -341,6 +341,8 @@ export function createApp() {
           audit(u, 'Cancelled', 'Appointment', r.ref, { patientId: r.patient_id, referralId: r.id, reason: 'Referral withdrawn' });
         }
       }
+      // A new round starts with a resubmission. The earlier decision stays in the history only.
+      if (action === 'resubmit') run('UPDATE referrals SET decided_by = NULL, decided_at = NULL WHERE id = ?', r.id);
       setStatus(u, r, t.to, { approve: 'Approved', reject: 'Rejected', resubmit: 'Resubmitted', withdraw: 'Withdrawn', admit: 'Admitted', discharge: 'Discharged' }[action], reason, action === 'approve' || action === 'reject');
     });
     res.json({ ok: true });
@@ -598,7 +600,7 @@ export function createApp() {
   const dist = resolve(import.meta.dirname, '../dist');
   if (existsSync(dist)) {
     app.use(express.static(dist, { index: false }));
-    app.get(/.*/, (_req, res) => { res.sendFile(resolve(dist, 'index.html')); });
+    app.get(/.*/, (_req, res) => { res.sendFile('index.html', { root: dist }); });
   }
   return app;
 }

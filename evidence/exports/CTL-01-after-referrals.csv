@@ -1,0 +1,30 @@
+﻿referral,patient,patient_number,source,referring_provider,programme,facility,priority,received_date,status,assigned_clinician
+REF-1001,"Harrowgate, Quentin",WF-10028,External provider,Saltmarsh Community Clinic,Residential Programme,Riverside,Routine,2026-10-20,Discharged,Dr Linnea Marsh
+REF-1002,"Silverbrook, Evander",WF-10022,External provider,Provider Alpha (fictional),Partial Day Programme,Riverside,Routine,2026-10-22,Discharged,Dr Anselm Birchall
+REF-1003,"Stillwater, Ambrose",WF-10012,External provider,"Old Quarry Hospital, Social Work",Residential Programme,Riverside,Routine,2026-10-27,Withdrawn,
+REF-1004,"Pell, Ignatius",WF-10018,Internal department,Outpatient Assessment Team,Outpatient Assessment,Mesa,Routine,2026-10-29,Discharged,"Odile Crane, Nurse Practitioner"
+REF-1005,"Applegarth, Rufus",WF-10010,External provider,Provider Alpha (fictional),Residential Programme,Riverside,Routine,2026-11-03,Admitted,Dr Linnea Marsh
+REF-1007,"Underhill-Rowe, Jasper",WF-10004,External provider,Saltmarsh Community Clinic,Residential Programme,Mesa,Routine,2026-11-09,Admitted,"Odile Crane, Nurse Practitioner"
+REF-1008,"Hollowell, Beatrix",WF-10021,Internal department,Community Outreach Desk,Partial Day Programme,Riverside,Routine,2026-11-11,Admitted,Dr Linnea Marsh
+REF-1009,"Fernsby, Lucian",WF-10006,External provider,"Old Quarry Hospital, Social Work",Outpatient Assessment,Mesa,Routine,2026-11-12,Withdrawn,
+REF-1011,"Thistlewood, Bram",WF-10002,External provider,Provider Alpha (fictional),Intensive Outpatient,Riverside,Routine,2026-11-19,Rejected,
+REF-1012,"Duskwell, Philippa",WF-10013,External provider,Saltmarsh Community Clinic,Residential Programme,Riverside,Routine,2026-11-23,Scheduled,Dr Linnea Marsh
+REF-1013,"Frost-Vale, Wilhelmina",WF-10015,Internal department,Outpatient Assessment Team,Partial Day Programme,Riverside,Routine,2026-11-24,Scheduled,Dr Anselm Birchall
+REF-1014,"Quillfeather, Ines",WF-10003,External provider,Provider Alpha (fictional),Residential Programme,Riverside,Routine,2026-11-25,Scheduled,Dr Linnea Marsh
+REF-1015,"Hazelgrove, Cormac",WF-10008,External provider,Thistle Lane Counselling,Outpatient Assessment,Mesa,Routine,2026-11-27,Scheduled,"Odile Crane, Nurse Practitioner"
+REF-1016,"Wynterset, Alaric",WF-10026,External provider,Saltmarsh Community Clinic,Intensive Outpatient,Riverside,Routine,2026-11-30,Scheduled,Dr Anselm Birchall
+REF-1017,"Nightjar, Thaddeus",WF-10020,External provider,"Old Quarry Hospital, Social Work",Residential Programme,Riverside,Urgent,2026-12-01,Scheduled,Dr Linnea Marsh
+REF-1018,"Tansley, Marigold",WF-10023,Internal department,Community Outreach Desk,Partial Day Programme,Mesa,Routine,2026-12-01,Scheduled,"Odile Crane, Nurse Practitioner"
+REF-1019,"Merriweather, Calliope",WF-10017,External provider,Provider Alpha (fictional),Outpatient Assessment,Riverside,Routine,2026-12-02,Approved,Dr Anselm Birchall
+REF-1020,"Marchwick, Élodie",WF-10007,External provider,Saltmarsh Community Clinic,Residential Programme,Riverside,Routine,2026-12-03,Approved,Dr Linnea Marsh
+REF-1021,"Greenmantle, Saoirse",WF-10011,External provider,Thistle Lane Counselling,Intensive Outpatient,Riverside,Routine,2026-12-03,Approved,Dr Anselm Birchall
+REF-1022,"Cobblestone, Rosalind",WF-10019,Internal department,Outpatient Assessment Team,Partial Day Programme,Mesa,Routine,2026-12-04,Approved,"Odile Crane, Nurse Practitioner"
+REF-1024,"Ashenford, Juniper",WF-10025,External provider,Provider Alpha (fictional),Outpatient Assessment,Mesa,Routine,2026-12-05,Rejected,
+REF-1025,"O'Thornby, Maeve",WF-10005,Internal department,Night Helpline,Intensive Outpatient,Riverside,Urgent,2026-12-07,Pending approval,
+REF-1026,"Winterbourne, Tabitha",WF-10009,External provider,Thistle Lane Counselling,Residential Programme,Riverside,Routine,2026-12-08,Pending approval,
+REF-1027,"Larkspur, Odette",WF-10001,External provider,Provider Alpha (fictional),Residential Programme,Riverside,Routine,2026-12-09,Pending approval,
+REF-1028,"Millbrook, Seraphina",WF-10027,External provider,Saltmarsh Community Clinic,Partial Day Programme,Mesa,Routine,2026-12-10,Pending approval,
+REF-1029,"Silverbrook, Evander",WF-10022,Internal department,Outpatient Assessment Team,Outpatient Assessment,Riverside,Routine,2026-12-11,Pending approval,
+REF-1030,"Pell, Ignatius",WF-10018,Internal department,Community Outreach Desk,Intensive Outpatient,Mesa,Routine,2026-12-11,Pending approval,
+REF-1031,"Stillwater, Ambrose",WF-10012,External provider,"Old Quarry Hospital, Social Work",Partial Day Programme,Riverside,Urgent,2026-12-13,Pending approval,
+REF-1032,"Fernsby, Lucian",WF-10006,External provider,Provider Alpha (fictional),Residential Programme,Mesa,Routine,2026-12-13,Rejected,
