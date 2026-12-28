@@ -1,0 +1,41 @@
+{
+  "name": "wrenfield-admissions-demo",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Fictional healthcare admissions CRM used as the system under test in a manual QA portfolio. All data is invented.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node server/start.ts",
+    "start:faulty": "node server/start-faulty.ts",
+    "build": "vite build",
+    "seed": "node server/seed-cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test --config qa/automation/playwright.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/public-sans": "^6.0.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "express": "^5.3.0",
+    "lucide-react": "^1.96.0",
+    "luxon": "^3.7.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "vite": "^8.4.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/express": "^5.0.6",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.2",
+    "pdfjs-dist": "^6.5.438",
+    "typescript": "^7.1.2"
+  }
+}

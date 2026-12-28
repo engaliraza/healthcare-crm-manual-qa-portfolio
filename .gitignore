@@ -1,0 +1,23 @@
+node_modules/
+/dist/
+/data/
+*.db
+*.db-shm
+*.db-wal
+.env*
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+.claude/
+.playwright-mcp/
+# Playwright working files (curated results are kept in qa/results and evidence)
+test-results/
+playwright-report/
+qa/automation/.tmp/
+# Never part of the public repository
+private*/
+*interview*/
+handoff*/
