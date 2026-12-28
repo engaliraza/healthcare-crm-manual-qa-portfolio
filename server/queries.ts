@@ -90,7 +90,7 @@ export function referralExport(user: User, rows: Row[]) {
 export function shapeAppointment(a: Row): Row {
   const start = local(a.start_utc, a.zone);
   const end = local(a.end_utc, a.zone);
-  return { ...a, patient: `${a.last_name}, ${a.first_name}`, date: start.toISODate(), start: start.toFormat('HH:mm'), end: end.toFormat('HH:mm'), zone_label: start.toFormat('ZZZZ'), day_label: start.setLocale('en-US').toFormat('ccc d LLL yyyy'), state_label: a.state === 'booked' ? 'Booked' : 'Cancelled' };
+  return { ...a, patient: `${a.last_name}, ${a.first_name}`, date: start.toISODate(), start: start.toFormat('HH:mm'), end: end.toFormat('HH:mm'), end_date: end.toISODate(), zone_label: start.toFormat('ZZZZ'), day_label: start.setLocale('en-US').toFormat('ccc d LLL yyyy'), state_label: a.state === 'booked' ? 'Booked' : 'Cancelled' };
 }
 export const APPOINTMENT_SQL = `SELECT a.*, r.ref, r.status AS referral_status, p.id AS patient_id, p.mrn, p.first_name, p.last_name, p.restricted, ro.name AS room, f.id AS facility_id, f.name AS facility, f.zone
   FROM appointments a JOIN referrals r ON r.id = a.referral_id JOIN patients p ON p.id = r.patient_id JOIN rooms ro ON ro.id = a.room_id JOIN facilities f ON f.id = ro.facility_id`;

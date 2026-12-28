@@ -1,5 +1,5 @@
 import { cloneElement, useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from 'react';
-import { Link, useBlocker, useSearchParams } from 'react-router';
+import { Link, useBlocker, useNavigate, useSearchParams } from 'react-router';
 import { AlertTriangle, ArrowDown, ArrowUp, ChevronsUpDown, X } from 'lucide-react';
 import { ApiFailure, showStamp, type Data } from './api.ts';
 import type { FieldErrors } from '../../shared/domain.ts';
@@ -10,7 +10,7 @@ const TONE: Record<string, string> = {
 };
 export const Badge = ({ children }: { children: string }) => <span className={`badge ${TONE[children] ?? 'grey'}`}>{children}</span>;
 
-export function Button({ kind = 'secondary', busy, children, ...rest }: { kind?: 'primary' | 'secondary' | 'danger' | 'quiet'; busy?: boolean } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+export function Button({ kind = 'secondary', busy, children, ...rest }: { kind?: 'primary' | 'secondary' | 'danger' | 'quiet'; busy?: boolean } & React.ComponentProps<'button'>) {
   return <button type="button" {...rest} className={`btn ${kind} ${rest.className ?? ''}`} disabled={rest.disabled || busy} aria-busy={busy || undefined}>{busy ? 'Working…' : children}</button>;
 }
 
@@ -71,6 +71,7 @@ export function useForm<T extends Data>(initial: T) {
   const [busy, setBusy] = useState(false);
   const running = useRef(false);
   const start = useRef(JSON.stringify(initial));
+  const clearError = (key: string) => setErrors((e) => { const { [key]: _drop, ...rest } = e; return rest; });
   const form = useRef<HTMLFormElement>(null);
   const set = (key: keyof T, value: unknown) => { setValues((v) => ({ ...v, [key]: value })); setErrors((e) => { const { [key as string]: _drop, ...rest } = e; return rest; }); };
   const bind = (key: keyof T) => ({ value: values[key] ?? '', onChange: (e: { target: { value: string } }) => set(key, e.target.value) });
@@ -80,12 +81,13 @@ export function useForm<T extends Data>(initial: T) {
     setFailure(null);
     const found = check();
     if (Object.keys(found).length) return showErrors(found);
+    setErrors({});
     running.current = true; setBusy(true);
     try { await send(); }
     catch (error) { const f = error as ApiFailure; setFailure(f); if (Object.keys(f.fields ?? {}).length) showErrors(f.fields); }
     finally { running.current = false; setBusy(false); }
   };
-  return { values, setValues, set, bind, errors, failure, setFailure, busy, submit, form, dirty: JSON.stringify(values) !== start.current, clean: () => { start.current = JSON.stringify(values); } };
+  return { values, setValues, set, bind, clearError, errors, failure, setFailure, busy, submit, form, dirty: JSON.stringify(values) !== start.current, clean: () => { start.current = JSON.stringify(values); } };
 }
 export function FormProblems({ errors, failure, children }: { errors: FieldErrors; failure: ApiFailure | null; children?: ReactNode }) {
   const n = Object.keys(errors).length;
@@ -109,6 +111,13 @@ export function Dialog({ title, onClose, children, footer }: { title: string; on
     <div className="dialog-body">{children}</div>
     {footer && <div className="dialog-foot">{footer}</div>}
   </dialog>;
+}
+/** Opens the next page after a save. It runs in an effect, so the guard for unsaved changes is already off. */
+export function useAfterSave() {
+  const navigate = useNavigate();
+  const [next, setNext] = useState('');
+  useEffect(() => { if (next) void navigate(next, { replace: true }); }, [next]);
+  return { saved: Boolean(next), goTo: setNext };
 }
 export function LeaveGuard({ when }: { when: boolean }) {
   const blocker = useBlocker(({ currentLocation, nextLocation }) => when && currentLocation.pathname !== nextLocation.pathname);

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { api, showDate, showStamp, toQuery, useLoad, type Data } from '../api.ts';
-import { Badge, Button, Dialog, Empty, Facts, Field, Filters, FormProblems, History, LeaveGuard, Loaded, Page, Pager, ReasonDialog, Restricted, Section, Table, useForm } from '../ui.tsx';
+import { Badge, Button, Dialog, Empty, Facts, Field, Filters, FormProblems, History, LeaveGuard, Loaded, Page, Pager, ReasonDialog, Restricted, Section, Table, useAfterSave, useForm } from '../ui.tsx';
 import { useUser } from '../shell.tsx';
 import { PolicyTable } from './insurance.tsx';
 import { ageOn, can, CONSENT_METHODS, CONSENT_ROLES, isRealDate, REFERRAL_STATUS, ROLE_LABEL, validatePatient, type FieldErrors, type Role } from '../../../shared/domain.ts';
@@ -61,13 +61,12 @@ function PatientEditor({ patient, reload }: { patient?: Data; reload?: () => voi
   const navigate = useNavigate();
   const f = useForm<Data>(patient ? { ...Object.fromEntries(Object.keys(EMPTY_PATIENT).map((k) => [k, patient[k]])), version: patient.version } : EMPTY_PATIENT);
   const [matches, setMatches] = useState<Data[] | null>(null);
-  const [saved, setSaved] = useState('');
+  const { saved, goTo } = useAfterSave();
   const save = (extra: Data = {}) => f.submit(() => (meta.faulty ? {} : validatePatient(f.values, meta.today)), async () => {
     try {
       const p = await api(patient ? `/patients/${patient.mrn}` : '/patients', patient ? 'PUT' : 'POST', { ...f.values, ...extra });
-      f.clean(); setSaved(p.mrn);
       say(patient ? 'Patient details saved.' : `Patient ${p.mrn} created.`);
-      setTimeout(() => navigate(`/patients/${p.mrn}`, { replace: true }));
+      goTo(`/patients/${p.mrn}`);
     } catch (e: any) { if (e.code === 'duplicate_patient') return setMatches(e.body.matches); throw e; }
   });
   return <Page title={patient ? `Edit ${patient.first_name} ${patient.last_name}` : 'New patient'} eyebrow={patient?.mrn}>

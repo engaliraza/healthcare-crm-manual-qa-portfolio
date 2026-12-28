@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { api, showDate, toQuery, useLoad, type Data } from '../api.ts';
-import { Badge, Button, Dialog, Field, FormProblems, LeaveGuard, Loaded, Notice, Page, ReasonDialog, Select, useForm } from '../ui.tsx';
+import { Badge, Button, Dialog, Field, FormProblems, LeaveGuard, Loaded, Notice, Page, ReasonDialog, Select, useAfterSave, useForm } from '../ui.tsx';
 import { useUser } from '../shell.tsx';
 import { can, DURATIONS, isRealDate, shiftDate, type FieldErrors } from '../../../shared/domain.ts';
 
@@ -60,8 +60,8 @@ const slotErrors = (v: Data): FieldErrors => {
 function SlotFields({ f, lookups, except }: { f: ReturnType<typeof useForm<Data>>; lookups: Data; except?: number }) {
   const v = f.values;
   const facility = lookups.facilities.find((x: Data) => String(x.id) === String(v.facility_id));
-  const day = useLoad(v.facility_id && isRealDate(v.date) ? `/appointments${toQuery({ from: v.date, to: v.date, facility: v.facility_id, state: 'booked' })}` : null);
-  const busy = (day.data?.rows ?? []).filter((a: Data) => String(a.room_id) === String(v.room_id) && a.id !== except);
+  const day = useLoad(v.facility_id && isRealDate(v.date) ? `/appointments${toQuery({ from: shiftDate(v.date, { days: -1 }), to: v.date, facility: v.facility_id, state: 'booked' })}` : null);
+  const busy = (day.data?.rows ?? []).filter((a: Data) => String(a.room_id) === String(v.room_id) && a.id !== except && (a.date === v.date || (a.end_date === v.date && a.end !== '00:00')));
   return <><div className="grid">
     <Field label="Facility" required><Select options={lookups.facilities.map((x: Data) => ({ value: x.id, label: x.name }))} empty="Choose…" value={v.facility_id} onChange={(e) => { f.set('facility_id', e.target.value); f.set('room_id', ''); }} /></Field>
     <Field label="Room" required error={f.errors.room_id}><Select options={lookups.rooms.filter((r: Data) => String(r.facility_id) === String(v.facility_id)).map((r: Data) => ({ value: r.id, label: r.name }))} empty="Choose…" {...f.bind('room_id')} /></Field>
@@ -69,7 +69,7 @@ function SlotFields({ f, lookups, except }: { f: ReturnType<typeof useForm<Data>
     <Field label="Start time" required error={f.errors.time} hint={facility ? `Local time in ${facility.name} (${facility.zone === 'America/Phoenix' ? 'Arizona time' : 'Eastern Time'}).` : undefined}><Select options={TIMES} empty="Choose…" {...f.bind('time')} /></Field>
     <Field label="Duration" required error={f.errors.duration}><Select options={DURATIONS.map((n) => ({ value: n, label: `${n} minutes` }))} {...f.bind('duration')} /></Field>
   </div>
-  {v.room_id && day.data && <p className="hint">{busy.length ? `Already booked in this room on this date: ${busy.map((a: Data) => `${a.start}–${a.end}`).join(', ')}.` : 'This room has no other booking on this date.'}</p>}</>;
+  {v.room_id && day.data && <p className="hint">{busy.length ? `Already booked in this room on this date: ${busy.map((a: Data) => `${a.start}–${a.end}${a.date === v.date ? '' : ' (starts the evening before)'}`).join(', ')}.` : 'This room has no other booking on this date.'}</p>}</>;
 }
 function MoveDialog({ a, onClose, onDone }: { a: Data; onClose: () => void; onDone: () => void }) {
   const lookups = useLoad('/lookups');
@@ -86,14 +86,14 @@ export function BookPage() {
   const [params] = useSearchParams();
   const lookups = useLoad('/lookups');
   const f = useForm<Data>({ referral: params.get('referral') ?? '', facility_id: '', room_id: '', date: '', time: '', duration: 60 });
-  const [saved, setSaved] = useState(false);
+  const { saved, goTo } = useAfterSave();
   const options = useLoad('/referrals?status=approved,scheduled&sort=patient');
   const referral = useLoad(f.values.referral ? `/referrals/${f.values.referral}` : null);
   useEffect(() => { if (referral.data && !f.values.facility_id) f.set('facility_id', referral.data.facility_id); }, [referral.data]);
   const r = referral.data;
   const blocked = r && !['approved', 'scheduled'].includes(r.status);
   const save = () => f.submit(() => ({ ...(f.values.referral ? {} : { referral: 'Choose a referral.' }), ...slotErrors(f.values) }), async () => {
-    await api('/appointments', 'POST', f.values); setSaved(true); say('Appointment booked.'); setTimeout(() => navigate(`/referrals/${f.values.referral}`, { replace: true }));
+    await api('/appointments', 'POST', f.values); say('Appointment booked.'); goTo(`/referrals/${f.values.referral}`);
   });
   return <Page title="Book appointment">
     <LeaveGuard when={f.dirty && !saved && Boolean(f.values.date || f.values.time)} />

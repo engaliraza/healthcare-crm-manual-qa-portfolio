@@ -50,6 +50,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const [expired, setExpired] = useState(false);
   const [message, setMessage] = useState('');
   const [open, setOpen] = useState(false);
+  const [goHome, setGoHome] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -65,6 +66,8 @@ export function Shell({ children }: { children: ReactNode }) {
   }, [refresh]);
   useEffect(() => { setOpen(false); if (user) void refresh(); }, [location.pathname]);
   useEffect(() => { if (!message) return; const t = setTimeout(() => setMessage(''), 6000); return () => clearTimeout(t); }, [message]);
+
+  useEffect(() => { if (goHome) { void navigate('/', { replace: true }); setGoHome(false); } }, [goHome]);
 
   if (meta.error) return <main className="login"><Notice tone="error" action={<Button onClick={() => { meta.reload(); void refresh(); }}>Try again</Button>}>The application server cannot be reached.</Notice></main>;
   if (!meta.data || user === undefined) return <main className="login"><Loading rows={4} /></main>;
@@ -89,7 +92,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="who"><div><strong>{user.name}</strong><span>{ROLE_LABEL[user.role]}</span></div><button type="button" className="btn quiet" onClick={logout}><LogOut size={15} aria-hidden /> Log out</button></div>
       </div></aside>
       <div className="main">
-        <main id="content" key={user.role}>{children}</main>
+        <main id="content" key={`${user.id}-${user.role}`}>{goHome ? null : children}</main>
         <footer className="foot"><span>Fictional demonstration. All records are invented.</span><span>Version {meta.data.version}{meta.data.faulty ? ' faulty' : ''} · Demonstration clock, loaded {showStamp(meta.data.now)}</span></footer>
       </div>
     </div>
@@ -98,8 +101,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <p>Log in again to continue where you were. What you typed on this page is kept.</p>
       <LoginForm fixedUser={user.username} onDone={(u) => {
         setExpired(false);
-        if (u.id !== user.id) { setUser(u); navigate('/', { replace: true }); }
-        window.dispatchEvent(new Event('session-restored'));
+        if (u.id !== user.id) { setUser(u); setGoHome(true); } else window.dispatchEvent(new Event('session-restored'));
       }} />
     </Dialog>}
   </Ctx.Provider>;

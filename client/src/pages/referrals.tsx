@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Download } from 'lucide-react';
 import { api, showDate, showStamp, useLoad, type Data } from '../api.ts';
-import { Badge, Button, Empty, Facts, Field, Filters, FormProblems, History, LeaveGuard, Loaded, Notice, Page, Pager, ReasonDialog, Restricted, Section, Select, Table, useForm, type Column } from '../ui.tsx';
+import { Badge, Button, Empty, Facts, Field, Filters, FormProblems, History, LeaveGuard, Loaded, Notice, Page, Pager, ReasonDialog, Restricted, Section, Select, Table, useAfterSave, useForm, type Column } from '../ui.tsx';
 import { useUser } from '../shell.tsx';
 import { DuplicateDialog, EMPTY_PATIENT, PatientFields, patientQuery } from './patients.tsx';
 import { AppointmentActions } from './schedule.tsx';
@@ -52,7 +52,7 @@ function Editor({ lookups, referral, reload }: { lookups: Data; referral?: Data;
     : { mode: 'existing', patient_mrn: params.get('patient') ?? '', source_type: '', provider_id: '', clinician_id: '', programme: '', facility_id: '', priority: 'routine', funding: 'insurance', received_date: meta.today, reason: '', new_patient: EMPTY_PATIENT });
   const v = f.values;
   const [matches, setMatches] = useState<Data[] | null>(null);
-  const [saved, setSaved] = useState(false);
+  const { saved, goTo } = useAfterSave();
   const providers = lookups.providers as Data[];
   const save = (extra: Data = {}) => f.submit(() => {
     const e = validateReferral(v, meta.today);
@@ -63,12 +63,11 @@ function Editor({ lookups, referral, reload }: { lookups: Data; referral?: Data;
     try {
       const body = { ...v, new_patient: v.mode === 'new' ? { ...v.new_patient, ...extra } : undefined };
       const r = await api(referral ? `/referrals/${referral.ref}` : '/referrals', referral ? 'PUT' : 'POST', body);
-      setSaved(true);
       say(referral ? 'Referral details saved.' : `Referral ${r.ref} saved. It is waiting for approval.`);
-      setTimeout(() => navigate(`/referrals/${referral?.ref ?? r.ref}`, { replace: true }));
+      goTo(`/referrals/${referral?.ref ?? r.ref}`);
     } catch (e: any) { if (e.code === 'duplicate_patient') return setMatches(e.body.matches); throw e; }
   });
-  const setPatient = (k: string, value: string) => f.setValues((x) => ({ ...x, new_patient: { ...x.new_patient, [k]: value } }));
+  const setPatient = (k: string, value: string) => { f.setValues((x) => ({ ...x, new_patient: { ...x.new_patient, [k]: value } })); f.clearError(`patient.${k}`); };
   return <Page title={referral ? `Edit ${referral.ref}` : 'New referral'} eyebrow={referral?.patient}>
     <LeaveGuard when={f.dirty && !saved} />
     <form ref={f.form} noValidate onSubmit={(e) => { e.preventDefault(); void save(); }}>
@@ -99,7 +98,10 @@ function PatientPicker({ value, error, onPick }: { value: string; error?: string
   const chosen = useLoad(value ? `/patients/${value}` : null);
   const found = useLoad(query && !value ? patientQuery(query) : null);
   useEffect(() => { const t = setTimeout(() => setQuery(term.trim().length > 1 ? term.trim() : ''), 250); return () => clearTimeout(t); }, [term]);
-  if (value) return <div className="chosen"><div>{chosen.data ? <><strong>{chosen.data.last_name}, {chosen.data.first_name}</strong><span className="muted">{value} · born {showDate(chosen.data.dob)}</span></> : chosen.error ? <span className="error">Patient {value} is not available.</span> : 'Loading…'}</div><Button onClick={() => onPick('')}>Change patient</Button></div>;
+  const change = useRef<HTMLButtonElement>(null);
+  const before = useRef(value);
+  useEffect(() => { if (value && !before.current) change.current?.focus(); before.current = value; }, [value]);
+  if (value) return <div className="chosen"><div>{chosen.data ? <><strong>{chosen.data.last_name}, {chosen.data.first_name}</strong><span className="muted">{value} · born {showDate(chosen.data.dob)}</span></> : chosen.error ? <span className="error">Patient {value} is not available.</span> : 'Loading…'}</div><Button ref={change} onClick={() => onPick('')}>Change patient</Button></div>;
   return <><Field label="Find patient" required error={error} hint="Type at least two characters of the name, patient number or phone."><input type="search" value={term} onChange={(e) => setTerm(e.target.value)} autoComplete="off" onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} /></Field>
     {found.data && (found.data.rows.length ? <ul className="rows pick" aria-label="Matching patients">{found.data.rows.map((p: Data) => <li key={p.mrn}><div><strong>{p.name}</strong><span className="muted">{p.mrn} · born {showDate(p.dob)}</span></div><Button onClick={() => onPick(p.mrn)} aria-label={`Select ${p.name}`}>Select</Button></li>)}</ul> : <Empty title="No patient matches. Choose “New patient” to register one." />)}</>;
 }
