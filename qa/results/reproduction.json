@@ -27,6 +27,141 @@
   "date": "2026-12-28"
  },
  {
+  "id": "WF-002",
+  "before": {
+   "build": "0.9.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Heading: You do not have access. Address: /patients/new",
+   "shots": [
+    {
+     "file": "WF-002-before-1.png",
+     "caption": "The Billing User lands on the previous user's address"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Heading: Dashboard. Address: /",
+   "shots": [
+    {
+     "file": "WF-002-after-1.png",
+     "caption": "The Billing User starts on the own dashboard"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "WF-003",
+  "before": {
+   "build": "0.9.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Referrals in the system: 33 (32 before). Message on screen: 1 field needs attention. Nothing was saved.",
+   "shots": [
+    {
+     "file": "WF-003-before-1.png",
+     "caption": "The referral was saved, the old message is still shown"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Referrals in the system: 33 (32 before). Message on screen: none",
+   "shots": [
+    {
+     "file": "WF-003-after-1.png",
+     "caption": "After the corrected save, the referral opens without an old message"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "WF-004",
+  "before": {
+   "build": "0.9.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Hint: This room has no other booking on this date.",
+   "shots": [
+    {
+     "file": "WF-004-before-1.png",
+     "caption": "Hint for Admission Suite A on 17 December 2026"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Hint: Already booked in this room on this date: 23:30–00:30 (starts the evening before).",
+   "shots": [
+    {
+     "file": "WF-004-after-1.png",
+     "caption": "Hint for Admission Suite A on 17 December 2026"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "WF-005",
+  "before": {
+   "build": "0.9.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Element with focus: none",
+   "shots": [
+    {
+     "file": "WF-005-before-1.png",
+     "caption": "After choosing the patient no element has the focus"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Element with focus: Change patient",
+   "shots": [
+    {
+     "file": "WF-005-after-1.png",
+     "caption": "Focus is on \"Change patient\""
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "WF-006",
+  "before": {
+   "build": "0.9.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Page is 38 pixels wider than the window",
+   "shots": [
+    {
+     "file": "WF-006-before-1.png",
+     "caption": "Dashboard at 320 pixels"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Page is 0 pixels wider than the window",
+   "shots": [
+    {
+     "file": "WF-006-after-1.png",
+     "caption": "Dashboard at 320 pixels"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
   "id": "WF-007",
   "before": {
    "build": "0.9.1",
@@ -48,6 +183,168 @@
     {
      "file": "WF-007-after-1.png",
      "caption": "The warning links to the existing patient"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "WF-008",
+  "before": {
+   "build": "0.9.1",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Page showed Residential Programme. Approval accepted. Approved programme: Outpatient Assessment",
+   "shots": [
+    {
+     "file": "WF-008-before-1.png",
+     "caption": "Approved, although programme and facility changed after the page was opened"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Page showed Residential Programme. Approval refused: Imogen Fairweather changed this referral after you opened it. Close this dialog, read the current details and then decide.",
+   "shots": [
+    {
+     "file": "WF-008-after-1.png",
+     "caption": "The approval is refused and the reason is given"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "WF-009",
+  "before": {
+   "build": "0.9.1",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Open dialogs before and after one Escape: 2, 0",
+   "shots": [
+    {
+     "file": "WF-009-before-1.png",
+     "caption": "After one Escape both dialogs are closed"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Open dialogs before and after one Escape: 2, 1",
+   "shots": [
+    {
+     "file": "WF-009-after-1.png",
+     "caption": "After one Escape the appointment is still open"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "WF-010",
+  "before": {
+   "build": "0.9.1",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Shown time: Sun 14 Mar 2027, 01:30–03:00 EST",
+   "shots": [
+    {
+     "file": "WF-010-before-1.png",
+     "caption": "30 minutes from 01:30 on the day of the clock change"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Shown time: Sun 14 Mar 2027, 01:30 EST–03:00 EDT",
+   "shots": [
+    {
+     "file": "WF-010-after-1.png",
+     "caption": "30 minutes from 01:30 on the day of the clock change"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "WF-011",
+  "before": {
+   "build": "0.9.1",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Appointment section: Appointments Tue 22 Dec 2026, 09:00–10:00 MST Admission Suite M1, Mesa · “Patient was taken to hospital.” Cancelled",
+   "shots": [
+    {
+     "file": "WF-011-before-1.png",
+     "caption": "REF-1018 as Records Viewer"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Appointment section: Appointments Tue 22 Dec 2026, 09:00–10:00 MST Admission Suite M1, Mesa Cancelled",
+   "shots": [
+    {
+     "file": "WF-011-after-1.png",
+     "caption": "REF-1018 as Records Viewer"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "WF-012",
+  "before": {
+   "build": "0.9.1",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Page is 440 pixels wider than the window",
+   "shots": [
+    {
+     "file": "WF-012-before-1.png",
+     "caption": "Patient with a last name of 60 letters at 390 pixels"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Page is 0 pixels wider than the window",
+   "shots": [
+    {
+     "file": "WF-012-after-1.png",
+     "caption": "Patient with a last name of 60 letters at 390 pixels"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "WF-013",
+  "before": {
+   "build": "0.9.1",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Value of the field: empty. Filters: none",
+   "shots": [
+    {
+     "file": "WF-013-before-1.png",
+     "caption": "After typing 12 12 2026 into \"Received from\""
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Value of the field: 2026-12-12. Filters: From: 12 Dec 2026",
+   "shots": [
+    {
+     "file": "WF-013-after-1.png",
+     "caption": "After typing 12 12 2026 into \"Received from\""
     }
    ]
   },
@@ -116,6 +413,168 @@
   "date": "2026-12-28"
  },
  {
+  "id": "CTL-02",
+  "before": {
+   "build": "1.0.0 faulty (CF-02)",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Policies: \"CLM778201\" Verified, \"CLM778201 \" Pending",
+   "shots": [
+    {
+     "file": "CTL-02-before-1.png",
+     "caption": "Two policies that look identical, one Verified and one Pending"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Policies: \"CLM778201\" Verified",
+   "shots": [
+    {
+     "file": "CTL-02-after-1.png",
+     "caption": "The entry with a trailing space is refused"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "CTL-03",
+  "before": {
+   "build": "1.0.0 faulty (CF-03)",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Fri 18 Dec 11:00–13:00 EST Nightjar, Thaddeus Admission Suite B 11:30–12:00 EST Merriweather, Calliope Admission Suite B",
+   "shots": [
+    {
+     "file": "CTL-03-before-1.png",
+     "caption": "Admission Suite B is booked twice between 11:30 and 12:00"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Admission Suite B is already booked from 11:00 to 13:00 EST on Fri 18 Dec 2026 (REF-1017).",
+   "shots": [
+    {
+     "file": "CTL-03-after-1.png",
+     "caption": "The overlapping booking is refused"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "CTL-04",
+  "before": {
+   "build": "1.0.0 faulty (CF-04)",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Report row: 17 Dec 2026 23:30 00:30 EST Riverside Admission Suite A REF-1014 Quillfeather, Ines WF-10003 Booked",
+   "shots": [
+    {
+     "file": "CTL-04-before-1.png",
+     "caption": "Appointment report for 16 December 2026"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Report row: 16 Dec 2026 23:30 00:30 EST Riverside Admission Suite A REF-1014 Quillfeather, Ines WF-10003 Booked",
+   "shots": [
+    {
+     "file": "CTL-04-after-1.png",
+     "caption": "Appointment report for 16 December 2026"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "CTL-05",
+  "before": {
+   "build": "1.0.0 faulty (CF-05)",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Saved. Contact phone Not recorded",
+   "shots": [
+    {
+     "file": "CTL-05-before-1.png",
+     "caption": "The patient was created without a contact phone"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Refused: Contact phone is required.",
+   "shots": [
+    {
+     "file": "CTL-05-after-1.png",
+     "caption": "The missing phone number is reported"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "CTL-06",
+  "before": {
+   "build": "1.0.0 faulty (CF-06)",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Figure: 10. List: 7",
+   "shots": [
+    {
+     "file": "CTL-06-before-1.png",
+     "caption": "Figure and chart on the dashboard"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Figure: 7. List: 7",
+   "shots": [
+    {
+     "file": "CTL-06-after-1.png",
+     "caption": "Figure and chart on the dashboard"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "CTL-07",
+  "before": {
+   "build": "1.0.0 faulty (CF-07)",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Listed: REF-1020, REF-1021, REF-1022, REF-1023. 4 Total",
+   "shots": [
+    {
+     "file": "CTL-07-before-1.png",
+     "caption": "Report for 3 to 5 December 2026"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Listed: REF-1020, REF-1021, REF-1022, REF-1023, REF-1024. 5 Total",
+   "shots": [
+    {
+     "file": "CTL-07-after-1.png",
+     "caption": "Report for 3 to 5 December 2026"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
   "id": "CTL-08",
   "before": {
    "build": "1.0.0 faulty (CF-08)",
@@ -137,6 +596,60 @@
     {
      "file": "CTL-08-after-1.png",
      "caption": "The approval is refused and the role on the left has changed"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "CTL-09",
+  "before": {
+   "build": "1.0.0 faulty (CF-09)",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Offered: Edit details, Withdraw, Approve, Resubmit. Direct approval: 200",
+   "shots": [
+    {
+     "file": "CTL-09-before-1.png",
+     "caption": "Actions offered for a rejected referral"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Offered: Edit details, Withdraw, Resubmit. Direct approval: 409",
+   "shots": [
+    {
+     "file": "CTL-09-after-1.png",
+     "caption": "Actions offered for a rejected referral"
+    }
+   ]
+  },
+  "date": "2026-12-28"
+ },
+ {
+  "id": "CTL-10",
+  "before": {
+   "build": "1.0.0 faulty (CF-10)",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Patient record: Record not available. REF-1026 in the saved report: yes",
+   "shots": [
+    {
+     "file": "CTL-10-before-1.png",
+     "caption": "The saved report still lists the patient after the withdrawal"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.0",
+   "reproduced": false,
+   "observed": "Patient record: Record not available. REF-1026 in the saved report: no",
+   "shots": [
+    {
+     "file": "CTL-10-after-1.png",
+     "caption": "The saved report no longer lists the patient"
     }
    ]
   },
