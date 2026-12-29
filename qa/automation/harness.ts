@@ -107,9 +107,11 @@ export class Person {
 
 /** Collects what was observed. "Actual result" in the workbook is this text, never a copy of the expected result. */
 export class Recorder {
-  id: string; actual: string[] = []; failures: string[] = []; shots: { file: string; caption: string }[] = [];
+  id: string; blocked = ''; actual: string[] = []; failures: string[] = []; shots: { file: string; caption: string }[] = [];
   constructor(id: string) { this.id = id; }
   note(text: string) { this.actual.push(text); }
+  /** The case cannot be carried out with this browser. It counts as blocked, not as passed. The caller has to prove the reason first. */
+  block(reason: string): never { this.blocked = reason; this.actual.push(`Blocked: ${reason}`); throw new Error('Blocked'); }
   is(label: string, observed: unknown, required: unknown) {
     this.actual.push(`${label}: ${show(observed)}`);
     if (JSON.stringify(observed) !== JSON.stringify(required)) this.failures.push(`${label}: observed ${show(observed)}, required ${show(required)}`);
@@ -195,13 +197,13 @@ export function tc(id: string, body: Body, options: { timeout?: number } = {}) {
       usage.screens = 0; usage.requests = 0;
       await body(app, rec);
     } catch (error) {
-      stopped = String((error as Error).message ?? error).replace(/\u001b\[[0-9;]*m/g, '').split('\n').slice(0, 6).join(' ').slice(0, 600);
+      if (!rec.blocked) stopped = String((error as Error).message ?? error).replace(/\u001b\[[0-9;]*m/g, '').split('\n').slice(0, 6).join(' ').slice(0, 600);
     } finally {
       const failed = Boolean(stopped || rec.failures.length);
       const dir = resolve(TMP, `runs/${RUN}`);
       mkdirSync(dir, { recursive: true });
       writeFileSync(resolve(dir, `${id}.json`), JSON.stringify({
-        id, run: RUN, build: `${meta.version}${meta.faulty ? ` faulty (${Object.keys(meta.faults).length === 10 && FAULTS ? FAULT_FOR[id] : 'all'})` : ''}`, browser: `${testInfo.project.name} ${browser.version()}`, status: failed ? 'Failed' : 'Passed',
+        id, run: RUN, build: `${meta.version}${meta.faulty ? ` faulty (${Object.keys(meta.faults).length === 10 && FAULTS ? FAULT_FOR[id] : 'all'})` : ''}`, browser: `${testInfo.project.name} ${browser.version()}`, status: rec.blocked ? 'Blocked' : failed ? 'Failed' : 'Passed',
         method: usage.screens && usage.requests ? 'Automated browser execution with server requests' : usage.screens ? 'Automated browser execution' : 'Automated server requests',
         actual: rec.actual, differences: rec.failures, stopped, evidence: rec.shots, startedAt: started.toISOString(), durationMs: Date.now() - started.getTime(),
       }, null, 1));
@@ -210,6 +212,7 @@ export function tc(id: string, body: Body, options: { timeout?: number } = {}) {
       for (const c of contexts) await limit(c.close());
       for (const s of extra) await limit(s.stop());
     }
+    if (rec.blocked) test.skip(true, rec.blocked);
     if (stopped) throw new Error(`Stopped: ${stopped}`);
     if (rec.failures.length) throw new Error(rec.failures.join('\n'));
   });

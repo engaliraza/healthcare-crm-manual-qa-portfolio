@@ -12,4 +12,10 @@ export const RUNS = [
 export const SUPERSEDED = [
   { id: 'R4-faulty', build: '1.0.0 faulty', reading: 'Ten faults, ten detected. Repeated as R5-faulty, because the next version was released.' },
   { id: 'R6-final-first-attempt', build: '1.0.1', reading: 'Six failures (AUT-03, ADM-01, ADM-05, ADM-11, ADM-14, INS-10). The scripts read the page before it was refreshed. The waiting was corrected and the whole run repeated as R6-final.' },
+  { id: 'CI-1-chromium', build: '1.0.1', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'First run in GitHub Actions. ADM-06 and UX-03 failed, because the scripts were faster than the page. Both scripts now wait for the page and check more than before.' },
+  { id: 'CI-1-firefox', build: '1.0.1', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'All cases passed. Closing the browser after UX-07 took too long, so the job was marked as failed.' },
+  { id: 'CI-1-webkit', build: '1.0.1', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'UX-03 and REP-10 failed because of the scripts. The work on REP-10 then showed the defect WF-030. All three runs were repeated on 1.0.2.' },
+  { id: 'CI-2-chromium', build: '1.0.2', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'All cases passed. Repeated together with the WebKit suite.' },
+  { id: 'CI-2-firefox', build: '1.0.2', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'All cases passed. Repeated together with the WebKit suite.' },
+  { id: 'CI-2-webkit', build: '1.0.2', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'REP-10 failed, because this browser build ignores typed digits in every date field. An experiment with a plain date field outside the application showed the same. UX-03 failed, because the mark of the browser inside the date field cannot be read from the styles. REP-10 is now blocked there, UX-03 compares pictures.' },
 ];

@@ -67,6 +67,12 @@ The 7 runs contain 755 records. Two more runs were replaced by a later one. They
 |---|---|---|---|---|---|---|
 | [R4-faulty](../qa/results/superseded/R4-faulty.json) | 1.0.0 faulty | 10 | 0 | 10 | 0 | Ten faults, ten detected. Repeated as R5-faulty, because the next version was released. |
 | [R6-final-first-attempt](../qa/results/superseded/R6-final-first-attempt.json) | 1.0.1 | 151 | 144 | 6 | 1 | Six failures (AUT-03, ADM-01, ADM-05, ADM-11, ADM-14, INS-10). The scripts read the page before it was refreshed. The waiting was corrected and the whole run repeated as R6-final. |
+| [CI-1-chromium](../qa/results/superseded/CI-1-chromium.json) | 1.0.1 | 151 | 149 | 2 | 0 | First run in GitHub Actions. ADM-06 and UX-03 failed, because the scripts were faster than the page. Both scripts now wait for the page and check more than before. |
+| [CI-1-firefox](../qa/results/superseded/CI-1-firefox.json) | 1.0.1 | 144 | 144 | 0 | 0 | All cases passed. Closing the browser after UX-07 took too long, so the job was marked as failed. |
+| [CI-1-webkit](../qa/results/superseded/CI-1-webkit.json) | 1.0.1 | 144 | 142 | 2 | 0 | UX-03 and REP-10 failed because of the scripts. The work on REP-10 then showed the defect WF-030. All three runs were repeated on 1.0.2. |
+| [CI-2-chromium](../qa/results/superseded/CI-2-chromium.json) | 1.0.2 | 151 | 151 | 0 | 0 | All cases passed. Repeated together with the WebKit suite. |
+| [CI-2-firefox](../qa/results/superseded/CI-2-firefox.json) | 1.0.2 | 144 | 144 | 0 | 0 | All cases passed. Repeated together with the WebKit suite. |
+| [CI-2-webkit](../qa/results/superseded/CI-2-webkit.json) | 1.0.2 | 144 | 142 | 2 | 0 | REP-10 failed, because this browser build ignores typed digits in every date field. An experiment with a plain date field outside the application showed the same. UX-03 failed, because the mark of the browser inside the date field cannot be read from the styles. REP-10 is now blocked there, UX-03 compares pictures. |
 
 Single cases that were repeated within a run: PAT-01 in R6-final. Repeated. First attempt: Failed (Form: observed Patients, required New patient). The script read the heading before the page had changed, while the computer was fully loaded. The reading was corrected and the case was repeated.
 

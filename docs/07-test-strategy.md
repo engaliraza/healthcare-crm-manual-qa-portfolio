@@ -97,7 +97,8 @@ In the workbook, "Automated browser execution with server requests" is shortened
 
 ## Environment and data
 
-- Windows 11, Node.js 24, local server, SQLite file.
+- Windows 11 for the runs R1 to R7, Ubuntu in GitHub Actions for the later runs. Node.js 24, server on the same machine, SQLite file.
+- Chromium for all cases. Firefox and the WebKit engine for all cases except the two that print to PDF (SCH-05, REP-06), which Playwright supports in Chromium only. Installed Chrome and Edge for the main workflow.
 - Browser window 1280 × 860. The browser runs in the time zone Asia/Karachi on purpose, ten hours ahead of Riverside, so that time zone errors become visible.
 - Every case starts from the same data after a reset and does not depend on another case.
 - Fictional data only: phone numbers from the reserved 555-01xx range, email addresses at example.com.

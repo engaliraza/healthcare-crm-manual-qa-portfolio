@@ -15,13 +15,14 @@ let bad = 0; const rows = []; const details = [];
 for (const run of RUNS) {
   const dir = resolve(ROOT, `.qa-tmp/runs/${run.dir}`); const records = existsSync(dir) ? readRecords(dir) : [];
   const missing = run.cases.filter((id) => !records.some((r) => r.id === id)); if (run.set) addRegressionSet(records, run.dir); sortRecords(records);
-  const failed = records.filter((r) => r.status !== 'Passed'); bad += failed.length + missing.length;
-  rows.push(`| ${run.name} | ${records.length} | ${number(records, 'Passed')} | ${number(records, 'Failed')} | ${missing.length} |`);
+  const failed = records.filter((r) => r.status === 'Failed'); const blocked = records.filter((r) => r.status === 'Blocked'); bad += failed.length + missing.length;
+  rows.push(`| ${run.name} | ${records.length} | ${number(records, 'Passed')} | ${number(records, 'Failed')} | ${blocked.length} | ${missing.length} |`);
+  for (const r of blocked) details.push(`- **${r.id}** ${title(r.id)} (${r.browser}), blocked: ${r.actual.at(-1).replace('Blocked: ', '')}`);
   for (const r of failed) details.push(`- **${r.id}** ${title(r.id)} (${r.browser}): ${[...r.differences, r.stopped].filter(Boolean).join(' / ').replace(/\s+/g, ' ').slice(0, 600)}`);
   for (const id of missing) details.push(`- **${id}** ${title(id)} (${run.name}): no record`);
   writeFileSync(resolve(OUT, `${run.dir}.json`), JSON.stringify({ run: run.dir, title: run.name, date: records[0]?.startedAt.slice(0, 10), environment: `GitHub Actions, Ubuntu ${env.ImageOS?.replace('ubuntu', '') ?? ''}.04, Node.js ${process.version.slice(1)}, server on the same machine, browser window 1280 x 860, browser time zone Asia/Karachi`, commit: env.GITHUB_SHA ?? null, url: env.GITHUB_RUN_ID ? `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : null, records }, null, 1));
   if (existsSync(resolve(dir, 'shots'))) cpSync(resolve(dir, 'shots'), resolve(OUT, `${run.dir}-shots`), { recursive: true });
 }
 const human = TEST_CASES.filter((c) => c.plan === 'Human').map((c) => c.id);
-const text = `## Test cases of the healthcare CRM demonstration\n\n| Run | Records | Passed | Failed | No record |\n|---|---|---|---|---|\n${rows.join('\n')}\n\n${details.length ? `### Not passed\n\n${details.join('\n')}\n\n` : ''}These are automated runs. ${human.length} cases need a person and have no script: ${human.join(', ')}. The cases about printing to PDF (${PDF_ONLY.join(', ')}) run in Chromium only. All data is fictional.\n`;
+const text = `## Test cases of the healthcare CRM demonstration\n\n| Run | Records | Passed | Failed | Blocked | No record |\n|---|---|---|---|---|---|\n${rows.join('\n')}\n\n${details.length ? `### Not passed\n\n${details.join('\n')}\n\n` : ''}These are automated runs. ${human.length} cases need a person and have no script: ${human.join(', ')}. The cases about printing to PDF (${PDF_ONLY.join(', ')}) run in Chromium only. All data is fictional.\n`;
 console.log(text); if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, text); process.exitCode = bad ? 1 : 0;

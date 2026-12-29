@@ -106,7 +106,19 @@ npm test -- --project chromium --grep "RB-03"     one case
 node qa/automation/execute.mjs dry-1 --only RB-03,INS-05
 ```
 
-For the browser cases CMP-01 to CMP-04 run `npx playwright install` first and then `npm test` without a project. Chrome and Edge must be installed on the computer. `execute.mjs` runs four parts at the same time and prints a summary. A run whose name starts with `dry` does not change the published results.
+For the browser cases CMP-01 to CMP-04 run `npx playwright install` first and then `npm test` without a project. Chrome and Edge must be installed on the computer.
+
+The whole suite in another engine (PowerShell):
+
+```
+npx playwright install firefox webkit
+$env:ENGINE='firefox'; npm test -- --project firefox-suite
+$env:ENGINE='webkit'; npm test -- --project webkit-suite
+```
+
+`npm run test:faults` checks that the ten planted faults are detected. GitHub Actions runs all of this after every change, see [the latest runs](https://github.com/engaliraza/healthcare-crm-manual-qa-portfolio/actions/workflows/ci.yml).
+
+In WebKit on Windows the Tab key skips links, as in Safari with its normal settings, so UX-03 stops there. On Linux it does not. `execute.mjs` runs four parts at the same time and prints a summary. A run whose name starts with `dry` does not change the published results.
 
 ## 7. Record your own result
 
