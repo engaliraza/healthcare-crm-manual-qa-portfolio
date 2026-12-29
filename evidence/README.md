@@ -1,6 +1,6 @@
 # Evidence gallery
 
-All pictures were taken from the running fictional application. Every person and record in them is invented. A red frame marks the relevant place; it was added when the picture was taken and is not part of the application.
+The pictures were taken from the running fictional application. The two pictures of an exported file (CTL-01) are the exception: a script laid out an excerpt of the real file so that it can be read. Every person and record is invented. A red frame marks the relevant place; it was added when the picture was taken and is not part of the application.
 
 - [Defects: before and after](#defects-before-and-after)
 - [Execution of the final build](#execution-of-the-final-build)
@@ -9,177 +9,177 @@ All pictures were taken from the running fictional application. Every person and
 
 ## Defects: before and after
 
-### Natural defects, found by testing
+### Genuine defects, found by testing and review
 
-**WF-001: Every successful save is followed by the warning "Leave without saving?"** · found by UX-10
+**WF-001: Every successful save is followed by the warning "Leave without saving?"** · found by: first execution, 42 of 135 records stopped at the same step · covered by UX-10, INT-01, PAT-01, SCH-01
 
 | Before (0.9.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-001_WF-001_the-patient-is-saved-and-the-warning-about-uns.png"><img src="defects/EV-001_WF-001_the-patient-is-saved-and-the-warning-about-uns.png" width="400" alt="The patient is saved and the warning about unsaved changes appears at the same time"></a><br>EV-001: The patient is saved and the warning about unsaved changes appears at the same time | <a href="defects/EV-002_WF-001_the-saved-record-opens.png"><img src="defects/EV-002_WF-001_the-saved-record-opens.png" width="400" alt="The saved record opens"></a><br>EV-002: The saved record opens |
 
-**WF-002: After a timeout, a different user is left on the previous user's screen** · found by AUT-08
+**WF-002: After a timeout, a different user is left on the previous user's screen** · found by: first execution, AUT-08 · covered by AUT-08
 
 | Before (0.9.0) | After (1.0.1) |
 |---|---|
-| <a href="defects/EV-003_WF-002_the-billing-user-lands-on-the-previous-user-s-.png"><img src="defects/EV-003_WF-002_the-billing-user-lands-on-the-previous-user-s-.png" width="400" alt="The Billing User lands on the previous user's address"></a><br>EV-003: The Billing User lands on the previous user's address | <a href="defects/EV-004_WF-002_the-billing-user-starts-on-the-own-dashboard.png"><img src="defects/EV-004_WF-002_the-billing-user-starts-on-the-own-dashboard.png" width="400" alt="The Billing User starts on the own dashboard"></a><br>EV-004: The Billing User starts on the own dashboard |
+| <a href="defects/EV-003_WF-002_the-billing-user-lands-on-the-previous-user-s-.png"><img src="defects/EV-003_WF-002_the-billing-user-lands-on-the-previous-user-s-.png" width="400" alt="The Billing User lands on the previous user's address"></a><br>EV-003: The Billing User lands on the previous user's address | <a href="defects/EV-004_WF-002_the-billing-user-starts-on-their-own-dashboard.png"><img src="defects/EV-004_WF-002_the-billing-user-starts-on-their-own-dashboard.png" width="400" alt="The Billing User starts on their own dashboard"></a><br>EV-004: The Billing User starts on their own dashboard |
 
-**WF-003: Old message "Nothing was saved" stays on screen after a successful save** · found by CMP-01
+**WF-003: Old message "Nothing was saved" stays on screen after a successful save** · found by: first execution, browser cases · covered by CMP-01, CMP-02, CMP-04
 
 | Before (0.9.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-005_WF-003_the-referral-was-saved-the-old-message-is-stil.png"><img src="defects/EV-005_WF-003_the-referral-was-saved-the-old-message-is-stil.png" width="400" alt="The referral was saved, the old message is still shown"></a><br>EV-005: The referral was saved, the old message is still shown | <a href="defects/EV-006_WF-003_after-the-corrected-save-the-referral-opens-wi.png"><img src="defects/EV-006_WF-003_after-the-corrected-save-the-referral-opens-wi.png" width="400" alt="After the corrected save, the referral opens without an old message"></a><br>EV-006: After the corrected save, the referral opens without an old message |
 
-**WF-004: Booking form says the room is free although an appointment runs past midnight** · found by SCH-16
+**WF-004: Booking form says the room is free although an appointment runs past midnight** · found by: first execution, SCH-16 · covered by SCH-16
 
 | Before (0.9.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-007_WF-004_hint-for-admission-suite-a-on-17-december-2026.png"><img src="defects/EV-007_WF-004_hint-for-admission-suite-a-on-17-december-2026.png" width="400" alt="Hint for Admission Suite A on 17 December 2026"></a><br>EV-007: Hint for Admission Suite A on 17 December 2026 | <a href="defects/EV-008_WF-004_hint-for-admission-suite-a-on-17-december-2026.png"><img src="defects/EV-008_WF-004_hint-for-admission-suite-a-on-17-december-2026.png" width="400" alt="Hint for Admission Suite A on 17 December 2026"></a><br>EV-008: Hint for Admission Suite A on 17 December 2026 |
 
-**WF-005: Keyboard focus is lost after choosing a patient** · found by UX-03
+**WF-005: Keyboard focus is lost after choosing a patient** · found by: first execution, UX-03 · covered by UX-03
 
 | Before (0.9.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-009_WF-005_after-choosing-the-patient-no-element-has-the-.png"><img src="defects/EV-009_WF-005_after-choosing-the-patient-no-element-has-the-.png" width="400" alt="After choosing the patient no element has the focus"></a><br>EV-009: After choosing the patient no element has the focus | <a href="defects/EV-010_WF-005_focus-is-on-change-patient.png"><img src="defects/EV-010_WF-005_focus-is-on-change-patient.png" width="400" alt="Focus is on "Change patient""></a><br>EV-010: Focus is on "Change patient" |
 
-**WF-006: Dashboard scrolls sideways on a 320 pixel wide screen** · found by UX-02
+**WF-006: Dashboard scrolls sideways on a 320 pixel wide screen** · found by: first execution, UX-02 · covered by UX-02
 
 | Before (0.9.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-011_WF-006_dashboard-at-320-pixels.png"><img src="defects/EV-011_WF-006_dashboard-at-320-pixels.png" width="400" alt="Dashboard at 320 pixels"></a><br>EV-011: Dashboard at 320 pixels | <a href="defects/EV-012_WF-006_dashboard-at-320-pixels.png"><img src="defects/EV-012_WF-006_dashboard-at-320-pixels.png" width="400" alt="Dashboard at 320 pixels"></a><br>EV-012: Dashboard at 320 pixels |
 
-**WF-007: Editing a patient into a duplicate gives no warning** · found by PAT-11
+**WF-007: Editing a patient into a duplicate gives no warning** · found by: exploratory session CH-01 · covered by PAT-11
 
 | Before (0.9.1) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-013_WF-007_two-patients-with-the-same-name-and-date-of-bi.png"><img src="defects/EV-013_WF-007_two-patients-with-the-same-name-and-date-of-bi.png" width="400" alt="Two patients with the same name and date of birth, no warning was shown"></a><br>EV-013: Two patients with the same name and date of birth, no warning was shown | <a href="defects/EV-014_WF-007_the-warning-links-to-the-existing-patient.png"><img src="defects/EV-014_WF-007_the-warning-links-to-the-existing-patient.png" width="400" alt="The warning links to the existing patient"></a><br>EV-014: The warning links to the existing patient |
 
-**WF-008: A manager can approve details that changed after the page was opened** · found by ADM-13
+**WF-008: A manager can approve details that changed after the page was opened** · found by: exploratory session CH-02 · covered by ADM-13
 
 | Before (0.9.1) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-015_WF-008_approved-although-programme-and-facility-chang.png"><img src="defects/EV-015_WF-008_approved-although-programme-and-facility-chang.png" width="400" alt="Approved, although programme and facility changed after the page was opened"></a><br>EV-015: Approved, although programme and facility changed after the page was opened | <a href="defects/EV-016_WF-008_the-approval-is-refused-and-the-reason-is-give.png"><img src="defects/EV-016_WF-008_the-approval-is-refused-and-the-reason-is-give.png" width="400" alt="The approval is refused and the reason is given"></a><br>EV-016: The approval is refused and the reason is given |
 
-**WF-009: Escape closes two dialogs at once** · found by UX-13
+**WF-009: Escape closes two dialogs at once** · found by: exploratory session CH-04 · covered by UX-13
 
 | Before (0.9.1) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-017_WF-009_after-one-escape-both-dialogs-are-closed.png"><img src="defects/EV-017_WF-009_after-one-escape-both-dialogs-are-closed.png" width="400" alt="After one Escape both dialogs are closed"></a><br>EV-017: After one Escape both dialogs are closed | <a href="defects/EV-018_WF-009_after-one-escape-the-appointment-is-still-open.png"><img src="defects/EV-018_WF-009_after-one-escape-the-appointment-is-still-open.png" width="400" alt="After one Escape the appointment is still open"></a><br>EV-018: After one Escape the appointment is still open |
 
-**WF-010: End time after a clock change has the wrong time zone abbreviation** · found by SCH-18
+**WF-010: End time after a clock change has the wrong time zone abbreviation** · found by: exploratory session CH-04, prepared by SCH-09 · covered by SCH-18
 
 | Before (0.9.1) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-019_WF-010_30-minutes-from-01-30-on-the-day-of-the-clock-.png"><img src="defects/EV-019_WF-010_30-minutes-from-01-30-on-the-day-of-the-clock-.png" width="400" alt="30 minutes from 01:30 on the day of the clock change"></a><br>EV-019: 30 minutes from 01:30 on the day of the clock change | <a href="defects/EV-020_WF-010_30-minutes-from-01-30-on-the-day-of-the-clock-.png"><img src="defects/EV-020_WF-010_30-minutes-from-01-30-on-the-day-of-the-clock-.png" width="400" alt="30 minutes from 01:30 on the day of the clock change"></a><br>EV-020: 30 minutes from 01:30 on the day of the clock change |
 
-**WF-011: Records Viewer can read the reason for a cancellation** · found by RB-10
+**WF-011: Records Viewer can read the reason for a cancellation** · found by: exploratory session CH-05 · covered by RB-10
 
 | Before (0.9.1) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-021_WF-011_ref-1018-as-records-viewer.png"><img src="defects/EV-021_WF-011_ref-1018-as-records-viewer.png" width="400" alt="REF-1018 as Records Viewer"></a><br>EV-021: REF-1018 as Records Viewer | <a href="defects/EV-022_WF-011_ref-1018-as-records-viewer.png"><img src="defects/EV-022_WF-011_ref-1018-as-records-viewer.png" width="400" alt="REF-1018 as Records Viewer"></a><br>EV-022: REF-1018 as Records Viewer |
 
-**WF-012: A long name makes the page scroll sideways on a phone** · found by UX-14
+**WF-012: A long name makes the page scroll sideways on a phone** · found by: exploratory session CH-07 · covered by UX-14
 
 | Before (0.9.1) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-023_WF-012_patient-with-a-last-name-of-60-letters-at-390-.png"><img src="defects/EV-023_WF-012_patient-with-a-last-name-of-60-letters-at-390-.png" width="400" alt="Patient with a last name of 60 letters at 390 pixels"></a><br>EV-023: Patient with a last name of 60 letters at 390 pixels | <a href="defects/EV-024_WF-012_patient-with-a-last-name-of-60-letters-at-390-.png"><img src="defects/EV-024_WF-012_patient-with-a-last-name-of-60-letters-at-390-.png" width="400" alt="Patient with a last name of 60 letters at 390 pixels"></a><br>EV-024: Patient with a last name of 60 letters at 390 pixels |
 
-**WF-013: Report and audit dates cannot be typed with the keyboard** · found by REP-10
+**WF-013: Report and audit dates cannot be typed with the keyboard** · found by: exploratory session CH-06 · covered by REP-10
 
 | Before (0.9.1) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-025_WF-013_after-typing-12-12-2026-into-received-from.png"><img src="defects/EV-025_WF-013_after-typing-12-12-2026-into-received-from.png" width="400" alt="After typing 12 12 2026 into "Received from""></a><br>EV-025: After typing 12 12 2026 into "Received from" | <a href="defects/EV-026_WF-013_after-typing-12-12-2026-into-received-from.png"><img src="defects/EV-026_WF-013_after-typing-12-12-2026-into-received-from.png" width="400" alt="After typing 12 12 2026 into "Received from""></a><br>EV-026: After typing 12 12 2026 into "Received from" |
 
-**WF-014: A resubmitted referral still shows the old decision** · found by ADM-07
+**WF-014: A resubmitted referral still shows the old decision** · found by: exploratory session CH-08 · covered by ADM-07
 
 | Before (0.9.2) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-027_WF-014_details-of-ref-1024-after-the-resubmission.png"><img src="defects/EV-027_WF-014_details-of-ref-1024-after-the-resubmission.png" width="400" alt="Details of REF-1024 after the resubmission"></a><br>EV-027: Details of REF-1024 after the resubmission | <a href="defects/EV-028_WF-014_details-of-ref-1024-after-the-resubmission.png"><img src="defects/EV-028_WF-014_details-of-ref-1024-after-the-resubmission.png" width="400" alt="Details of REF-1024 after the resubmission"></a><br>EV-028: Details of REF-1024 after the resubmission |
 
-**WF-015: Booking form silently leaves out referrals when more than twelve can be booked** · found by SCH-19
+**WF-015: Booking form silently leaves out referrals when more than twelve can be booked** · found by: AI code review, confirmed by reproduction · covered by SCH-19
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-029_WF-015_opened-from-ref-1026-but-the-referral-is-not-i.png"><img src="defects/EV-029_WF-015_opened-from-ref-1026-but-the-referral-is-not-i.png" width="400" alt="Opened from REF-1026, but the referral is not in the list"></a><br>EV-029: Opened from REF-1026, but the referral is not in the list | <a href="defects/EV-030_WF-015_ref-1026-is-chosen.png"><img src="defects/EV-030_WF-015_ref-1026-is-chosen.png" width="400" alt="REF-1026 is chosen"></a><br>EV-030: REF-1026 is chosen |
 
-**WF-016: A second consent keeps access open after the first one is withdrawn** · found by CON-09
+**WF-016: A second consent keeps access open after the first one is withdrawn** · found by: AI code review, confirmed by reproduction · covered by CON-09
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-031_WF-016_the-billing-user-still-sees-the-record-after-t.png"><img src="defects/EV-031_WF-016_the-billing-user-still-sees-the-record-after-t.png" width="400" alt="The Billing User still sees the record after the withdrawal"></a><br>EV-031: The Billing User still sees the record after the withdrawal | <a href="defects/EV-032_WF-016_the-withdrawal-ends-the-access-of-the-billing-.png"><img src="defects/EV-032_WF-016_the-withdrawal-ends-the-access-of-the-billing-.png" width="400" alt="The withdrawal ends the access of the Billing User"></a><br>EV-032: The withdrawal ends the access of the Billing User |
 
-**WF-017: Clinician and Records Viewer receive the insurance status against the matrix** · found by RB-11
+**WF-017: Clinician and Records Viewer see the insurance status, although the permission matrix does not allow it** · found by: AI code review, confirmed by reproduction · covered by RB-11
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-033_WF-017_ref-1014-as-records-viewer-with-the-insurance-.png"><img src="defects/EV-033_WF-017_ref-1014-as-records-viewer-with-the-insurance-.png" width="400" alt="REF-1014 as Records Viewer with the insurance status"></a><br>EV-033: REF-1014 as Records Viewer with the insurance status | <a href="defects/EV-034_WF-017_ref-1014-as-records-viewer-without-the-insuran.png"><img src="defects/EV-034_WF-017_ref-1014-as-records-viewer-without-the-insuran.png" width="400" alt="REF-1014 as Records Viewer without the insurance status"></a><br>EV-034: REF-1014 as Records Viewer without the insurance status |
 
-**WF-018: The refusal of an admission recommends a step that does not exist** · found by ADM-14
+**WF-018: The refusal of an admission recommends a step that does not exist** · found by: AI code review, confirmed by reproduction · covered by ADM-14
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-035_WF-018_the-message-recommends-self-pay-but-there-is-n.png"><img src="defects/EV-035_WF-018_the-message-recommends-self-pay-but-there-is-n.png" width="400" alt="The message recommends self-pay, but there is no way to change it"></a><br>EV-035: The message recommends self-pay, but there is no way to change it | <a href="defects/EV-036_WF-018_the-funding-was-changed-to-self-pay-with-a-rea.png"><img src="defects/EV-036_WF-018_the-funding-was-changed-to-self-pay-with-a-rea.png" width="400" alt="The funding was changed to self-pay with a reason"></a><br>EV-036: The funding was changed to self-pay with a reason |
 
-**WF-019: A second booking blocks the room for good after the patient was admitted** · found by SCH-20
+**WF-019: A second booking blocks the room permanently after the patient was admitted** · found by: AI code review, confirmed by reproduction · covered by SCH-20
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-037_WF-019_no-control-to-release-the-future-booking.png"><img src="defects/EV-037_WF-019_no-control-to-release-the-future-booking.png" width="400" alt="No control to release the future booking"></a><br>EV-037: No control to release the future booking | <a href="defects/EV-038_WF-019_the-future-booking-can-be-cancelled-after-admi.png"><img src="defects/EV-038_WF-019_the-future-booking-can-be-cancelled-after-admi.png" width="400" alt="The future booking can be cancelled after admission"></a><br>EV-038: The future booking can be cancelled after admission |
 
-**WF-020: A patient is admitted with cover that has not started** · found by ADM-09
+**WF-020: A patient is admitted with cover that has not started** · found by: AI code review, confirmed by reproduction · covered by ADM-09
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-039_WF-020_admitted-although-the-cover-starts-on-1-june-2.png"><img src="defects/EV-039_WF-020_admitted-although-the-cover-starts-on-1-june-2.png" width="400" alt="Admitted, although the cover starts on 1 June 2027"></a><br>EV-039: Admitted, although the cover starts on 1 June 2027 | <a href="defects/EV-040_WF-020_the-admission-is-refused.png"><img src="defects/EV-040_WF-020_the-admission-is-refused.png" width="400" alt="The admission is refused"></a><br>EV-040: The admission is refused |
 
-**WF-021: Typed values disappear if a colleague saves the record during a timeout** · found by UX-15
+**WF-021: Typed values disappear if a colleague saves the record during a timeout** · found by: AI code review, confirmed by reproduction · covered by UX-15
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-041_WF-021_the-typed-address-is-gone-after-the-login.png"><img src="defects/EV-041_WF-021_the-typed-address-is-gone-after-the-login.png" width="400" alt="The typed address is gone after the login"></a><br>EV-041: The typed address is gone after the login | <a href="defects/EV-042_WF-021_the-typed-address-is-kept.png"><img src="defects/EV-042_WF-021_the-typed-address-is-kept.png" width="400" alt="The typed address is kept"></a><br>EV-042: The typed address is kept |
 
-**WF-022: An approval ignores a clinical note that was added after the page was opened** · found by ADM-13
+**WF-022: An approval ignores a clinical note that was added after the page was opened** · found by: AI code review, confirmed by reproduction · covered by ADM-13
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-043_WF-022_approved-although-a-note-against-it-was-added-.png"><img src="defects/EV-043_WF-022_approved-although-a-note-against-it-was-added-.png" width="400" alt="Approved, although a note against it was added before"></a><br>EV-043: Approved, although a note against it was added before | <a href="defects/EV-044_WF-022_the-approval-is-refused-because-of-the-new-not.png"><img src="defects/EV-044_WF-022_the-approval-is-refused-because-of-the-new-not.png" width="400" alt="The approval is refused because of the new note"></a><br>EV-044: The approval is refused because of the new note |
 
-**WF-023: Log out discards unsaved work without a question** · found by UX-16
+**WF-023: Log out discards unsaved work without a question** · found by: AI code review, confirmed by reproduction · covered by UX-16
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-045_WF-023_the-login-page-appears-at-once-the-typed-name-.png"><img src="defects/EV-045_WF-023_the-login-page-appears-at-once-the-typed-name-.png" width="400" alt="The login page appears at once, the typed name is lost"></a><br>EV-045: The login page appears at once, the typed name is lost | <a href="defects/EV-046_WF-023_the-application-asks-before-it-discards-the-en.png"><img src="defects/EV-046_WF-023_the-application-asks-before-it-discards-the-en.png" width="400" alt="The application asks before it discards the entry"></a><br>EV-046: The application asks before it discards the entry |
 
-**WF-024: After midnight, new referrals get the date of the day before** · found by UX-17
+**WF-024: After midnight, new referrals get the date of the day before** · found by: AI code review, confirmed by reproduction · covered by UX-17
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-047_WF-024_received-date-proposed-after-midnight-on-15-de.png"><img src="defects/EV-047_WF-024_received-date-proposed-after-midnight-on-15-de.png" width="400" alt="Received date proposed after midnight on 15 December 2026"></a><br>EV-047: Received date proposed after midnight on 15 December 2026 | <a href="defects/EV-048_WF-024_received-date-proposed-after-midnight-on-15-de.png"><img src="defects/EV-048_WF-024_received-date-proposed-after-midnight-on-15-de.png" width="400" alt="Received date proposed after midnight on 15 December 2026"></a><br>EV-048: Received date proposed after midnight on 15 December 2026 |
 
-**WF-025: A manager can rewrite a referral and then approve it alone** · found by ADM-05
+**WF-025: A manager can rewrite a referral and then approve it alone** · found by: AI code review, confirmed by reproduction · covered by ADM-05
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-049_WF-025_edited-and-approved-by-the-same-person.png"><img src="defects/EV-049_WF-025_edited-and-approved-by-the-same-person.png" width="400" alt="Edited and approved by the same person"></a><br>EV-049: Edited and approved by the same person | <a href="defects/EV-050_WF-025_after-the-edit-another-manager-must-decide.png"><img src="defects/EV-050_WF-025_after-the-edit-another-manager-must-decide.png" width="400" alt="After the edit another manager must decide"></a><br>EV-050: After the edit another manager must decide |
 
-**WF-026: Log out looks successful although the server was not reached** · found by UX-16
+**WF-026: Log out looks successful although the server was not reached** · found by: AI code review, confirmed by reproduction · covered by UX-16
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-051_WF-026_the-login-page-appears-although-the-session-wa.png"><img src="defects/EV-051_WF-026_the-login-page-appears-although-the-session-wa.png" width="400" alt="The login page appears although the session was not ended"></a><br>EV-051: The login page appears although the session was not ended | <a href="defects/EV-052_WF-026_the-user-is-told-that-the-log-out-failed.png"><img src="defects/EV-052_WF-026_the-user-is-told-that-the-log-out-failed.png" width="400" alt="The user is told that the log out failed"></a><br>EV-052: The user is told that the log out failed |
 
-**WF-027: Export after a timeout fails without the login dialog** · found by REP-11
+**WF-027: Export after a timeout fails without the login dialog** · found by: AI code review, confirmed by reproduction · covered by REP-11
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-053_WF-027_after-the-timeout-nothing-visible-happens.png"><img src="defects/EV-053_WF-027_after-the-timeout-nothing-visible-happens.png" width="400" alt="After the timeout nothing visible happens"></a><br>EV-053: After the timeout nothing visible happens | <a href="defects/EV-054_WF-027_the-login-dialog-appears.png"><img src="defects/EV-054_WF-027_the-login-dialog-appears.png" width="400" alt="The login dialog appears"></a><br>EV-054: The login dialog appears |
 
-**WF-028: The server accepts unknown payers and source types in direct requests** · found by INS-05
+**WF-028: The server accepts unknown payers and source types in direct requests** · found by: AI code review, confirmed by reproduction · covered by INS-05, INT-07
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-055_WF-028_two-policies-with-the-same-identifier-after-a-.png"><img src="defects/EV-055_WF-028_two-policies-with-the-same-identifier-after-a-.png" width="400" alt="Two policies with the same identifier after a direct request"></a><br>EV-055: Two policies with the same identifier after a direct request | <a href="defects/EV-056_WF-028_the-direct-request-was-refused-one-policy-exis.png"><img src="defects/EV-056_WF-028_the-direct-request-was-refused-one-policy-exis.png" width="400" alt="The direct request was refused, one policy exists"></a><br>EV-056: The direct request was refused, one policy exists |
 
-**WF-029: A corrected policy still names the person who checked the old version** · found by INS-07
+**WF-029: A corrected policy still names the person who checked the old version** · found by: AI code review, confirmed by reproduction · covered by INS-07
 
 | Before (1.0.0) | After (1.0.1) |
 |---|---|
@@ -187,62 +187,62 @@ All pictures were taken from the running fictional application. Every person and
 
 ### Controlled defects, built into the separate faulty build
 
-**CTL-01: Billing User: referral export contains the clinical notes that the screen hides** · found by RB-03
+**CTL-01: Referral export shows clinical notes to a Billing User** · found by: test case RB-03 on the faulty build · covered by RB-03
 
 | Before (1.0.1 faulty (CF-01)) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-059_CTL-01_ref-1014-as-billing-user-the-screen-shows-no-c.png"><img src="defects/EV-059_CTL-01_ref-1014-as-billing-user-the-screen-shows-no-c.png" width="400" alt="REF-1014 as Billing User: the screen shows no clinical notes"></a><br>EV-059: REF-1014 as Billing User: the screen shows no clinical notes | <a href="defects/EV-061_CTL-01_ref-1014-as-billing-user-the-screen-shows-no-c.png"><img src="defects/EV-061_CTL-01_ref-1014-as-billing-user-the-screen-shows-no-c.png" width="400" alt="REF-1014 as Billing User: the screen shows no clinical notes"></a><br>EV-061: REF-1014 as Billing User: the screen shows no clinical notes |
-| <a href="defects/EV-060_CTL-01_the-exported-file-contains-the-clinical-notes.png"><img src="defects/EV-060_CTL-01_the-exported-file-contains-the-clinical-notes.png" width="400" alt="The exported file contains the clinical notes"></a><br>EV-060: The exported file contains the clinical notes | <a href="defects/EV-062_CTL-01_the-exported-file-has-no-clinical-notes-column.png"><img src="defects/EV-062_CTL-01_the-exported-file-has-no-clinical-notes-column.png" width="400" alt="The exported file has no clinical notes column"></a><br>EV-062: The exported file has no clinical notes column |
+| <a href="defects/EV-060_CTL-01_excerpt-of-the-exported-file-laid-out-by-the-s.png"><img src="defects/EV-060_CTL-01_excerpt-of-the-exported-file-laid-out-by-the-s.png" width="400" alt="Excerpt of the exported file, laid out by the script: it contains the clinical notes"></a><br>EV-060: Excerpt of the exported file, laid out by the script: it contains the clinical notes | <a href="defects/EV-062_CTL-01_excerpt-of-the-exported-file-laid-out-by-the-s.png"><img src="defects/EV-062_CTL-01_excerpt-of-the-exported-file-laid-out-by-the-s.png" width="400" alt="Excerpt of the exported file, laid out by the script: no clinical notes column"></a><br>EV-062: Excerpt of the exported file, laid out by the script: no clinical notes column |
 
-**CTL-02: A space after the member identifier creates a second policy** · found by INS-05
+**CTL-02: A space after the member identifier creates a second policy** · found by: test case INS-05 on the faulty build · covered by INS-05
 
 | Before (1.0.1 faulty (CF-02)) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-063_CTL-02_two-policies-that-look-identical-one-verified-.png"><img src="defects/EV-063_CTL-02_two-policies-that-look-identical-one-verified-.png" width="400" alt="Two policies that look identical, one Verified and one Pending"></a><br>EV-063: Two policies that look identical, one Verified and one Pending | <a href="defects/EV-064_CTL-02_the-entry-with-a-trailing-space-is-refused.png"><img src="defects/EV-064_CTL-02_the-entry-with-a-trailing-space-is-refused.png" width="400" alt="The entry with a trailing space is refused"></a><br>EV-064: The entry with a trailing space is refused |
 
-**CTL-03: Overlapping bookings are accepted for one room** · found by SCH-06
+**CTL-03: Overlapping bookings are accepted for one room** · found by: test case SCH-06 on the faulty build · covered by SCH-06
 
 | Before (1.0.1 faulty (CF-03)) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-065_CTL-03_admission-suite-b-is-booked-twice-between-11-3.png"><img src="defects/EV-065_CTL-03_admission-suite-b-is-booked-twice-between-11-3.png" width="400" alt="Admission Suite B is booked twice between 11:30 and 12:00"></a><br>EV-065: Admission Suite B is booked twice between 11:30 and 12:00 | <a href="defects/EV-066_CTL-03_the-overlapping-booking-is-refused.png"><img src="defects/EV-066_CTL-03_the-overlapping-booking-is-refused.png" width="400" alt="The overlapping booking is refused"></a><br>EV-066: The overlapping booking is refused |
 
-**CTL-04: Appointment report shows a late appointment on the next day** · found by SCH-05
+**CTL-04: Appointment report shows a late appointment on the next day** · found by: test case SCH-05 on the faulty build · covered by SCH-05
 
 | Before (1.0.1 faulty (CF-04)) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-067_CTL-04_appointment-report-for-16-december-2026.png"><img src="defects/EV-067_CTL-04_appointment-report-for-16-december-2026.png" width="400" alt="Appointment report for 16 December 2026"></a><br>EV-067: Appointment report for 16 December 2026 | <a href="defects/EV-068_CTL-04_appointment-report-for-16-december-2026.png"><img src="defects/EV-068_CTL-04_appointment-report-for-16-december-2026.png" width="400" alt="Appointment report for 16 December 2026"></a><br>EV-068: Appointment report for 16 December 2026 |
 
-**CTL-05: A patient can be created without a contact phone** · found by PAT-02
+**CTL-05: A patient can be created without a contact phone** · found by: test case PAT-02 on the faulty build · covered by PAT-02
 
 | Before (1.0.1 faulty (CF-05)) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-069_CTL-05_the-patient-was-created-without-a-contact-phon.png"><img src="defects/EV-069_CTL-05_the-patient-was-created-without-a-contact-phon.png" width="400" alt="The patient was created without a contact phone"></a><br>EV-069: The patient was created without a contact phone | <a href="defects/EV-070_CTL-05_the-missing-phone-number-is-reported.png"><img src="defects/EV-070_CTL-05_the-missing-phone-number-is-reported.png" width="400" alt="The missing phone number is reported"></a><br>EV-070: The missing phone number is reported |
 
-**CTL-06: Dashboard counts rejected referrals as pending** · found by DSH-01
+**CTL-06: Dashboard counts rejected referrals as pending** · found by: test case DSH-01 on the faulty build · covered by DSH-01
 
 | Before (1.0.1 faulty (CF-06)) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-071_CTL-06_figure-and-chart-on-the-dashboard.png"><img src="defects/EV-071_CTL-06_figure-and-chart-on-the-dashboard.png" width="400" alt="Figure and chart on the dashboard"></a><br>EV-071: Figure and chart on the dashboard | <a href="defects/EV-072_CTL-06_figure-and-chart-on-the-dashboard.png"><img src="defects/EV-072_CTL-06_figure-and-chart-on-the-dashboard.png" width="400" alt="Figure and chart on the dashboard"></a><br>EV-072: Figure and chart on the dashboard |
 
-**CTL-07: Referral report leaves out the last day of the range** · found by INS-03
+**CTL-07: Referral report leaves out the last day of the range** · found by: test case INS-03 on the faulty build · covered by INS-03
 
 | Before (1.0.1 faulty (CF-07)) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-073_CTL-07_report-for-3-to-5-december-2026.png"><img src="defects/EV-073_CTL-07_report-for-3-to-5-december-2026.png" width="400" alt="Report for 3 to 5 December 2026"></a><br>EV-073: Report for 3 to 5 December 2026 | <a href="defects/EV-074_CTL-07_report-for-3-to-5-december-2026.png"><img src="defects/EV-074_CTL-07_report-for-3-to-5-december-2026.png" width="400" alt="Report for 3 to 5 December 2026"></a><br>EV-074: Report for 3 to 5 December 2026 |
 
-**CTL-08: A changed role has no effect on open sessions** · found by RB-05
+**CTL-08: A changed role has no effect on open sessions** · found by: test case RB-05 on the faulty build · covered by RB-05
 
 | Before (1.0.1 faulty (CF-08)) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-075_CTL-08_approved-by-a-user-who-is-a-billing-user-by-no.png"><img src="defects/EV-075_CTL-08_approved-by-a-user-who-is-a-billing-user-by-no.png" width="400" alt="Approved by a user who is a Billing User by now"></a><br>EV-075: Approved by a user who is a Billing User by now | <a href="defects/EV-076_CTL-08_the-approval-is-refused-and-the-role-on-the-le.png"><img src="defects/EV-076_CTL-08_the-approval-is-refused-and-the-role-on-the-le.png" width="400" alt="The approval is refused and the role on the left has changed"></a><br>EV-076: The approval is refused and the role on the left has changed |
 
-**CTL-09: A rejected referral can be approved without being resubmitted** · found by ADM-12
+**CTL-09: A rejected referral can be approved without being resubmitted** · found by: test case ADM-12 on the faulty build · covered by ADM-12
 
 | Before (1.0.1 faulty (CF-09)) | After (1.0.1) |
 |---|---|
 | <a href="defects/EV-077_CTL-09_actions-offered-for-a-rejected-referral.png"><img src="defects/EV-077_CTL-09_actions-offered-for-a-rejected-referral.png" width="400" alt="Actions offered for a rejected referral"></a><br>EV-077: Actions offered for a rejected referral | <a href="defects/EV-078_CTL-09_actions-offered-for-a-rejected-referral.png"><img src="defects/EV-078_CTL-09_actions-offered-for-a-rejected-referral.png" width="400" alt="Actions offered for a rejected referral"></a><br>EV-078: Actions offered for a rejected referral |
 
-**CTL-10: A saved report still shows a patient after the consent was withdrawn** · found by CON-02
+**CTL-10: A saved report still shows a patient after the consent was withdrawn** · found by: test case CON-02 on the faulty build · covered by CON-02
 
 | Before (1.0.1 faulty (CF-10)) | After (1.0.1) |
 |---|---|
@@ -250,11 +250,11 @@ All pictures were taken from the running fictional application. Every person and
 
 ## Execution of the final build
 
-Run R6-final. The complete record of every case, including those without a picture, is in [the result file](../qa/results/R6-final.json).
+Run R7-release. The complete record of every case, including those without a picture, is in [the result file](../qa/results/R7-release.json).
 
 | Picture | Test case |
 |---|---|
-| <a href="execution/EV-081_AUT-01_dashboard-after-login-as-intake-coordinator.png"><img src="execution/EV-081_AUT-01_dashboard-after-login-as-intake-coordinator.png" width="400" alt="Dashboard after login as Intake Coordinator"></a><br>EV-081: Dashboard after login as Intake Coordinator | AUT-01 Each active role can log in and lands on its own dashboard |
+| <a href="execution/EV-081_AUT-01_dashboard-after-login-as-intake-coordinator.png"><img src="execution/EV-081_AUT-01_dashboard-after-login-as-intake-coordinator.png" width="400" alt="Dashboard after login as Intake Coordinator"></a><br>EV-081: Dashboard after login as Intake Coordinator | AUT-01 Each active role can log in and starts on its own dashboard |
 | <a href="execution/EV-082_AUT-02_message-after-a-wrong-password.png"><img src="execution/EV-082_AUT-02_message-after-a-wrong-password.png" width="400" alt="Message after a wrong password"></a><br>EV-082: Message after a wrong password | AUT-02 Failed login does not reveal which value was wrong |
 | <a href="execution/EV-083_AUT-03_account-locked-after-five-failures.png"><img src="execution/EV-083_AUT-03_account-locked-after-five-failures.png" width="400" alt="Account locked after five failures"></a><br>EV-083: Account locked after five failures | AUT-03 Fifth consecutive failure locks the account |
 | <a href="execution/EV-084_AUT-06_login-dialog-above-the-form-after-a-timeout.png"><img src="execution/EV-084_AUT-06_login-dialog-above-the-form-after-a-timeout.png" width="400" alt="Login dialog above the form after a timeout"></a><br>EV-084: Login dialog above the form after a timeout | AUT-06 Session timeout during data entry keeps the typed values |
@@ -300,8 +300,8 @@ Run R6-final. The complete record of every case, including those without a pictu
 | <a href="execution/EV-124_SCH-19_booking-form-opened-from-ref-1026.png"><img src="execution/EV-124_SCH-19_booking-form-opened-from-ref-1026.png" width="400" alt="Booking form opened from REF-1026"></a><br>EV-124: Booking form opened from REF-1026 | SCH-19 Booking form offers every referral, also when there are many |
 | <a href="execution/EV-125_INS-02_policy-set-to-verified-by-the-billing-user.png"><img src="execution/EV-125_INS-02_policy-set-to-verified-by-the-billing-user.png" width="400" alt="Policy set to Verified by the Billing User"></a><br>EV-125: Policy set to Verified by the Billing User | INS-02 Verification status follows the allowed sequence |
 | <a href="execution/EV-126_INS-03_referral-status-report-3-to-5-december-2026.png"><img src="execution/EV-126_INS-03_referral-status-report-3-to-5-december-2026.png" width="400" alt="Referral status report, 3 to 5 December 2026"></a><br>EV-126: Referral status report, 3 to 5 December 2026 | INS-03 Report totals agree with a known set of referrals |
-| <a href="execution/EV-127_INS-05_result-of-adding-clm778201-with-a-trailing-spa.png"><img src="execution/EV-127_INS-05_result-of-adding-clm778201-with-a-trailing-spa.png" width="400" alt="Result of adding "CLM778201 " with a trailing space"></a><br>EV-127: Result of adding "CLM778201 " with a trailing space | INS-05 Spaces and small letters do not create a duplicate policy |
-| <a href="execution/EV-128_INS-05_policies-of-wf-10002-afterwards.png"><img src="execution/EV-128_INS-05_policies-of-wf-10002-afterwards.png" width="400" alt="Policies of WF-10002 afterwards"></a><br>EV-128: Policies of WF-10002 afterwards | INS-05 Spaces and small letters do not create a duplicate policy |
+| <a href="execution/EV-127_INS-05_result-of-adding-clm778201-with-a-trailing-spa.png"><img src="execution/EV-127_INS-05_result-of-adding-clm778201-with-a-trailing-spa.png" width="400" alt="Result of adding "CLM778201 " with a trailing space"></a><br>EV-127: Result of adding "CLM778201 " with a trailing space | INS-05 Spaces and lower-case letters do not create a duplicate policy |
+| <a href="execution/EV-128_INS-05_policies-of-wf-10002-afterwards.png"><img src="execution/EV-128_INS-05_policies-of-wf-10002-afterwards.png" width="400" alt="Policies of WF-10002 afterwards"></a><br>EV-128: Policies of WF-10002 afterwards | INS-05 Spaces and lower-case letters do not create a duplicate policy |
 | <a href="execution/EV-129_CON-01_restricted-record-at-its-direct-address.png"><img src="execution/EV-129_CON-01_restricted-record-at-its-direct-address.png" width="400" alt="Restricted record at its direct address"></a><br>EV-129: Restricted record at its direct address | CON-01 Restricted record without consent is hidden on every surface |
 | <a href="execution/EV-130_CON-02_saved-report-after-the-withdrawal.png"><img src="execution/EV-130_CON-02_saved-report-after-the-withdrawal.png" width="400" alt="Saved report after the withdrawal"></a><br>EV-130: Saved report after the withdrawal | CON-02 Withdrawn consent removes access at once |
 | <a href="execution/EV-131_CON-04_consent-on-its-last-valid-day.png"><img src="execution/EV-131_CON-04_consent-on-its-last-valid-day.png" width="400" alt="Consent on its last valid day"></a><br>EV-131: Consent on its last valid day | CON-04 Consent on its last day and the day after |

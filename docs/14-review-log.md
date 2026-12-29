@@ -28,7 +28,7 @@ Subject: requirements, 147 test cases, strategy, defect register, execution scri
 
 ## Review 2: product owner and technical interviewer
 
-Subject: product rules and source code. Build 1.0.0 candidate. Fifteen problems were reported. All were reproduced three times on that build, entered as WF-015 to WF-029 and corrected in 1.0.1. The most important ones:
+Subject: product rules and source code. Build 1.0.0 candidate. Fifteen problems were reported. All were reproduced three times on that build, entered as WF-015 to WF-029 and corrected in 1.0.1. Two of them had been seen before: Review 1 had reported WF-017 as well, and exploratory session CH-02 had noted the gap behind WF-022 as a remaining risk on build 0.9.1. It should have been entered as a defect then. It was not, and so it reached the candidate. The most important ones:
 
 | Finding | Defect |
 |---|---|
@@ -40,13 +40,49 @@ Subject: product rules and source code. Build 1.0.0 candidate. Fifteen problems 
 
 The reviewer also checked that no controlled fault can become active in the normal application, and found no way.
 
-## Findings of the author during execution
+## Review 3: international client and design
+
+Subject: README, seven PDF reports, evidence gallery, walkthrough. Build 1.0.1.
+
+| Finding | Correction |
+|---|---|
+| "Manual QA sample" next to "no person has executed the cases" is a contradiction | Titles changed. The README says who did what |
+| "Exploring by hand" was wrong, the sessions were AI-assisted | Text corrected |
+| "Independent review" suggests a person from outside | Everywhere "separate AI code review" |
+| The lead example was a planted fault, described like a real correction | README and sample pack lead with WF-011, a genuine Critical defect. Planted faults are named as planted |
+| The gallery named the covering test case as the finder of a defect | "Found by" and "covered by" are separate |
+| Passed cases listed pictures of earlier failures as evidence | Pictures of the run and pictures of linked defects are separate |
+| Actual results in the sample pack read like program output, and the decisive lines were cut off | One sentence per step. The build of the PDF stops if the execution record does not contain the proof |
+| The strongest content of the sample pack started on page 8 | New order: summary, recommendation, defects, retest, then test cases |
+| Text in pictures too small | Pictures are cut to the marked area. While checking them, one picture (WF-003) was found not to show the message that its caption names. The defect was repeated on build 0.9.0 and the picture taken again |
+| The demonstration date was not explained, release conditions differed between documents, a tile was inexact | One text for all documents |
+| `npm test` starts browsers that a reader may not have | Execution guide starts with the safe command |
+
+## Review 4: spreadsheet, privacy and technical interview
+
+Subject: workbook, results, git history, privacy. Build 1.0.1. No privacy finding and no calculation error. Seven scripts were corrected and the complete run was repeated as R7.
+
+| Finding | Correction |
+|---|---|
+| Two earlier runs were missing from the published history | Restored as replaced runs, with their failures |
+| UX-04 passed although the record showed the focus outside the dialog | The focus passes through the browser itself after the last control and returns. Expected result, label and check corrected: it must return to the dialog |
+| CMP-01, CMP-02 and CMP-04 recorded "Navigation hidden: false" for a correct print view | The label was the wrong way round. Corrected, and the step now has an expected result |
+| INS-06 showed the status of one of two policies | Both are read |
+| AUT-02 and SMK-02 sent requests that the method counter missed | Counted |
+| The sample pack claimed that the complete suite ran after the retest of all defects. The order had been the other way round | R7 ran after the retest |
+| The permission set missed the three cases that belong to permission defects, and REG-02 had another list | Both now contain the same 13 cases |
+| The method of runs R1 to R4 was added later without saying so | Stated in the strategy and in the workbook |
+| A dropdown in the defect register split its own values at a comma | Values changed |
+| "Every build" and "all corrections hold" said more than was done | Text corrected |
+| "39 closed" mixed genuine and planted defects | 29 genuine defects closed, ten planted faults detected |
+
+## Findings during scripted execution
 
 | Finding | Correction |
 |---|---|
 | The check of forbidden status changes (ADM-12) could not tell a wrong status from an outdated page. It was noticed because a controlled fault was detected on screen but not in the direct request | The script sends the current version and accepts only a refusal because of the status |
 | UX-03 reported a missing focus mark on date fields. A picture showed that the browser draws its own mark there | False alarm. The check was corrected, no defect was entered |
 | UX-11 failed on the candidate, because the script looked for the loading state too early | Script corrected. The failure stays in the record of run R4 |
-| The first attempt of the final run had six failures, a later one had one (PAT-01). In all seven the script read the page before the refreshed content had arrived, while other programs used the computer fully | The scripts now wait for outstanding answers and a stable heading. The whole run was repeated, PAT-01 once more. Its first attempt is kept in the record |
-| Typing a date by hand cleared the field, although scripted cases passed | WF-013 and a case that types key by key |
+| The first attempt of the final run had six failures, a later one had one (PAT-01). In all seven the script read the page before the refreshed content had arrived. A high load of the computer was probably one reason; it was not measured | The scripts now wait for outstanding answers and a stable heading. The whole run was repeated, PAT-01 once more. Both first attempts are kept: the run as a [replaced run](11-results-and-regression.md#execution-history), PAT-01 in the record of R6 |
+| Typing a date key by key cleared the field, although scripted cases passed | WF-013 and a case that types key by key |
 

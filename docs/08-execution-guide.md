@@ -1,6 +1,6 @@
 # Execution guide
 
-For a person who wants to repeat test cases by hand.
+For a person who wants to repeat test cases by hand. The recorded results come from scripts and AI-assisted sessions, see [Results](11-results-and-regression.md#execution-method).
 
 ## 1. Start with clean data
 
@@ -77,12 +77,14 @@ On macOS and Linux write `PORT=4320 DEMO_DB=data/timeout.db SESSION_IDLE_SECONDS
 
 ## 5. See a defect and its correction
 
-1. `npm run start:faulty` starts the copy with controlled faults at http://localhost:4311. A red banner is shown on every screen. With `npm run start:faulty -- CF-01` only one fault is active.
+1. `npm run start:faulty` starts the copy with the ten faults that were built in on purpose at http://localhost:4311. A red banner is shown on every screen. With `npm run start:faulty -- CF-01` only one fault is active.
 2. Log in as **osric.penhallow** (Billing User) and open REF-1014. No clinical notes are shown.
 3. Open Referrals, choose **Export CSV** and search the file for `NOTE-MARKER-7731`. It is there: defect CTL-01.
 4. Repeat steps 2 and 3 on the normal application at port 4310. The column and the text are gone.
 
-| Fault | Test case that detects it |
+The switch CF-01 turns on the fault that is documented as defect CTL-01, CF-02 the fault of CTL-02, and so on.
+
+| Switch | Test case that detects the fault |
 |---|---|
 | CF-01 clinical notes in the billing export | RB-03 |
 | CF-02 space in the member identifier | INS-05 |
@@ -99,12 +101,12 @@ On macOS and Linux write `PORT=4320 DEMO_DB=data/timeout.db SESSION_IDLE_SECONDS
 
 ```
 npx playwright install chromium
-npm test                                          all cases with a script
+npm test -- --project chromium                    all cases with a script, except the browser cases
 npm test -- --project chromium --grep "RB-03"     one case
 node qa/automation/execute.mjs dry-1 --only RB-03,INS-05
 ```
 
-`npm test` uses Chromium, installed Chrome and Edge, Firefox and WebKit. Without the last two, run the project `chromium` only. `execute.mjs` runs four parts at the same time and prints a summary. A run whose name starts with `dry` does not change the published results.
+For the browser cases CMP-01 to CMP-04 run `npx playwright install` first and then `npm test` without a project. Chrome and Edge must be installed on the computer. `execute.mjs` runs four parts at the same time and prints a summary. A run whose name starts with `dry` does not change the published results.
 
 ## 7. Record your own result
 

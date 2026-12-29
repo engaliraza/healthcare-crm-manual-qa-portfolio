@@ -10,7 +10,7 @@
 | 06 | [Data dictionary](06-data-dictionary.md) | Fields, limits and the rule behind each |
 | 07 | [Test strategy](07-test-strategy.md) | Risks, techniques, severity, criteria, methods |
 | 08 | [Execution guide](08-execution-guide.md) | How to repeat cases by hand |
-| 09 | [Defect register](09-defects.md) | Natural and controlled defects in full |
+| 09 | [Defect register](09-defects.md) | Genuine and controlled defects in full |
 | 10 | [Exploratory testing](10-exploratory-testing.md) | Eight charters with observations |
 | 11 | [Results and regression](11-results-and-regression.md) | Current result, history, retests |
 | 12 | [Architecture](12-architecture.md) | How the application is built |

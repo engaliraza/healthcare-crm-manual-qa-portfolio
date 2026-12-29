@@ -17,3 +17,5 @@ These programs create the published files from the recorded results. Nobody type
 | 11 | `node tools/check-links.mjs` | Checks all links |
 
 Steps 4 and 5 need the pictures of the last run, which are kept in a working folder that is not part of the repository.
+
+`tools/profile.mjs` holds the public addresses for the PDF reports and is empty until publication. `tools/pack-results.mjs` holds the short results of the sample pack. Each of them names its proof in the execution record, and step 10 stops if the proof is missing.

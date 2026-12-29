@@ -30,8 +30,8 @@ try {
   $h1 = $l.histFirst; $h2 = $l.histLast
   $c2 = Add-Chart 52 "J$r" "O$($r + 18)" 'Execution history (number of records)' 'Stacked columns: passed, failed and blocked records per run' "A${h1}:A$h2" @(
     @{ name = 'Passed'; ref = "D${h1}:D$h2"; color = $ok; label = 'FFFFFF' }, @{ name = 'Failed'; ref = "E${h1}:E$h2"; color = $bad; label = 'FFFFFF' }, @{ name = 'Blocked'; ref = "F${h1}:F$h2"; color = $stop }) 60 '[<6]"";0'
-  $c3 = Add-Chart 57 "J$($r + 20)" "O$($r + 37)" 'Defects by severity (all are closed)' 'Bars: natural and controlled defects per severity' "J$($l.sevFirst):J$($l.sevLast)" @(
-    @{ name = 'Natural'; ref = "K$($l.sevFirst):K$($l.sevLast)"; color = '1B5E7B'; label = '17252F' }, @{ name = 'Controlled'; ref = "L$($l.sevFirst):L$($l.sevLast)"; color = '9A8CD0'; label = '17252F' }) 60
+  $c3 = Add-Chart 57 "J$($r + 20)" "O$($r + 37)" 'Defects by severity (all are closed)' 'Bars: genuine and controlled defects per severity' "J$($l.sevFirst):J$($l.sevLast)" @(
+    @{ name = 'Genuine'; ref = "K$($l.sevFirst):K$($l.sevLast)"; color = '1B5E7B'; label = '17252F' }, @{ name = 'Controlled'; ref = "L$($l.sevFirst):L$($l.sevLast)"; color = '9A8CD0'; label = '17252F' }) 60
   $c3.Axes(1).ReversePlotOrder = $true; $c3.Axes(2).TickLabelPosition = -4142
   $xl.CalculateFull(); $errors = 0
   foreach ($s in $wb.Worksheets) { try { $e = $s.UsedRange.SpecialCells(-4123, 16); $errors += $e.Count; "ERROR cells in $($s.Name): $($e.Address())" } catch {} }

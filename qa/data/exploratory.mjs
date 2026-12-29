@@ -5,7 +5,7 @@ export const SESSIONS = [
   { id: 'CH-01', title: 'Interrupted and corrected intake work', role: 'Intake Coordinator', build: '0.9.1', method: METHOD,
     charter: 'Explore registering and correcting patients with interruptions, Back, wrong first entries and half-finished forms, to find lost work and duplicate records.',
     areas: ['Patient form', 'New referral', 'Edit patient', 'Browser Back', 'Session timeout inside a form and inside a dialog'],
-    observations: ['Browser Back with a changed form shows the warning, and "Stay on this page" keeps the typed value.', 'A timeout inside the Reject dialog keeps the typed reason after the new login.', 'WF-10001 was edited to the name and date of birth of WF-10002 and saved without a warning.', 'After a timeout, another Intake Coordinator starts on the own dashboard and does not see the unfinished form.'],
+    observations: ['Browser Back with a changed form shows the warning, and "Stay on this page" keeps the typed value.', 'A timeout inside the Reject dialog keeps the typed reason after the new login.', 'WF-10001 was edited to the name and date of birth of WF-10002 and saved without a warning.', 'After a timeout, another Intake Coordinator starts on their own dashboard and does not see the unfinished form.'],
     defects: ['WF-007'], questions: ['OQ-01: should search ignore accents?'], risks: 'There is no function to merge two records, so a duplicate that was confirmed by mistake stays.' },
   { id: 'CH-02', title: 'Decisions while information changes', role: 'Admissions Manager', build: '0.9.1', method: METHOD,
     charter: 'Explore decisions on referrals that somebody else edits at the same moment, to find approvals that do not match what was read.',

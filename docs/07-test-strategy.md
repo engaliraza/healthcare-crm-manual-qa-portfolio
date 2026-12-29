@@ -38,7 +38,7 @@ Testing effort follows risk. Risk is the likely harm if a function fails, combin
 
 | Case priority | Meaning |
 |---|---|
-| Critical | Access to protected information and build acceptance. Run on every build |
+| Critical | Access to protected information and build acceptance. Run on every candidate and every final build |
 | High | Main workflow and rules whose failure causes real harm. Run in every cycle |
 | Medium | Other rules and common errors |
 | Low | Rare situations and comfort |
@@ -68,7 +68,7 @@ Testing effort follows risk. Risk is the likely harm if a function fails, combin
 
 ## How tests were executed
 
-The cases are written for a person: numbered steps, data and expected results. For this demonstration, scripts followed the same steps in a real browser and wrote down what the application showed. The workbook names the method for every single result.
+The cases are written for a person: numbered steps, data and expected results. For this demonstration, scripts followed the same steps in a real browser and wrote down what the application showed. The workbook names the method for every result.
 
 | Method | Meaning |
 |---|---|
@@ -80,7 +80,9 @@ The cases are written for a person: numbered steps, data and expected results. F
 | Human manual execution | A person performed the steps. **No result in this portfolio has this method yet** |
 | Not executed | No result is claimed |
 
-The label is set by the execution script, which counts screens and requests while the case runs. Unless a case tests the login itself, the script logs in with a request instead of the login page.
+Since run R5 the execution script sets the label itself. It counts screens and requests while the case runs. The records of R1 to R4 were made before that, so they carry the label of the same case in the final run. Unless a case tests the login itself, the script logs in with a request instead of the login page.
+
+In the workbook, "Automated browser execution with server requests" is shortened to "Automated browser and server".
 
 **Actual results** are text and values read from the running application during execution. They are never copied from the expected results.
 

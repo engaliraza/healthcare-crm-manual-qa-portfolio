@@ -57,6 +57,6 @@ An import-ready copy of the draft without that line is in [draft-test-cases-impo
 | RB-05 | A role change takes effect in open sessions | kept | Wording only |
 | RB-06 | Records Viewer cannot change anything | revised | Bulk actions and import do not exist in the product. The case now covers every changing request. |
 | REG-01 | Main path with the view of every other role | kept | Wording only |
-| REG-02 | Permission set after any change to roles, menus, exports or reports | kept | RB-07, RB-09 and REP-03 added to the set. |
+| REG-02 | Permission set after any change to roles, menus, exports or reports | kept | RB-07, RB-09, RB-10, RB-11, REP-03, INT-15, ADM-02 and INS-09 added to the set. |
 | REG-03 | Clinical notes in the export, by role | kept | Title changed, because the normal build never contained the fault CTL-01 (draft DEMO-BUG-001). The case is the quick check of this area after any change to exports. |
 | REG-04 | Reports saved before a permission change follow the new rule | revised | The scheduled report is replaced by a saved report and a role change. |

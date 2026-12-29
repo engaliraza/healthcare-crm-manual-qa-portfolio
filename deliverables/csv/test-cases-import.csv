@@ -1,5 +1,5 @@
 ID,Title,Module,Scenario,Requirements,Priority,Type,Technique,Role,Objective,Preconditions,Test data,Steps,Expected result,Notes
-AUT-01,Each active role can log in and lands on its own dashboard,Authentication and sessions,TS-01 Log in and failed logins,FR-AUT-01 FR-AUT-06,High,Positive,Decision table,All six roles,"Show that every role can start work and sees its own name, role and menu.",Demonstration data reset.,One active account per role from the README.,"1. Log in as the first role.
+AUT-01,Each active role can log in and starts on its own dashboard,Authentication and sessions,TS-01 Log in and failed logins,FR-AUT-01 FR-AUT-06,High,Positive,Decision table,All six roles,"Show that every role can start work and sees its own name, role and menu.",Demonstration data reset.,One active account per role from the README.,"1. Log in as the first role.
 2. Note the name, role and menu items shown.
 3. Log out and repeat for the other five roles.","1. Login succeeds for all six accounts.
 2. The dashboard shows the user name and the role.
@@ -412,7 +412,7 @@ INS-03,Report totals agree with a known set of referrals,Reporting and exports,"
 INS-04,All verification status changes follow the model,Insurance,TS-23 Verification status,FR-INS-04,Medium,Negative,State transition (full matrix),Billing User,Check all 16 combinations of current and new status with direct requests.,One policy in each status.,"Pending, Verified, Not eligible, Expired.","1. Send each of the 16 changes.
 2. Read the status after each request.","1. Exactly these five succeed: Pending to Verified, Pending to Not eligible, Verified to Expired, Not eligible to Pending, Expired to Pending.
 2. The status changes only for these.",
-INS-05,Spaces and small letters do not create a duplicate policy,Insurance,TS-22 Policy identity and format,FR-INS-03 FR-INS-02,High,Negative,Equivalence partitioning,Intake Coordinator,Check the policy identity rule with the situation of the draft defect DEMO-BUG-002.,Bram Thistlewood has a verified Copperleaf Mutual policy CLM778201.,"""CLM778201 "" with a trailing space; "" CLM778201""; ""clm778201""; ""CLM778201"".","1. Add a policy with the same payer and each variant.
+INS-05,Spaces and lower-case letters do not create a duplicate policy,Insurance,TS-22 Policy identity and format,FR-INS-03 FR-INS-02,High,Negative,Equivalence partitioning,Intake Coordinator,Check the policy identity rule with the situation of the draft defect DEMO-BUG-002.,Bram Thistlewood has a verified Copperleaf Mutual policy CLM778201.,"""CLM778201 "" with a trailing space; "" CLM778201""; ""clm778201""; ""CLM778201"".","1. Add a policy with the same payer and each variant.
 2. Send the same identifier with the payer ""Copperleaf Mutual "" (trailing space) directly to the server.
 3. Count the policies of the patient.","1. Each is refused and the message names the existing policy and its status.
 2. Refused, because the payer is unknown.
@@ -632,7 +632,7 @@ UX-03,Create a referral with the keyboard only,Usability and quality attributes,
 UX-04,Dialogs keep and return the focus,Usability and quality attributes,TS-32 Keyboard and accessibility,NFR-03,Medium,Positive,Checklist,Admissions Manager,Check dialog behaviour with the keyboard.,REF-1027 is open.,Reject dialog.,"1. Open the dialog with Enter.
 2. Press Tab ten times.
 3. Press Escape.","1. Focus moves into the dialog.
-2. Focus never reaches the page behind it.
+2. Focus stays in the dialog. After the last control it may pass through the browser itself, but it never reaches the page behind and returns to the dialog.
 3. The dialog closes, nothing changes and focus is on the Reject button.",
 UX-05,Automated accessibility scan,Usability and quality attributes,TS-32 Keyboard and accessibility,NFR-04,Medium,Positive,Checklist,"Intake Coordinator, Admissions Manager, System Administrator",Find serious problems that a tool can detect. This does not replace a review with assistive technology.,Logged in.,"axe-core, WCAG 2.1 A and AA rules, 13 screens and states.","1. Scan each screen, a form with errors and an open dialog.
 2. Check that every status mark contains a word.","1. No serious or critical issue.
@@ -701,27 +701,27 @@ CMP-01,Main workflow in Google Chrome,Browser compatibility,TS-34 Browser covera
 2. Approve it, book it and open the schedule.
 3. Export the list and open the printable report.","1. Works without a script error.
 2. Works and shows the same dates and times as in Chromium.
-3. The file downloads and has the expected rows.",
+3. The file downloads and has the expected rows. The print view has no navigation.",
 CMP-02,Main workflow in Microsoft Edge,Browser compatibility,TS-34 Browser coverage,NFR-02,Medium,Positive,Configuration coverage,"Intake Coordinator, Admissions Manager",Check the main workflow in this browser.,Demonstration data reset.,"Installed Microsoft Edge, Windows 11.","1. Log in, create a referral with a new patient, and check validation once.
 2. Approve it, book it and open the schedule.
 3. Export the list and open the printable report.","1. Works without a script error.
 2. Works and shows the same dates and times as in Chromium.
-3. The file downloads and has the expected rows.",
+3. The file downloads and has the expected rows. The print view has no navigation.",
 CMP-03,Main workflow in Firefox,Browser compatibility,TS-34 Browser coverage,NFR-02,Medium,Positive,Configuration coverage,"Intake Coordinator, Admissions Manager",Check the main workflow in this browser.,Demonstration data reset.,"Firefox build supplied with Playwright, Windows 11.","1. Log in, create a referral with a new patient, and check validation once.
 2. Approve it, book it and open the schedule.
 3. Export the list and open the printable report.","1. Works without a script error.
 2. Works and shows the same dates and times as in Chromium.
-3. The file downloads and has the expected rows.",
+3. The file downloads and has the expected rows. The print view has no navigation.",
 CMP-04,Main workflow in the WebKit engine,Browser compatibility,TS-34 Browser coverage,NFR-02,Medium,Positive,Configuration coverage,"Intake Coordinator, Admissions Manager",Check the main workflow in this browser.,Demonstration data reset.,"WebKit build supplied with Playwright, Windows 11. This is not Safari.","1. Log in, create a referral with a new patient, and check validation once.
 2. Approve it, book it and open the schedule.
 3. Export the list and open the printable report.","1. Works without a script error.
 2. Works and shows the same dates and times as in Chromium.
-3. The file downloads and has the expected rows.",
+3. The file downloads and has the expected rows. The print view has no navigation.",
 CMP-05,Main workflow in Safari on macOS and iPhone,Browser compatibility,TS-34 Browser coverage,NFR-02 NFR-01,Medium,Positive,Configuration coverage,"Intake Coordinator, Admissions Manager",Check the main workflow in this browser.,Demonstration data reset.,"Real Safari on macOS and on an iPhone, including date fields and the touch keyboard.","1. Log in, create a referral with a new patient, and check validation once.
 2. Approve it, book it and open the schedule.
 3. Export the list and open the printable report.","1. Works without a script error.
 2. Works and shows the same dates and times as in Chromium.
-3. The file downloads and has the expected rows.",
+3. The file downloads and has the expected rows. The print view has no navigation.",
 SMK-01,Build smoke check,"Smoke, end-to-end and regression",TS-35 Smoke checks,FR-AUT-06,Critical,Positive,Checklist,All six roles,Decide within a minute whether a build is worth testing.,New build started with reset data.,All menu items of all roles.,"1. Log in as each role.
 2. Open every menu item.
 3. Watch for script errors and failed requests.","1. All logins succeed.
@@ -749,7 +749,7 @@ E2E-02,Work moves from one role's task list to the next,"Smoke, end-to-end and r
 REG-01,Main path with the view of every other role,"Smoke, end-to-end and regression",TS-36 End-to-end workflows,FR-REF-08 FR-SCH-01 FR-ADM-02,High,Positive,Use case,All roles with referral access,Check what each role sees at each step.,Demonstration data reset.,REF-1027.,"1. Approve and book the referral, each step as the role that owns it.
 2. After each step, open the referral as every role with referral access.","1. Each step succeeds.
 2. All five roles show the same status. Appointment details are shown to all except the Billing User.","Original, kept"
-REG-02,"Permission set after any change to roles, menus, exports or reports","Smoke, end-to-end and regression",TS-37 Regression after access changes,FR-AUT-06 FR-AUT-07 FR-REP-03 FR-CON-03,Critical,Negative,Decision table,All six roles,Run the access checks as one group.,"A build that changes roles, menus, exports or reports.","Set: RB-01, RB-03, RB-04, RB-06, RB-07, RB-09, REP-03, CON-01.",1. Run the eight cases on the new build.,1. All pass.,"Original, kept. RB-07, RB-09 and REP-03 added to the set."
+REG-02,"Permission set after any change to roles, menus, exports or reports","Smoke, end-to-end and regression",TS-37 Regression after access changes,FR-AUT-06 FR-AUT-07 FR-REP-03 FR-CON-03,Critical,Negative,Decision table,All six roles,Run the access checks as one group.,"A build that changes roles, menus, exports or reports.","Set: RB-01, RB-03, RB-04, RB-06, RB-07, RB-09, RB-10, RB-11, REP-03, CON-01, INT-15, ADM-02, INS-09.",1. Run the 13 cases on the new build.,1. All pass.,"Original, kept. RB-07, RB-09, RB-10, RB-11, REP-03, INT-15, ADM-02 and INS-09 added to the set."
 REG-03,"Clinical notes in the export, by role","Smoke, end-to-end and regression",TS-37 Regression after access changes,FR-REP-03 FR-REF-07,High,Positive and negative,Decision table,"Billing User, Clinician",Check that notes are missing for one role and still present for the roles that need them.,Starting data.,Marker NOTE-MARKER-7731.,"1. Export the referral list as Billing User.
 2. Export it as Clinician and as Admissions Manager.","1. No note column and no marker.
 2. Both exports still contain the note.","Original, kept. Title changed, because the normal build never contained the fault CTL-01 (draft DEMO-BUG-001). The case is the quick check of this area after any change to exports."

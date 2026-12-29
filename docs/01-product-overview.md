@@ -51,4 +51,4 @@ After each reset the application clock starts at **Monday 14 December 2026, 09:0
 | Policy | One insurance record of a patient |
 | Facility | Riverside (Eastern Time) or Mesa (Arizona time, no daylight saving) |
 | Controlled fault | A defect built on purpose into a separate copy of the application, to demonstrate detection |
-| Natural defect | A defect that testing found in the application and that nobody planned |
+| Genuine defect | A defect of the application that nobody planned, found by testing or review |

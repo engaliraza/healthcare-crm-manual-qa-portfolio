@@ -47,7 +47,7 @@
    "shots": [
     {
      "file": "WF-002-after-1.png",
-     "caption": "The Billing User starts on the own dashboard"
+     "caption": "The Billing User starts on their own dashboard"
     }
    ]
   },
@@ -796,7 +796,7 @@
     },
     {
      "file": "CTL-01-before-2.png",
-     "caption": "The exported file contains the clinical notes"
+     "caption": "Excerpt of the exported file, laid out by the script: it contains the clinical notes"
     }
    ]
   },
@@ -811,7 +811,7 @@
     },
     {
      "file": "CTL-01-after-2.png",
-     "caption": "The exported file has no clinical notes column"
+     "caption": "Excerpt of the exported file, laid out by the script: no clinical notes column"
     }
    ]
   },

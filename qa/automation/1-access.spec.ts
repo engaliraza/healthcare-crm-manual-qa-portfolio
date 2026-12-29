@@ -1,4 +1,4 @@
-import { landed, act, alertText, confirm, fillPatient, FIVE, NAME, PASS, Person, REF_BODY, PATIENT_BODY, SIX, tc, total, USERS, type Answer, type Who } from './harness.ts';
+import { landed, act, alertText, confirm, fillPatient, FIVE, NAME, PASS, Person, REF_BODY, PATIENT_BODY, SIX, tc, total, USERS, usage, type Answer, type Who } from './harness.ts';
 import { MATRIX, REQUIREMENTS } from '../data/requirements.mjs';
 import type { Page } from '@playwright/test';
 void REQUIREMENTS;
@@ -35,7 +35,7 @@ tc('AUT-02', async (app, rec) => {
   rec.is('Message for an unknown username', second, first);
   await p.getByLabel('Username').fill(''); await p.getByLabel('Password').fill(''); await p.getByRole('button', { name: 'Log in' }).click();
   rec.has('Message for empty fields', await alertText(p), 'Enter your username and password');
-  rec.is('Request with this browser session', (await p.context().request.get(`${app.url}/api/me`)).status(), 401);
+  usage.requests++; rec.is('Request with this browser session', (await p.context().request.get(`${app.url}/api/me`)).status(), 401);
 });
 tc('AUT-03', async (app, rec) => {
   const p = await app.guest();

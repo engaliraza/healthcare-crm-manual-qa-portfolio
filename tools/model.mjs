@@ -6,13 +6,14 @@ import * as R from '../qa/data/requirements.mjs';
 import { TEST_CASES, SCENARIOS, REGRESSION_SETS } from '../qa/data/test-cases.mjs';
 import { DEFECTS as REGISTER } from '../qa/data/defects.mjs';
 import { SESSIONS } from '../qa/data/exploratory.mjs';
-import { RUNS } from '../qa/data/runs.mjs';
+import { RUNS, SUPERSEDED } from '../qa/data/runs.mjs';
 
 export const ROOT = resolve(import.meta.dirname, '..');
 const read = (p) => JSON.parse(readFileSync(resolve(ROOT, p), 'utf8'));
 export const EVIDENCE = existsSync(resolve(ROOT, 'evidence/index.json')) ? read('evidence/index.json') : [];
 
 export const runs = RUNS.map((meta) => ({ ...meta, ...read(`qa/results/${meta.id}.json`), id: meta.id, title: meta.title }));
+export const superseded = SUPERSEDED.map((s) => { const { records } = read(`qa/results/superseded/${s.id}.json`); const n = (k) => records.filter((x) => x.status === k).length; return { ...s, records: records.length, passed: n('Passed'), failed: n('Failed'), blocked: n('Blocked') }; });
 const known = new Set(readdirSync(resolve(ROOT, 'qa/results')).filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', '')));
 for (const k of known) if (k !== 'reproduction' && !RUNS.some((r) => r.id === k)) throw new Error(`Run ${k} is not listed in runs.mjs`);
 
@@ -21,7 +22,7 @@ const readable = (t) => t.replace(/\s+/g, ' ').replaceAll('[]', 'none').trim();
 export const actualText = (r) => [...r.actual.map(readable), ...(r.stopped ? [`Execution stopped here. ${r.stopped}`] : [])].join('\n');
 const FINAL = RUNS.at(-1).id;
 export const finalRun = runs.at(-1);
-/** The scripts record the method since run R5. Earlier records get the method of the same case in the final run. */
+/** The scripts record the method since run R5. Records of R1 to R4 get the method of the same case in the final run. This is stated in the documents. */
 export const methodOf = (c, r) => (!r ? 'Not executed' : c.id === 'REG-02' ? 'Result of member cases' : r.status === 'Blocked' ? 'Not executed' : r.method ?? finalRun.records.find((x) => x.id === c.id)?.method ?? 'Automated browser execution');
 /** Which defect made which record fail. WF-001 stopped many cases, so its records are found by the dialog that was on screen. */
 const first = runs[0]; const faultRun = runs.find((r) => r.phase.startsWith('Controlled'));
@@ -39,7 +40,7 @@ export const cases = TEST_CASES.map((c) => {
   const last = executions.filter((e) => e.case === c.id && e.run === FINAL).at(-1);
   const defects = DEFECTS.filter((d) => d.cases.includes(c.id));
   const retested = defects.length ? (last?.status === 'Passed' ? 'Passed' : last?.status ?? 'Not executed') : 'Not needed';
-  return { ...c, scenarioName: SCENARIOS[c.scenario], last, status: last?.status ?? 'Not executed', defects: defects.map((d) => d.id), retest: retested, evidence: evidenceFor(c.id).map((e) => e.id) };
+  return { ...c, scenarioName: SCENARIOS[c.scenario], last, status: last?.status ?? 'Not executed', defects: defects.map((d) => d.id), retest: retested, evidence: evidenceFor(c.id).filter((e) => e.kind === 'Execution').map((e) => e.id), defectEvidence: evidenceFor(c.id).filter((e) => e.kind !== 'Execution').map((e) => e.id) };
 });
 export const count = (list, key, value) => list.filter((x) => x[key] === value).length;
 export const stats = (() => {
@@ -50,7 +51,7 @@ export const stats = (() => {
   const state = (r) => { const m = cases.filter((c) => c.reqs.includes(r.id)); return m.some((c) => c.status === 'Failed') ? 'Failed' : m.every((c) => c.status === 'Passed') ? 'Verified' : m.some((c) => c.status === 'Passed') ? 'Partly verified' : 'Not executed'; };
   s.requirementStates = Object.fromEntries(['Verified', 'Partly verified', 'Not executed', 'Failed'].map((k) => [k, R.REQUIREMENTS.filter((r) => state(r) === k).length]));
   s.verified = s.requirementStates.Verified;
-  s.natural = DEFECTS.filter((d) => d.kind === 'Natural'); s.controlled = DEFECTS.filter((d) => d.kind === 'Controlled');
+  s.natural = DEFECTS.filter((d) => d.kind === 'Genuine'); s.controlled = DEFECTS.filter((d) => d.kind === 'Controlled');
   s.open = DEFECTS.filter((d) => !d.status.startsWith('Closed')).length;
   s.executions = executions.length;
   return s;

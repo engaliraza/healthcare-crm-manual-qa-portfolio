@@ -1,6 +1,6 @@
 # Silent walkthrough
 
-[walkthrough-RB-03.webm](walkthrough-RB-03.webm) shows one complete investigation in under a minute: test case RB-03, defect CTL-01, retest and regression. It has captions and no sound. On GitHub, choose *View raw* or *Download* and open the file in a browser.
+[walkthrough-RB-03.webm](walkthrough-RB-03.webm) shows one complete investigation in under a minute: test case RB-03, defect CTL-01, retest and control. The fault was built into a separate build on purpose. The steps were played by a script. The video has captions and no sound. On GitHub, choose *View raw* or *Download* and open the file in a browser.
 
 The same steps as pictures:
 
@@ -32,9 +32,9 @@ The same steps as pictures:
 
 ![Retest: Same steps on the normal build: the column is gone and the marker is not in the file.](step-07.png)
 
-**Regression: The clinician still receives the notes. The correction removed nothing it should not have removed.**
+**Control: Control: the clinician still receives the notes. So the check is able to find them.**
 
-![Regression: The clinician still receives the notes. The correction removed nothing it should not have removed.](step-08.png)
+![Control: Control: the clinician still receives the notes. So the check is able to find them.](step-08.png)
 
 **End: Recorded from the running application. No sound.**
 

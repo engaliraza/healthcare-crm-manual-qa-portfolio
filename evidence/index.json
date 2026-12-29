@@ -40,8 +40,8 @@
   "case": "AUT-08",
   "run": "Reproduction",
   "build": "1.0.1",
-  "caption": "The Billing User starts on the own dashboard",
-  "file": "defects/EV-004_WF-002_the-billing-user-starts-on-the-own-dashboard.png"
+  "caption": "The Billing User starts on their own dashboard",
+  "file": "defects/EV-004_WF-002_the-billing-user-starts-on-their-own-dashboard.png"
  },
  {
   "id": "EV-005",
@@ -656,8 +656,8 @@
   "case": "RB-03",
   "run": "Reproduction",
   "build": "1.0.1 faulty (CF-01)",
-  "caption": "The exported file contains the clinical notes",
-  "file": "defects/EV-060_CTL-01_the-exported-file-contains-the-clinical-notes.png"
+  "caption": "Excerpt of the exported file, laid out by the script: it contains the clinical notes",
+  "file": "defects/EV-060_CTL-01_excerpt-of-the-exported-file-laid-out-by-the-s.png"
  },
  {
   "id": "EV-061",
@@ -678,8 +678,8 @@
   "case": "RB-03",
   "run": "Reproduction",
   "build": "1.0.1",
-  "caption": "The exported file has no clinical notes column",
-  "file": "defects/EV-062_CTL-01_the-exported-file-has-no-clinical-notes-column.png"
+  "caption": "Excerpt of the exported file, laid out by the script: no clinical notes column",
+  "file": "defects/EV-062_CTL-01_excerpt-of-the-exported-file-laid-out-by-the-s.png"
  },
  {
   "id": "EV-063",
@@ -884,7 +884,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "AUT-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Dashboard after login as Intake Coordinator",
   "file": "execution/EV-081_AUT-01_dashboard-after-login-as-intake-coordinator.png"
@@ -894,7 +894,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "AUT-02",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Message after a wrong password",
   "file": "execution/EV-082_AUT-02_message-after-a-wrong-password.png"
@@ -904,7 +904,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "AUT-03",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Account locked after five failures",
   "file": "execution/EV-083_AUT-03_account-locked-after-five-failures.png"
@@ -914,7 +914,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "AUT-06",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Login dialog above the form after a timeout",
   "file": "execution/EV-084_AUT-06_login-dialog-above-the-form-after-a-timeout.png"
@@ -924,7 +924,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "AUT-08",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Screen after a different user logged in",
   "file": "execution/EV-085_AUT-08_screen-after-a-different-user-logged-in.png"
@@ -934,7 +934,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "DSH-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Dashboard of the Admissions Manager",
   "file": "execution/EV-086_DSH-01_dashboard-of-the-admissions-manager.png"
@@ -944,7 +944,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "PAT-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "New patient record",
   "file": "execution/EV-087_PAT-01_new-patient-record.png"
@@ -954,7 +954,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "PAT-02",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Save without a contact phone",
   "file": "execution/EV-088_PAT-02_save-without-a-contact-phone.png"
@@ -964,7 +964,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "PAT-02",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Validation messages on the empty patient form",
   "file": "execution/EV-089_PAT-02_validation-messages-on-the-empty-patient-form.png"
@@ -974,7 +974,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "PAT-05",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "History with old and new values",
   "file": "execution/EV-090_PAT-05_history-with-old-and-new-values.png"
@@ -984,7 +984,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "PAT-07",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Empty state of the patient search",
   "file": "execution/EV-091_PAT-07_empty-state-of-the-patient-search.png"
@@ -994,7 +994,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "PAT-09",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Conflict message for the second user",
   "file": "execution/EV-092_PAT-09_conflict-message-for-the-second-user.png"
@@ -1004,7 +1004,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "PAT-10",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Markup shown as plain text",
   "file": "execution/EV-093_PAT-10_markup-shown-as-plain-text.png"
@@ -1014,7 +1014,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "PAT-11",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Editing WF-10001 into the name and date of birth of WF-10002",
   "file": "execution/EV-094_PAT-11_editing-wf-10001-into-the-name-and-date-of-bir.png"
@@ -1024,7 +1024,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "INT-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "New referral with a new patient, before saving",
   "file": "execution/EV-095_INT-01_new-referral-with-a-new-patient-before-saving.png"
@@ -1034,7 +1034,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "INT-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Saved referral, pending approval",
   "file": "execution/EV-096_INT-01_saved-referral-pending-approval.png"
@@ -1044,7 +1044,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "INT-02",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Referral refused because of a missing phone number",
   "file": "execution/EV-097_INT-02_referral-refused-because-of-a-missing-phone-nu.png"
@@ -1054,7 +1054,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "INT-03",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Date of birth in the future",
   "file": "execution/EV-098_INT-03_date-of-birth-in-the-future.png"
@@ -1064,7 +1064,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "INT-04",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Duplicate patient warning",
   "file": "execution/EV-099_INT-04_duplicate-patient-warning.png"
@@ -1074,7 +1074,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "INT-10",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Second open referral for the same programme is refused",
   "file": "execution/EV-100_INT-10_second-open-referral-for-the-same-programme-is.png"
@@ -1084,7 +1084,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "INT-11",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Locked referral details",
   "file": "execution/EV-101_INT-11_locked-referral-details.png"
@@ -1094,7 +1094,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "INT-15",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Clinical note as Clinician",
   "file": "execution/EV-102_INT-15_clinical-note-as-clinician.png"
@@ -1104,7 +1104,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "ADM-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Approvals queue",
   "file": "execution/EV-103_ADM-01_approvals-queue.png"
@@ -1114,7 +1114,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "ADM-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Approved referral with approver and time",
   "file": "execution/EV-104_ADM-01_approved-referral-with-approver-and-time.png"
@@ -1124,7 +1124,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "ADM-02",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "REF-1027 as Intake Coordinator: no decision controls",
   "file": "execution/EV-105_ADM-02_ref-1027-as-intake-coordinator-no-decision-con.png"
@@ -1134,7 +1134,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "ADM-03",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Second decision is refused",
   "file": "execution/EV-106_ADM-03_second-decision-is-refused.png"
@@ -1144,7 +1144,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "ADM-04",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Rejection without a reason is refused",
   "file": "execution/EV-107_ADM-04_rejection-without-a-reason-is-refused.png"
@@ -1154,7 +1154,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "ADM-05",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Own referral: decision not offered",
   "file": "execution/EV-108_ADM-05_own-referral-decision-not-offered.png"
@@ -1164,7 +1164,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "ADM-07",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Resubmitted referral with preserved history",
   "file": "execution/EV-109_ADM-07_resubmitted-referral-with-preserved-history.png"
@@ -1174,7 +1174,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "ADM-09",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Admission refused without a verified policy",
   "file": "execution/EV-110_ADM-09_admission-refused-without-a-verified-policy.png"
@@ -1184,7 +1184,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "ADM-12",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Actions offered for a rejected referral",
   "file": "execution/EV-111_ADM-12_actions-offered-for-a-rejected-referral.png"
@@ -1194,7 +1194,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "ADM-13",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Approval of a referral that changed in the meantime",
   "file": "execution/EV-112_ADM-13_approval-of-a-referral-that-changed-in-the-mea.png"
@@ -1204,7 +1204,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "ADM-14",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Funding changed after approval",
   "file": "execution/EV-113_ADM-14_funding-changed-after-approval.png"
@@ -1214,7 +1214,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "SCH-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Booking form before saving",
   "file": "execution/EV-114_SCH-01_booking-form-before-saving.png"
@@ -1224,7 +1224,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "SCH-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Week view with the new appointment",
   "file": "execution/EV-115_SCH-01_week-view-with-the-new-appointment.png"
@@ -1234,7 +1234,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "SCH-02",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Booking blocked before approval",
   "file": "execution/EV-116_SCH-02_booking-blocked-before-approval.png"
@@ -1244,7 +1244,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "SCH-03",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Conflict message for the second user",
   "file": "execution/EV-117_SCH-03_conflict-message-for-the-second-user.png"
@@ -1254,7 +1254,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "SCH-04",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "History of a rescheduled and cancelled appointment",
   "file": "execution/EV-118_SCH-04_history-of-a-rescheduled-and-cancelled-appoint.png"
@@ -1264,7 +1264,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "SCH-05",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Appointment report for 16 December 2026",
   "file": "execution/EV-119_SCH-05_appointment-report-for-16-december-2026.png"
@@ -1274,7 +1274,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "SCH-06",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Booking at 11:30 in a room that is occupied from 11:00 to 13:00",
   "file": "execution/EV-120_SCH-06_booking-at-11-30-in-a-room-that-is-occupied-fr.png"
@@ -1284,7 +1284,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "SCH-09",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Local time that does not exist",
   "file": "execution/EV-121_SCH-09_local-time-that-does-not-exist.png"
@@ -1294,7 +1294,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "SCH-16",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Booking hint for the day after a late appointment",
   "file": "execution/EV-122_SCH-16_booking-hint-for-the-day-after-a-late-appointm.png"
@@ -1304,7 +1304,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "SCH-18",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Appointments on the day of the clock change",
   "file": "execution/EV-123_SCH-18_appointments-on-the-day-of-the-clock-change.png"
@@ -1314,7 +1314,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "SCH-19",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Booking form opened from REF-1026",
   "file": "execution/EV-124_SCH-19_booking-form-opened-from-ref-1026.png"
@@ -1324,7 +1324,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "INS-02",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Policy set to Verified by the Billing User",
   "file": "execution/EV-125_INS-02_policy-set-to-verified-by-the-billing-user.png"
@@ -1334,7 +1334,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "INS-03",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Referral status report, 3 to 5 December 2026",
   "file": "execution/EV-126_INS-03_referral-status-report-3-to-5-december-2026.png"
@@ -1344,7 +1344,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "INS-05",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Result of adding \"CLM778201 \" with a trailing space",
   "file": "execution/EV-127_INS-05_result-of-adding-clm778201-with-a-trailing-spa.png"
@@ -1354,7 +1354,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "INS-05",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Policies of WF-10002 afterwards",
   "file": "execution/EV-128_INS-05_policies-of-wf-10002-afterwards.png"
@@ -1364,7 +1364,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "CON-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Restricted record at its direct address",
   "file": "execution/EV-129_CON-01_restricted-record-at-its-direct-address.png"
@@ -1374,7 +1374,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "CON-02",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Saved report after the withdrawal",
   "file": "execution/EV-130_CON-02_saved-report-after-the-withdrawal.png"
@@ -1384,7 +1384,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "CON-04",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Consent on its last valid day",
   "file": "execution/EV-131_CON-04_consent-on-its-last-valid-day.png"
@@ -1394,7 +1394,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "CON-05",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Consent form validation",
   "file": "execution/EV-132_CON-05_consent-form-validation.png"
@@ -1404,7 +1404,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "CON-07",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Record marked as restricted",
   "file": "execution/EV-133_CON-07_record-marked-as-restricted.png"
@@ -1414,7 +1414,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "RB-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Billing User opens the schedule address",
   "file": "execution/EV-134_RB-01_billing-user-opens-the-schedule-address.png"
@@ -1424,7 +1424,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "RB-02",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Insurance details as Billing User",
   "file": "execution/EV-135_RB-02_insurance-details-as-billing-user.png"
@@ -1434,7 +1434,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "RB-03",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "REF-1014 as Billing User: no clinical notes section",
   "file": "execution/EV-136_RB-03_ref-1014-as-billing-user-no-clinical-notes-sec.png"
@@ -1444,7 +1444,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "RB-03",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Referral report as Billing User",
   "file": "execution/EV-137_RB-03_referral-report-as-billing-user.png"
@@ -1454,7 +1454,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "RB-05",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Open page after the role change",
   "file": "execution/EV-138_RB-05_open-page-after-the-role-change.png"
@@ -1464,7 +1464,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "RB-07",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "REF-1024 as Records Viewer",
   "file": "execution/EV-139_RB-07_ref-1024-as-records-viewer.png"
@@ -1474,7 +1474,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "RB-10",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Cancelled appointment as Records Viewer",
   "file": "execution/EV-140_RB-10_cancelled-appointment-as-records-viewer.png"
@@ -1484,7 +1484,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "REP-06",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Print layout of the referral report",
   "file": "execution/EV-141_REP-06_print-layout-of-the-referral-report.png"
@@ -1494,7 +1494,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "REP-08",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Message for a reversed date range",
   "file": "execution/EV-142_REP-08_message-for-a-reversed-date-range.png"
@@ -1504,7 +1504,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "REP-10",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Report after typing a date",
   "file": "execution/EV-143_REP-10_report-after-typing-a-date.png"
@@ -1514,7 +1514,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "REP-11",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Export after a timeout leads to the login dialog",
   "file": "execution/EV-144_REP-11_export-after-a-timeout-leads-to-the-login-dial.png"
@@ -1524,7 +1524,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "AUD-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Audit log after the actions",
   "file": "execution/EV-145_AUD-01_audit-log-after-the-actions.png"
@@ -1534,7 +1534,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "UX-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Schedule at 768 pixels",
   "file": "execution/EV-146_UX-01_schedule-at-768-pixels.png"
@@ -1544,7 +1544,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "UX-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Dashboard at 390 pixels",
   "file": "execution/EV-147_UX-01_dashboard-at-390-pixels.png"
@@ -1554,7 +1554,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "UX-02",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Referral at 320 pixels",
   "file": "execution/EV-148_UX-02_referral-at-320-pixels.png"
@@ -1564,7 +1564,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "UX-03",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Visible focus on Save referral",
   "file": "execution/EV-149_UX-03_visible-focus-on-save-referral.png"
@@ -1574,7 +1574,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "UX-08",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Save while the server cannot be reached",
   "file": "execution/EV-150_UX-08_save-while-the-server-cannot-be-reached.png"
@@ -1584,7 +1584,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "UX-10",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Warning about unsaved changes",
   "file": "execution/EV-151_UX-10_warning-about-unsaved-changes.png"
@@ -1594,7 +1594,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "UX-14",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Long name at 390 pixels",
   "file": "execution/EV-152_UX-14_long-name-at-390-pixels.png"
@@ -1604,7 +1604,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "UX-15",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Typed address is kept after timeout and conflict",
   "file": "execution/EV-153_UX-15_typed-address-is-kept-after-timeout-and-confli.png"
@@ -1614,7 +1614,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "UX-16",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Question before logging out with unsaved work",
   "file": "execution/EV-154_UX-16_question-before-logging-out-with-unsaved-work.png"
@@ -1624,7 +1624,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "CMP-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Schedule in Chrome",
   "file": "execution/EV-155_CMP-01_schedule-in-chrome.png"
@@ -1634,7 +1634,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "CMP-02",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Schedule in Edge",
   "file": "execution/EV-156_CMP-02_schedule-in-edge.png"
@@ -1644,7 +1644,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "CMP-04",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Schedule in WebKit",
   "file": "execution/EV-157_CMP-04_schedule-in-webkit.png"
@@ -1654,7 +1654,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "SMK-02",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Banner of the controlled faulty build",
   "file": "execution/EV-158_SMK-02_banner-of-the-controlled-faulty-build.png"
@@ -1664,7 +1664,7 @@
   "folder": "execution",
   "kind": "Execution",
   "case": "E2E-01",
-  "run": "R6-final",
+  "run": "R7-release",
   "build": "1.0.1",
   "caption": "Complete history from creation to discharge",
   "file": "execution/EV-159_E2E-01_complete-history-from-creation-to-discharge.png"

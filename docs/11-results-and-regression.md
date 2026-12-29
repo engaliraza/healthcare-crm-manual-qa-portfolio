@@ -41,13 +41,13 @@
 
 | Method | Cases |
 |---|---|
-| Automated browser execution | 79 |
-| Automated browser execution with server requests | 67 |
+| Automated browser execution | 76 |
+| Automated browser execution with server requests | 70 |
 | Automated server requests | 3 |
 | Not executed | 6 |
 | Result of member cases | 1 |
 
-No result was produced by a person.
+No result was produced by a person. 78 of the 150 passed cases have a text record without a picture.
 
 ## Execution history
 
@@ -55,12 +55,20 @@ No result was produced by a person.
 |---|---|---|---|---|---|---|
 | [R1-initial](../qa/results/R1-initial.json) | 0.9.0 | 135 | 90 | 44 | 1 | One defect (WF-001) stopped 42 of 135 records at the same step. By the stop criterion the build was returned. |
 | [R2-corrected](../qa/results/R2-corrected.json) | 0.9.1 | 135 | 134 | 0 | 1 | No scripted case failed. Exploratory sessions on the same build still found seven more defects. |
-| [R3-retest](../qa/results/R3-retest.json) | 0.9.2 | 31 | 31 | 0 | 0 | All corrections hold. One more defect (WF-014) was found by exploration on this build. |
-| [R4-candidate](../qa/results/R4-candidate.json) | 1.0.0 | 142 | 140 | 1 | 1 | One failure, caused by the timing of the script in UX-11, not by the application. An independent review of the same build then found 15 more defects. |
+| [R3-retest](../qa/results/R3-retest.json) | 0.9.2 | 31 | 31 | 0 | 0 | The corrections of WF-007 to WF-013 hold. One more defect (WF-014) was found by exploration on this build. |
+| [R4-candidate](../qa/results/R4-candidate.json) | 1.0.0 | 142 | 140 | 1 | 1 | One failure, caused by the timing of the script in UX-11, not by the application. A separate AI code review of the same build then found 15 more defects. |
 | [R5-faulty](../qa/results/R5-faulty.json) | 1.0.1 faulty | 10 | 0 | 10 | 0 | Failing is the intended outcome: all ten faults were detected. This run says nothing about the quality of the normal application. |
-| [R6-final](../qa/results/R6-final.json) | 1.0.1 | 151 | 150 | 0 | 1 | Basis of all current figures in this portfolio. |
+| [R6-final](../qa/results/R6-final.json) | 1.0.1 | 151 | 150 | 0 | 1 | No failure. A first attempt had six failures and PAT-01 was repeated once, all because of the timing of the scripts. A review then questioned seven checks or labels, so R7 followed. |
+| [R7-release](../qa/results/R7-release.json) | 1.0.1 | 151 | 150 | 0 | 1 | Basis of all current figures. The application is the same as in R6, only checks and labels of the scripts were corrected. |
 
-Repeated cases in the final run: PAT-01. Repeated. First attempt: Failed (Form: observed Patients, required New patient). The script read the heading before the page had changed, while the computer was fully loaded. The reading was corrected and the case was repeated.
+The 7 runs contain 755 records. Two more runs were replaced by a later one. They are kept, but no figure in this portfolio counts them:
+
+| Replaced run | Build | Records | Passed | Failed | Blocked | Reading |
+|---|---|---|---|---|---|---|
+| [R4-faulty](../qa/results/superseded/R4-faulty.json) | 1.0.0 faulty | 10 | 0 | 10 | 0 | Ten faults, ten detected. Repeated as R5-faulty, because the next version was released. |
+| [R6-final-first-attempt](../qa/results/superseded/R6-final-first-attempt.json) | 1.0.1 | 151 | 144 | 6 | 1 | Six failures (AUT-03, ADM-01, ADM-05, ADM-11, ADM-14, INS-10). The scripts read the page before it was refreshed. The waiting was corrected and the whole run repeated as R6-final. |
+
+Single cases that were repeated within a run: PAT-01 in R6-final. Repeated. First attempt: Failed (Form: observed Patients, required New patient). The script read the heading before the page had changed, while the computer was fully loaded. The reading was corrected and the case was repeated.
 
 ## From defect to verified correction
 
@@ -111,7 +119,7 @@ Repeated cases in the final run: PAT-01. Repeated. First attempt: Failed (Form: 
 | Set | Result | Cases |
 |---|---|---|
 | Smoke | 7 of 7 passed | SMK-01, SMK-02, AUT-01, INT-01, ADM-01, SCH-01, RB-03 |
-| Permissions | 10 of 10 passed | RB-01, RB-03, RB-04, RB-06, RB-07, RB-09, REP-03, CON-01, ADM-02, INS-09 |
+| Permissions | 13 of 13 passed | RB-01, RB-03, RB-04, RB-06, RB-07, RB-09, RB-10, RB-11, REP-03, CON-01, INT-15, ADM-02, INS-09 |
 | Main workflow | 8 of 8 passed | REG-01, E2E-01, E2E-02, INT-01, ADM-01, ADM-07, ADM-09, SCH-01 |
 | Scheduling | 6 of 6 passed | SCH-03, SCH-05, SCH-06, SCH-07, SCH-13, SCH-16 |
 | Data integrity | 8 of 8 passed | INT-04, INS-05, INS-03, PAT-09, REP-02, DSH-01, UX-07, UX-09 |
