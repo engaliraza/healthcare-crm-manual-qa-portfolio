@@ -11,7 +11,7 @@ tc('ADM-01', async (app, rec) => {
 });
 tc('ADM-02', async (app, rec) => {
   const i = await app.as('intake', '/referrals/REF-1027'); rec.is('Approve and Reject controls', [await i.button('Approve').count(), await i.button('Reject').count()], [0, 0]); await rec.shot(i.page, 'REF-1027 as Intake Coordinator: no decision controls');
-  await i.open('/approvals'); rec.is('Approvals address', await i.h1(), 'You do not have access'); const r = await i.send('POST', '/referrals/REF-1027/actions/approve', {}); rec.is('Direct approval request', `${r.status}: ${r.body.message}`, '403: You do not have access to this action.');
+  await i.open('/approvals'); rec.is('Approvals address', await i.h1('You do not have access'), 'You do not have access'); const r = await i.send('POST', '/referrals/REF-1027/actions/approve', {}); rec.is('Direct approval request', `${r.status}: ${r.body.message}`, '403: You do not have access to this action.');
   const m = await app.as('manager'); const v = (await m.send('GET', '/referrals/REF-1027')).body; rec.is('Status and approver', [v.status_label, v.decided_by_name], ['Pending approval', null]);
 });
 tc('ADM-03', async (app, rec) => {

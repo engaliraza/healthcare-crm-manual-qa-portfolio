@@ -174,13 +174,26 @@ export function Filters({ search, filters }: { search?: string; filters: { key: 
   const [params, setParams] = useSearchParams();
   const [term, setTerm] = useState(params.get('search') ?? '');
   useEffect(() => { setTerm(params.get('search') ?? ''); }, [params]);
-  const put = (key: string, value: string) => setParams((p) => { if (value) p.set(key, value); else p.delete(key); p.delete('page'); return p; });
+  const put = usePut(params, setParams, 'page');
   const active = ['search', ...filters.map((f) => f.key), 'note'].some((k) => params.get(k));
   return <form className="filters no-print" role="search" onSubmit={(e) => { e.preventDefault(); put('search', term.trim()); }}>
     {search && <><label className="sr" htmlFor="list-search">{search}</label><input id="list-search" type="search" placeholder={search} value={term} onChange={(e) => setTerm(e.target.value)} /><Button type="submit">Search</Button></>}
     {filters.map((f) => <label key={f.key}><span>{f.label}</span><Select options={f.options} empty={f.empty ?? 'All'} value={params.get(f.key) ?? ''} onChange={(e) => put(f.key, e.target.value)} /></label>)}
     {active && <Button kind="quiet" onClick={() => setParams({})}>Clear filters</Button>}
   </form>;
+}
+
+/** Changes one filter in the address. The next state is remembered, because the address follows a moment later. Otherwise a second quick change would start from the old address and lose the first one. */
+export function usePut(params: URLSearchParams, setParams: (next: URLSearchParams) => void, reset?: string) {
+  const next = useRef(params);
+  useEffect(() => { next.current = params; }, [params]);
+  return (key: string, value: string) => {
+    const p = new URLSearchParams(next.current);
+    if (value) p.set(key, value); else p.delete(key);
+    if (reset) p.delete(reset);
+    next.current = p;
+    setParams(p);
+  };
 }
 
 /** Date filter that keeps its own value while typing and passes on complete dates only. */

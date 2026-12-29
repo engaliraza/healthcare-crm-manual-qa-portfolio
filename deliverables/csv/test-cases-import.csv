@@ -546,8 +546,10 @@ RB-11,Sections of a record follow the matrix,Roles and permissions,TS-28 Access 
 3. Only sections allowed by the matrix are contained.
 4. No difference.","New, from defect WF-017"
 REP-01,Referral report filters combine,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-01,Medium,Positive,Decision table,Admissions Manager,Check status and facility together with the date range.,Starting data.,"Status Pending approval, facility Mesa, received from 10 December 2026.","1. Set the three filters one after the other.
-2. Compare the rows with the referral list.","1. The total never increases when a filter is added.
-2. REF-1028 and REF-1030 are listed and nothing else.",
+2. Compare the rows with the referral list.
+3. Clear the filters. Change status and facility directly after each other. (A script changes both in the same moment.)","1. The total never increases when a filter is added.
+2. REF-1028 and REF-1030 are listed and nothing else.
+3. Both filters are active.",
 REP-02,Export contains the filtered rows of all pages,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-04 FR-REP-02,High,Positive,Equivalence partitioning,Intake Coordinator,Check that an export is not limited to the visible page and does not ignore the filter.,32 referrals on three pages.,"No filter; facility Riverside; search ""thistlewood"".","1. Export without a filter.
 2. Export with the facility filter.
 3. Export with the search.","1. 32 rows.

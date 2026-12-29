@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { api, showDate, toQuery, useLoad, type Data } from '../api.ts';
-import { Badge, Button, Dialog, Field, FormProblems, LeaveGuard, Loaded, Notice, Page, ReasonDialog, Select, useAfterSave, useForm } from '../ui.tsx';
+import { Badge, Button, Dialog, Field, FormProblems, LeaveGuard, Loaded, Notice, Page, ReasonDialog, Select, useAfterSave, useForm, usePut } from '../ui.tsx';
 import { useUser } from '../shell.tsx';
 import { can, DURATIONS, isRealDate, shiftDate, type FieldErrors } from '../../../shared/domain.ts';
 
@@ -19,7 +19,7 @@ export function SchedulePage() {
   const load = useLoad(`/appointments${toQuery({ from: week, to: shiftDate(week, { days: 6 }), facility, state: cancelled ? '' : 'booked' })}`);
   const [chosen, setChosen] = useState<Data | null>(null);
   const { say } = useUser();
-  const put = (k: string, v: string) => setParams((p) => { if (v) p.set(k, v); else p.delete(k); return p; });
+  const put = usePut(params, setParams);
   return <Page title="Schedule" actions={can(user.role, 'schedule.edit') && <Link className="btn primary" to="/schedule/book">Book appointment</Link>}>
     <div className="filters no-print">
       <span className="week-nav"><button type="button" className="icon-btn" aria-label="Previous week" onClick={() => put('week', shiftDate(week, { days: -7 }))}><ChevronLeft size={18} /></button><strong>{showDate(week)} to {showDate(shiftDate(week, { days: 6 }))}</strong><button type="button" className="icon-btn" aria-label="Next week" onClick={() => put('week', shiftDate(week, { days: 7 }))}><ChevronRight size={18} /></button></span>

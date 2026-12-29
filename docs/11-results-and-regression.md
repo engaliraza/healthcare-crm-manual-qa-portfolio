@@ -61,7 +61,7 @@ No result was produced by a person. 78 of the 150 passed cases have a text recor
 | [R6-final](../qa/results/R6-final.json) | 1.0.1 | 151 | 150 | 0 | 1 | No failure. A first attempt had six failures and PAT-01 was repeated once, all because of the timing of the scripts. A review then questioned seven checks or labels, so R7 followed. |
 | [R7-release](../qa/results/R7-release.json) | 1.0.1 | 151 | 150 | 0 | 1 | No failure. The application is the same as in R6, only checks and labels of the scripts were corrected. Last run on Windows. |
 
-The 7 runs contain 755 records. 8 more runs were replaced by a later one, because a script was corrected or a new version was released. They are kept with their failures, but no figure in this portfolio counts them:
+The 7 runs contain 755 records. 9 more runs were replaced by a later one, because a script was corrected or a new version was released. They are kept with their failures, but no figure in this portfolio counts them:
 
 | Replaced run | Build | Records | Passed | Failed | Blocked | Reading |
 |---|---|---|---|---|---|---|
@@ -73,6 +73,7 @@ The 7 runs contain 755 records. 8 more runs were replaced by a later one, becaus
 | [CI-4](../qa/results/superseded/CI-4.json) | 1.0.2 | 439 | 438 | 0 | 1 | No failure. Repeated because of version 1.0.3. |
 | [CI-5](../qa/results/superseded/CI-5.json) | 1.0.2 | 439 | 438 | 0 | 1 | No failure. Repeated because of version 1.0.3. |
 | [CI-6](../qa/results/superseded/CI-6.json) | 1.0.2 | 439 | 437 | 1 | 1 | SCH-04 failed once in WebKit: a click on Save was lost. The cause was a defect of the application, WF-031, corrected in 1.0.3. |
+| [CI-7](../qa/results/superseded/CI-7.json) | 1.0.3 | 439 | 438 | 0 | 1 | No failure. Repeated because of version 1.0.4. |
 
 Single cases that were repeated within a run: PAT-01 in R6-final. Repeated. First attempt: Failed (Form: observed Patients, required New patient). The script read the heading before the page had changed, while the computer was fully loaded. The reading was corrected and the case was repeated.
 
@@ -111,16 +112,17 @@ Single cases that were repeated within a run: PAT-01 in R6-final. Repeated. Firs
 | WF-029 | FR-INS-05 | INS-07 | 3 of 3 on 1.0.0 | 1.0.1 | Passed | 3 of 3 passed |
 | WF-030 | FR-REP-01, NFR-02 | REP-10 | 3 of 3 on 1.0.1 | 1.0.2 | Passed | 5 of 5 passed |
 | WF-031 | FR-SCH-01, NFR-06 | SCH-17 | 3 of 3 on 1.0.2 | 1.0.3 | Passed | 5 of 5 passed |
-| CTL-01 | FR-REP-03, FR-REF-07 | RB-03 | 3 of 3 on 1.0.3 faulty (CF-01) | Normal build | Passed | 4 of 4 passed |
-| CTL-02 | FR-INS-02, FR-INS-03 | INS-05 | 3 of 3 on 1.0.3 faulty (CF-02) | Normal build | Passed | 4 of 4 passed |
-| CTL-03 | FR-SCH-03 | SCH-06 | 3 of 3 on 1.0.3 faulty (CF-03) | Normal build | Passed | 5 of 5 passed |
-| CTL-04 | FR-SCH-06, FR-REP-06 | SCH-05 | 3 of 3 on 1.0.3 faulty (CF-04) | Normal build | Passed | 3 of 3 passed |
-| CTL-05 | FR-PAT-01 | PAT-02 | 3 of 3 on 1.0.3 faulty (CF-05) | Normal build | Passed | 4 of 4 passed |
-| CTL-06 | FR-DSH-01 | DSH-01 | 3 of 3 on 1.0.3 faulty (CF-06) | Normal build | Passed | 4 of 4 passed |
-| CTL-07 | FR-REP-01 | INS-03 | 3 of 3 on 1.0.3 faulty (CF-07) | Normal build | Passed | 4 of 4 passed |
-| CTL-08 | FR-USR-01 | RB-05 | 3 of 3 on 1.0.3 faulty (CF-08) | Normal build | Passed | 5 of 5 passed |
-| CTL-09 | FR-REF-08 | ADM-12 | 3 of 3 on 1.0.3 faulty (CF-09) | Normal build | Passed | 4 of 4 passed |
-| CTL-10 | FR-CON-06, FR-REP-08 | CON-02 | 3 of 3 on 1.0.3 faulty (CF-10) | Normal build | Passed | 5 of 5 passed |
+| WF-032 | FR-REP-01, FR-AUD-04 | REP-01 | 3 of 3 on 1.0.3 | 1.0.4 | Passed | 7 of 7 passed |
+| CTL-01 | FR-REP-03, FR-REF-07 | RB-03 | 3 of 3 on 1.0.4 faulty (CF-01) | Normal build | Passed | 4 of 4 passed |
+| CTL-02 | FR-INS-02, FR-INS-03 | INS-05 | 3 of 3 on 1.0.4 faulty (CF-02) | Normal build | Passed | 4 of 4 passed |
+| CTL-03 | FR-SCH-03 | SCH-06 | 3 of 3 on 1.0.4 faulty (CF-03) | Normal build | Passed | 5 of 5 passed |
+| CTL-04 | FR-SCH-06, FR-REP-06 | SCH-05 | 3 of 3 on 1.0.4 faulty (CF-04) | Normal build | Passed | 3 of 3 passed |
+| CTL-05 | FR-PAT-01 | PAT-02 | 3 of 3 on 1.0.4 faulty (CF-05) | Normal build | Passed | 4 of 4 passed |
+| CTL-06 | FR-DSH-01 | DSH-01 | 3 of 3 on 1.0.4 faulty (CF-06) | Normal build | Passed | 4 of 4 passed |
+| CTL-07 | FR-REP-01 | INS-03 | 3 of 3 on 1.0.4 faulty (CF-07) | Normal build | Passed | 4 of 4 passed |
+| CTL-08 | FR-USR-01 | RB-05 | 3 of 3 on 1.0.4 faulty (CF-08) | Normal build | Passed | 5 of 5 passed |
+| CTL-09 | FR-REF-08 | ADM-12 | 3 of 3 on 1.0.4 faulty (CF-09) | Normal build | Passed | 4 of 4 passed |
+| CTL-10 | FR-CON-06, FR-REP-08 | CON-02 | 3 of 3 on 1.0.4 faulty (CF-10) | Normal build | Passed | 5 of 5 passed |
 
 ## Regression sets
 

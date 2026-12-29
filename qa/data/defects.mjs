@@ -197,6 +197,12 @@ export const NATURAL = [
     expected: 'The appointment is booked.', actual: 'The note pushes the button down. The click does not arrive, the form stays open and there is no message.',
     impact: 'Staff believe that the appointment is booked, or that the application hangs.',
     rootCause: 'The note was inserted between the fields and the button only when the answer had arrived.', fix: 'The line for the note is always there. It says what to choose, then that the room is being checked, then the result.', fixedIn: '1.0.3', regression: ["SCH-01","SCH-04","SCH-16","SCH-19"] }),
+  D({ id: 'WF-032', title: 'A filter is lost when two filters are changed directly after each other', module: 'Reporting and exports', reqs: ["FR-REP-01","FR-AUD-04"], cases: ["REP-01"], foundBy: 'WebKit suite with delayed answers on a fully loaded computer, AUD-03', build: '1.0.3', severity: 'Low', priority: 'P4',
+    why: 'The filter line and the field show that the filter is missing. A person is fast enough only if the computer reacts slowly.',
+    preconditions: 'Referral status report open.', data: 'Status Pending approval, facility Mesa.', steps: ["Change status and facility directly after each other. For this test a script changes both in the same moment.","Read the filter line of the report."],
+    expected: 'Both filters are active.', actual: 'Only the facility is active. The status is back to "All".',
+    impact: 'On a slow computer a report can contain more rows than intended.',
+    rootCause: 'Every change started from the address of the last finished page. The second change did not know the first one yet.', fix: 'The next state of the filters is remembered at once, so every change starts from the last one. Used for lists, reports, schedule and audit log.', fixedIn: '1.0.4', regression: ["REP-02","REP-08","REP-10","AUD-03","INS-10","SCH-15"] }),
 ];
 
 const steps = { login: (r) => `Log in to the faulty build as ${r}.` };

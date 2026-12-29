@@ -18,4 +18,5 @@ export const SUPERSEDED = [
   { id: 'CI-4', build: '1.0.2', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'No failure. Repeated because of version 1.0.3.' },
   { id: 'CI-5', build: '1.0.2', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'No failure. Repeated because of version 1.0.3.' },
   { id: 'CI-6', build: '1.0.2', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'SCH-04 failed once in WebKit: a click on Save was lost. The cause was a defect of the application, WF-031, corrected in 1.0.3.' },
+  { id: 'CI-7', build: '1.0.3', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'No failure. Repeated because of version 1.0.4.' },
 ];

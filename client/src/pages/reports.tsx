@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Download, Printer } from 'lucide-react';
 import { api, showDate, showStamp, toQuery, useLoad, type Data } from '../api.ts';
-import { Button, DateFilter, Dialog, Empty, ExportLink, Field, FormProblems, Loaded, Notice, Page, Section, Select, Table, useForm } from '../ui.tsx';
+import { Button, DateFilter, Dialog, Empty, ExportLink, Field, FormProblems, Loaded, Notice, Page, Section, Select, Table, useForm, usePut } from '../ui.tsx';
 import { useUser } from '../shell.tsx';
 import { can, PAYERS, POLICY_STATUS, REFERRAL_STATUS } from '../../../shared/domain.ts';
 
@@ -21,7 +21,7 @@ export function ReportsPage() {
   const load = useLoad(`/reports/${type}${query}`);
   const saved = useLoad('/saved-reports');
   const [saving, setSaving] = useState(false);
-  const put = (k: string, v: string) => setParams((p) => { if (v) p.set(k, v); else p.delete(k); p.delete('saved'); return p; });
+  const put = usePut(params, setParams, 'saved');
   const pick = (k: string, label: string, options: Record<string, string> | readonly string[]) => <label><span>{label}</span><Select options={options} empty="All" value={filters[k]} onChange={(e) => put(k, e.target.value)} /></label>;
   const date = (k: string, label: string) => <DateFilter label={label} value={filters[k]} onChange={(v) => put(k, v)} />;
   const name = (k: string, v: string) => ({ status: { ...REFERRAL_STATUS, ...(type === 'insurance' ? POLICY_STATUS : {}) }, facility: FACILITIES }[k] as Record<string, string> | undefined)?.[v] ?? (k === 'from' || k === 'to' ? showDate(v) : heading(v));

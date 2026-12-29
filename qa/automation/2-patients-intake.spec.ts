@@ -6,10 +6,10 @@ const newPatientSaved = async (a: Person) => { await a.button('Save patient').cl
 const facts = async (a: Person, term: string) => (await a.page.locator('.facts > div', { has: a.page.locator('dt', { hasText: term }) }).locator('dd').first().innerText()).trim();
 
 tc('PAT-01', async (app, rec) => {
-  const a = await app.as('intake', '/patients'); await a.link('New patient').click(); rec.is('Form', await a.h1(), 'New patient');
+  const a = await app.as('intake', '/patients'); await a.link('New patient').click(); rec.is('Form', await a.h1('New patient'), 'New patient');
   await fillPatient(a.page, { first: 'Aurelia', last: 'ZZ-Test', dob: '1991-04-09', phone: '+1 (202) 555-0171', email: 'aurelia@example.com', address: '5 Invented Lane, Sampletown' });
   await newPatientSaved(a);
-  rec.is('Record', await a.h1(), 'Aurelia ZZ-Test');
+  rec.is('Record', await a.h1('Aurelia ZZ-Test'), 'Aurelia ZZ-Test');
   rec.has('Patient number', await a.page.locator('.eyebrow').innerText(), 'WF-10029');
   rec.is('Details', [await facts(a, 'Date of birth'), await facts(a, 'Contact phone'), await facts(a, 'Email'), await facts(a, 'Address')], ['9 Apr 1991 (age 35)', '(202) 555-0171', 'aurelia@example.com', '5 Invented Lane, Sampletown']);
   await rec.shot(a.page, 'New patient record');
@@ -105,8 +105,8 @@ tc('PAT-11', async (app, rec) => {
   const a = await app.as('intake', '/patients/WF-10001/edit'); const change = async () => { await fillPatient(a.page, { first: 'Bram', last: 'Thistlewood', dob: '1971-07-29' }); await a.button('Save patient').click(); await a.page.waitForTimeout(500); };
   await change(); const open = await a.dialog().count(); await rec.shot(a.page, 'Editing WF-10001 into the name and date of birth of WF-10002');
   rec.is('Warning', open ? await a.dialog().locator('h2').innerText() : `none, page is ${await a.h1()}`, 'This patient may already exist'); rec.is('Link', await a.dialog().getByRole('link').getAttribute('href'), '/patients/WF-10002'); rec.is('Stored name', (await a.send('GET', '/patients/WF-10001')).body.last_name, 'Larkspur');
-  await a.button('Back to the form').click(); await fillPatient(a.page, { first: 'Odette', last: 'Larkspur', dob: '1984-03-11', address: '4 Changed Lane' }); await newPatientSaved(a); rec.is('Only the address changed', [await a.h1(), await facts(a, 'Address')], ['Odette Larkspur', '4 Changed Lane']);
-  await a.open('/patients/WF-10001/edit'); await change(); await a.dialog().locator('textarea').fill('Different person, passport checked.'); await a.button('Keep as a separate record').click(); await landed(a.page, /WF-10001$/); await a.page.getByText('passport checked').waitFor(); rec.is('Saved with a reason', await a.h1(), 'Bram Thistlewood'); rec.has('Latest history entry', (await a.page.locator('.history li').first().innerText()).replace(/\s+/g, ' '), 'Different person, passport checked.');
+  await a.button('Back to the form').click(); await fillPatient(a.page, { first: 'Odette', last: 'Larkspur', dob: '1984-03-11', address: '4 Changed Lane' }); await newPatientSaved(a); rec.is('Only the address changed', [await a.h1('Odette Larkspur'), await facts(a, 'Address')], ['Odette Larkspur', '4 Changed Lane']);
+  await a.open('/patients/WF-10001/edit'); await change(); await a.dialog().locator('textarea').fill('Different person, passport checked.'); await a.button('Keep as a separate record').click(); await landed(a.page, /WF-10001$/); await a.page.getByText('passport checked').waitFor(); rec.is('Saved with a reason', await a.h1('Bram Thistlewood'), 'Bram Thistlewood'); rec.has('Latest history entry', (await a.page.locator('.history li').first().innerText()).replace(/\s+/g, ' '), 'Different person, passport checked.');
 });
 
 const start = async (a: Person, patient: 'new' | string) => { await a.open('/referrals/new'); if (patient === 'new') await a.page.getByText('New patient', { exact: true }).click(); else { await a.page.getByLabel('Find patient').fill(patient); await a.page.getByRole('button', { name: /^Select/ }).first().click(); await a.page.locator('.chosen strong').waitFor(); } };

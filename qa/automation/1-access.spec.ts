@@ -16,7 +16,7 @@ tc('AUT-01', async (app, rec) => {
     await signIn(p, USERS[who], PASS);
     await p.getByRole('heading', { name: 'Dashboard' }).waitFor();
     const person = new Person(p, p.context(), app.url, who);
-    rec.is(`${NAME[who]}: heading, role, user`, [await person.h1(), await p.locator('.eyebrow').innerText(), await p.locator('.who strong').innerText()], ['Dashboard', NAME[who], USERS[who].split('.').map((x) => x[0].toUpperCase() + x.slice(1)).join(' ')]);
+    rec.is(`${NAME[who]}: heading, role, user`, [await person.h1('Dashboard'), await p.locator('.eyebrow').innerText(), await p.locator('.who strong').innerText()], ['Dashboard', NAME[who], USERS[who].split('.').map((x) => x[0].toUpperCase() + x.slice(1)).join(' ')]);
     rec.is(`${NAME[who]}: menu`, await person.menu(), menuFor(who));
     if (who === 'intake') await rec.shot(p, 'Dashboard after login as Intake Coordinator');
     await p.getByRole('button', { name: 'Log out' }).click();
@@ -74,13 +74,13 @@ tc('AUT-05', async (app, rec) => {
   const cookies = await a.ctx.cookies();
   await a.button('Log out').click();
   await a.page.getByLabel('Password').waitFor();
-  rec.is('Page after logout', await a.h1(), 'Log in');
+  rec.is('Page after logout', await a.h1('Log in'), 'Log in');
   await a.page.goBack().catch(() => {});
   await a.page.waitForTimeout(500);
-  rec.is('Page after Back', await a.h1(), 'Log in');
+  rec.is('Page after Back', await a.h1('Log in'), 'Log in');
   rec.is('Patient name visible after Back', (await a.page.locator('body').innerText()).includes('Larkspur'), false);
   await a.page.goto(`${app.url}/patients/WF-10001`);
-  rec.is('Page at the direct address', await a.h1(), 'Log in');
+  rec.is('Page at the direct address', await a.h1('Log in'), 'Log in');
   await a.ctx.addCookies(cookies);
   const old = await a.send('GET', '/patients/WF-10001');
   rec.is('Request with the old session', `${old.status} ${old.body.code}`, '401 session_ended');
@@ -101,7 +101,7 @@ tc('AUT-06', async (app, rec) => {
   rec.is('Values in the form after login', values, ['Session', 'Keeper', '1990-05-05', '202-555-0170']);
   await a.button('Save patient').click();
   await landed(a.page, /WF-\d+$/);
-  rec.is('Record after the second save', await a.h1(), 'Session Keeper');
+  rec.is('Record after the second save', await a.h1('Session Keeper'), 'Session Keeper');
   rec.is('Patients named Keeper', (await a.send('GET', '/patients?search=keeper')).body.total, 1);
 });
 tc('AUT-07', async (app, rec) => {
@@ -111,7 +111,7 @@ tc('AUT-07', async (app, rec) => {
   for (let i = 0; i < 4; i++) { await a.page.waitForTimeout(2000); codes.push((await a.send('GET', '/patients')).status); }
   rec.is('Answers at 2-second intervals with a 3-second limit (8 seconds in total)', codes, [200, 200, 200, 200]);
   await a.open('/referrals');
-  rec.is('Screen after 8 seconds', await a.h1(), 'Referrals');
+  rec.is('Screen after 8 seconds', await a.h1('Referrals'), 'Referrals');
 });
 tc('AUT-08', async (app, rec) => {
   const s = await app.launch({ env: { SESSION_IDLE_SECONDS: '3' } });
@@ -126,7 +126,7 @@ tc('AUT-08', async (app, rec) => {
   await a.page.waitForTimeout(900);
   const open = await a.dialog().count();
   if (open) rec.note(`A dialog is open: ${await a.dialog().locator('h2').first().innerText()}`);
-  rec.is('Screen after login as Billing User', await a.h1(), 'Dashboard');
+  rec.is('Screen after login as Billing User', await a.h1('Dashboard'), 'Dashboard');
   rec.is('Address', new URL(a.page.url()).pathname, '/');
   rec.is('Dialogs still open', open, 0);
   rec.is('Menu', await a.menu(), menuFor('billing'));
@@ -139,7 +139,7 @@ tc('AUT-08', async (app, rec) => {
   await b.dialog().getByLabel('Password').fill(PASS);
   await b.dialog().getByRole('button', { name: 'Log in' }).click();
   await b.page.waitForTimeout(900);
-  rec.is('Same role, other user: screen, user, dialogs', [await b.h1(), await b.page.locator('.who strong').innerText(), await b.dialog().count()], ['Dashboard', 'Caspian Reedley', 0]);
+  rec.is('Same role, other user: screen, user, dialogs', [await b.h1('Dashboard'), await b.page.locator('.who strong').innerText(), await b.dialog().count()], ['Dashboard', 'Caspian Reedley', 0]);
 });
 tc('AUT-09', async (app, rec) => {
   const p = await app.guest();
@@ -192,7 +192,7 @@ tc('RB-01', async (app, rec) => {
 });
 tc('RB-02', async (app, rec) => {
   const a = await app.as('billing', '/patients/WF-10003');
-  rec.is('Record', await a.h1(), 'Ines Quillfeather');
+  rec.is('Record', await a.h1('Ines Quillfeather'), 'Ines Quillfeather');
   const text = await a.page.getByRole('region', { name: 'Insurance' }).innerText();
   rec.note(`Insurance section: ${text.replace(/\s+/g, ' ')}`);
   for (const part of ['Lanternway Benefits', 'LWB5520917', '1 Jan 2026', '30 Jun 2027', 'Verified']) rec.is(`Shows "${part}"`, text.includes(part), true);
@@ -309,7 +309,7 @@ tc('RB-10', async (app, rec) => {
 });
 tc('RB-08', async (app, rec) => {
   const a = await app.as('admin');
-  for (const path of ['/patients', '/patients/WF-10001', '/referrals', '/referrals/REF-1027', '/schedule', '/insurance', '/reports', '/approvals']) { await a.open(path); rec.is(path, await a.h1(), 'You do not have access'); }
+  for (const path of ['/patients', '/patients/WF-10001', '/referrals', '/referrals/REF-1027', '/schedule', '/insurance', '/reports', '/approvals']) { await a.open(path); rec.is(path, await a.h1('You do not have access'), 'You do not have access'); }
   const codes = []; for (const path of ['/patients', '/patients/WF-10001', '/referrals', '/referrals/REF-1027', '/referrals/export.csv', '/appointments', '/insurance', '/reports/referrals', '/reports/appointments', '/reports/insurance', '/approvals', '/lookups']) codes.push((await a.send('GET', path)).status);
   rec.is('Direct requests', [...new Set(codes)], [403]);
 });
@@ -372,7 +372,7 @@ tc('CON-02', async (app, rec) => {
   await b.page.getByRole('button', { name: 'Pending referrals' }).waitFor();
   rec.is('Report before the withdrawal contains REF-1026', (await b.text()).includes('REF-1026'), true);
   await b.open('/patients/WF-10009');
-  rec.is('Record before the withdrawal', await b.h1(), 'Tabitha Winterbourne');
+  rec.is('Record before the withdrawal', await b.h1('Tabitha Winterbourne'), 'Tabitha Winterbourne');
   const i = await app.as('intake', '/patients/WF-10009');
   await i.button('Withdraw').click();
   await confirm(i, 'Withdraw consent');
@@ -383,7 +383,7 @@ tc('CON-02', async (app, rec) => {
   rec.note('Consent state for the Intake Coordinator: Withdrawn');
   await b.page.reload(); await b.page.locator('h1').waitFor();
   await b.page.getByRole('heading', { level: 1, name: /Record|Tabitha/ }).waitFor();
-  rec.is('Open record after reload', await b.h1(), 'Record not available');
+  rec.is('Open record after reload', await b.h1('Record not available'), 'Record not available');
   await b.open('/reports?type=referrals');
   await b.button('Pending referrals').click();
   await b.page.waitForURL(/saved=/); await b.page.waitForTimeout(500);
@@ -431,7 +431,7 @@ tc('CON-06', async (app, rec) => {
   await i.page.getByText('Active', { exact: true }).waitFor();
   rec.is('States listed', await i.page.getByRole('region', { name: 'Consent' }).locator('.badge').allInnerTexts(), ['Active', 'Withdrawn']);
   const b = await app.as('billing', '/patients/WF-10016');
-  rec.is('Billing User opens the record', await b.h1(), 'Desmond Oakhollow');
+  rec.is('Billing User opens the record', await b.h1('Desmond Oakhollow'), 'Desmond Oakhollow');
 });
 tc('CON-07', async (app, rec) => {
   const m = await app.as('manager', '/patients/WF-10003'); const b = await app.as('billing');
@@ -462,7 +462,7 @@ tc('CON-09', async (app, rec) => {
   const record = async (role: string) => { await i.button('Record consent').click(); await d.getByLabel(role).check(); await d.getByLabel('Granted on').fill('2026-12-14'); await d.getByLabel('Expires on').fill('2027-06-30'); await d.getByLabel('How it was obtained').selectOption('Signed form'); await d.getByRole('button', { name: 'Save consent' }).click(); await i.page.waitForTimeout(500); if (!(await d.count())) return 'saved'; const e = (await d.locator('.error').allInnerTexts()).join(' '); await i.page.keyboard.press('Escape'); await d.waitFor({ state: 'detached' }); return e; };
   rec.has('Second consent for the Billing User', await record('Billing User'), 'already an active consent for Billing User until 2027-03-31'); rec.is('Consent for the Records Viewer', await record('Records Viewer'), 'saved');
   await i.page.locator('.rows li', { hasText: '31 Mar 2027' }).getByRole('button', { name: 'Withdraw' }).click(); await confirm(i, 'Withdraw consent', 'Patient asked to stop sharing.'); await d.waitFor({ state: 'detached' });
-  const b = await app.as('billing', '/patients/WF-10009'); rec.is('Billing User after the withdrawal', await b.h1(), 'Record not available'); await i.page.waitForTimeout(400); rec.is('New consent for the Billing User', await record('Billing User'), 'saved');
+  const b = await app.as('billing', '/patients/WF-10009'); rec.is('Billing User after the withdrawal', await b.h1('Record not available'), 'Record not available'); await i.page.waitForTimeout(400); rec.is('New consent for the Billing User', await record('Billing User'), 'saved');
 });
 tc('RB-11', async (app, rec) => {
   const SECTION: [string, string, 'patient' | 'referral', string][] = [['Insurance: policy details', 'policies', 'patient', 'Insurance'], ['Consent records', 'consents', 'patient', 'Consent'], ['Schedule', 'appointments', 'patient', 'Appointments'], ['Insurance: verification status', 'insurance', 'referral', ''], ['Schedule', 'appointments', 'referral', 'Appointments'], ['Document register', 'documents', 'referral', 'Document register'], ['Clinical notes', 'notes', 'referral', 'Clinical notes'], ['Reason for referral', 'reason', 'referral', '']];

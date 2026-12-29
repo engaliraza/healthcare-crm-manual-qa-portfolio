@@ -33,12 +33,12 @@ A Records Viewer may see that an appointment was cancelled, but not why, because
 | 156 | 150 (96.2%) | 150 | 0 | 1 | 5 |
 
 - **92 requirements**, each linked to at least one test case, 82 of them fully verified ([traceability](docs/13-traceability.md)).
-- **31 genuine defects.** Nobody planned them: 6 found by the first execution, 8 by exploratory testing, 15 by a separate AI review of the code, 2 by running the suite in GitHub Actions. Each was reproduced before it was accepted. All are corrected and retested.
+- **32 genuine defects.** Nobody planned them: 6 found by the first execution, 8 by exploratory testing, 15 by a separate AI review of the code, 3 by running the suite in other browser engines and under load. Each was reproduced before it was accepted. All are corrected and retested.
 - **10 controlled defects.** They were built into a separate faulty build on purpose, to test the test suite. It detected all of them.
-- **7 runs, 755 recorded executions.** The first run on the untouched build: 90 passed, 44 failed. Eight more runs were replaced after a correction of the scripts or a new version. They are kept with their failures and the reasons, but not counted ([history](docs/11-results-and-regression.md#execution-history)).
+- **7 runs, 755 recorded executions.** The first run on the untouched build: 90 passed, 44 failed. Nine more runs were replaced after a correction of the scripts or a new version. They are kept with their failures and the reasons, but not counted ([history](docs/11-results-and-regression.md#execution-history)).
 - **Recommendation: ready for user acceptance testing, not ready for release.** Still needed: three acceptance cases, a check in Firefox and Safari, a screen reader check, and decisions on [six open questions](docs/02-requirements.md#open-questions).
 
-The history is worth more than the pass rate. On build 0.9.1 no scripted case failed, yet AI-assisted exploratory sessions still found seven defects. On the candidate 1.0.0 nearly everything passed, yet a code review still found 15. And when everything had passed on Windows, the runs in GitHub Actions showed two more, one of them through a single lost click ([WF-031](docs/09-defects.md)).
+The history is worth more than the pass rate. On build 0.9.1 no scripted case failed, yet AI-assisted exploratory sessions still found seven defects. On the candidate 1.0.0 nearly everything passed, yet a code review still found 15. And when everything had passed on Windows, runs in other browser engines and under load showed three more, one of them through a single lost click ([WF-031](docs/09-defects.md)).
 
 ## Who did what
 
@@ -83,7 +83,7 @@ The genuine defects are in earlier builds. The scripts repeated each of them thr
 |---|---|
 | [deliverables](deliverables/) | Workbook, [seven PDF reports](deliverables/reports/), [CSV files](deliverables/csv/) for import |
 | [docs](docs/) | [Requirements](docs/02-requirements.md), [user stories](docs/03-user-stories.md), [roles](docs/04-roles-and-permissions.md), [workflows](docs/05-workflows.md), [data dictionary](docs/06-data-dictionary.md), [test strategy](docs/07-test-strategy.md), [exploratory testing](docs/10-exploratory-testing.md), [architecture](docs/12-architecture.md), [review log](docs/14-review-log.md), [from draft to suite](docs/15-from-draft-to-suite.md) |
-| [evidence](evidence/) | Gallery with 167 numbered items, exported files, video |
+| [evidence](evidence/) | Gallery with 169 numbered items, exported files, video |
 | `qa` | Requirements, cases and defects as data, scripts, raw results of every run, including the replaced ones |
 | `client`, `server`, `shared` | The application |
 | `tools` | Programs that build documents, workbook and PDFs from the recorded results |

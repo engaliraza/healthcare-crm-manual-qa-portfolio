@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { api, showStamp, toQuery, useLoad, type Data } from '../api.ts';
-import { Badge, Button, DateFilter, Dialog, Empty, Filters, Loaded, Notice, Page, Pager, Section, Select, Table, fieldName } from '../ui.tsx';
+import { Badge, Button, DateFilter, Dialog, Empty, Filters, Loaded, Notice, Page, Pager, Section, Select, Table, fieldName, usePut } from '../ui.tsx';
 import { useUser } from '../shell.tsx';
 import { ROLE_LABEL, type Role } from '../../../shared/domain.ts';
 
@@ -30,7 +30,7 @@ export function UsersPage() {
 export function AuditPage() {
   const [params, setParams] = useSearchParams();
   const load = useLoad(`/audit?${params}`);
-  const put = (k: string, v: string) => setParams((p) => { if (v) p.set(k, v); else p.delete(k); p.delete('page'); return p; });
+  const put = usePut(params, setParams, 'page');
   return <Page title="Audit log">
     <p className="lead">Entries name records by number. Patient values are not shown here.</p>
     <div className="filters no-print"><label><span>User</span><Select options={load.data?.users ?? []} empty="All" value={params.get('user') ?? ''} onChange={(e) => put('user', e.target.value)} /></label><label><span>Action</span><Select options={load.data?.actions ?? []} empty="All" value={params.get('action') ?? ''} onChange={(e) => put('action', e.target.value)} /></label>

@@ -73,7 +73,7 @@ Every requirement has at least one test case. The workbook shows the same links 
 | FR-CON-05 | Consent expiry | CON-04 | Verified |  |
 | FR-CON-06 | Consent withdrawal | CON-02, CON-09 | Verified | WF-016, CTL-10 |
 | FR-CON-07 | Ended consents stay ended | CON-06 | Verified |  |
-| FR-REP-01 | Referral status report | INS-03, REP-01, REP-10 | Verified | WF-013, WF-030, CTL-07 |
+| FR-REP-01 | Referral status report | INS-03, REP-01, REP-10 | Verified | WF-013, WF-030, WF-032, CTL-07 |
 | FR-REP-02 | Totals agree | INS-03, REP-02 | Verified |  |
 | FR-REP-03 | Exports follow the role | RB-03, REP-03, REG-02, REG-03, REG-04 | Verified | CTL-01 |
 | FR-REP-04 | Exports follow the filter | REP-02 | Verified |  |
@@ -86,7 +86,7 @@ Every requirement has at least one test case. The workbook shows the same links 
 | FR-AUD-01 | Changes are recorded | PAT-05, INS-02, AUD-01 | Verified |  |
 | FR-AUD-02 | History on the record | PAT-05, AUD-01 | Verified |  |
 | FR-AUD-03 | History respects field access | RB-03, RB-07, RB-10, AUD-02 | Verified | WF-011 |
-| FR-AUD-04 | Audit log | REP-10, AUD-03, AUD-04 | Verified | WF-013 |
+| FR-AUD-04 | Audit log | REP-10, AUD-03, AUD-04 | Verified | WF-013, WF-032 |
 | FR-USR-01 | Change a role | RB-05 | Verified | CTL-08 |
 | FR-USR-02 | Activate and deactivate | AUT-09, USR-01 | Verified |  |
 | FR-USR-03 | Repeatable demonstration data | USR-02 | Verified |  |
