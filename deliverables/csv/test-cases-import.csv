@@ -1,0 +1,769 @@
+ID,Title,Module,Scenario,Requirements,Priority,Type,Technique,Role,Objective,Preconditions,Test data,Steps,Expected result,Notes
+AUT-01,Each active role can log in and lands on its own dashboard,Authentication and sessions,TS-01 Log in and failed logins,FR-AUT-01 FR-AUT-06,High,Positive,Decision table,All six roles,"Show that every role can start work and sees its own name, role and menu.",Demonstration data reset.,One active account per role from the README.,"1. Log in as the first role.
+2. Note the name, role and menu items shown.
+3. Log out and repeat for the other five roles.","1. Login succeeds for all six accounts.
+2. The dashboard shows the user name and the role.
+3. The menu matches the role-permission matrix.",
+AUT-02,Failed login does not reveal which value was wrong,Authentication and sessions,TS-01 Log in and failed logins,FR-AUT-01,High,Negative,Equivalence partitioning,Not logged in,Prevent account names from being discovered through the login message.,Login page open.,"Valid username with a wrong password; username ""no.such.user""; both fields empty.","1. Enter the valid username and a wrong password.
+2. Enter an unknown username and any password.
+3. Submit with both fields empty.","1. Login is refused.
+2. Login is refused with exactly the same message as in step 1.
+3. A message asks for both values. No session starts in any step.",
+AUT-03,Fifth consecutive failure locks the account,Authentication and sessions,TS-01 Log in and failed logins,FR-AUT-02,High,Negative,Boundary value analysis,Not logged in,"Check the lock at exactly the fifth failure, also for the correct password.",Account has no failed attempts.,imogen.fairweather; one wrong and one correct password.,"1. Enter a wrong password four times.
+2. Enter a wrong password a fifth time.
+3. Enter the correct password immediately.
+4. Wait until the lock has ended and enter the correct password. (The lock time is shortened on a test server.)","1. The normal failure message appears each time.
+2. A message says that there were too many attempts.
+3. Login is still refused.
+4. Login succeeds.",
+AUT-04,Successful login before the limit resets the failure count,Authentication and sessions,TS-01 Log in and failed logins,FR-AUT-02,Medium,Positive,State transition,Not logged in,Check that old failures are not added to new ones.,Account has no failed attempts.,caspian.reedley.,"1. Enter a wrong password four times, then the correct one.
+2. Log out. Enter a wrong password four times again.
+3. Enter the correct password.","1. Login succeeds.
+2. The normal failure message appears, not the lock message.
+3. Login succeeds.",
+AUT-05,"After logout, Back and direct addresses show no records",Authentication and sessions,TS-02 End of a session,FR-AUT-03,High,Negative,Error guessing,Intake Coordinator,Protect records on a shared computer.,"Logged in, patient record WF-10001 open.",WF-10001 Odette Larkspur.,"1. Log out.
+2. Press the browser Back button.
+3. Enter the address of the patient record.
+4. Send a request for the record with the old session.","1. The login page appears.
+2. The login page is shown and no patient data is visible.
+3. The login page is shown and no patient data is visible.
+4. The request is refused.",
+AUT-06,Session timeout during data entry keeps the typed values,Authentication and sessions,TS-02 End of a session,FR-AUT-04,High,Negative,Error guessing,Intake Coordinator,Check that a timeout does not lose work.,New patient form open. The idle limit is shortened on the test server so that the case can run quickly.,"First name Session, last name Keeper, 1990-05-05, 202-555-0170.","1. Fill in the form and wait longer than the idle limit.
+2. Save.
+3. Log in again in the dialog that appears.
+4. Save again.","1. The form stays on screen.
+2. Nothing is saved. The user is asked to log in on the same screen.
+3. The same form is still there with all typed values.
+4. The patient is created once with these values.",
+AUT-07,Activity before the limit keeps the session alive,Authentication and sessions,TS-02 End of a session,FR-AUT-04,Medium,Boundary,Boundary value analysis,Intake Coordinator,"Check that the limit counts idle time, not time since login.",Shortened idle limit on the test server.,"Actions at about two thirds of the limit, repeated until the total time is longer than the limit.","1. Open a list several times, always before the limit is reached.
+2. Continue until the time since login is longer than the limit.","1. Each request succeeds.
+2. The session is still active.",
+AUT-08,A different user in the timeout dialog does not take over the open screen,Authentication and sessions,TS-02 End of a session,FR-AUT-04 FR-AUT-06,High,Negative,Error guessing,"Intake Coordinator, then Billing User",Check the case where a colleague logs in on the same computer after a timeout.,Shortened idle limit. New patient form open as Intake Coordinator.,"imogen.fairweather, then osric.penhallow. Repeated with caspian.reedley, who has the same role.","1. Type a name, wait for the timeout and save.
+2. In the dialog, log in as the Billing User.
+3. Repeat both steps, but log in as another Intake Coordinator.","1. The dialog appears.
+2. The dashboard of the Billing User opens. The form and its values are gone and the menu is that of a Billing User.
+3. The dashboard of the second user opens and the form of the first user is gone.",
+AUT-09,Deactivated account loses access at once,Authentication and sessions,TS-03 Changes to accounts and roles,FR-AUT-05 FR-USR-02,High,Negative,State transition,"System Administrator, Intake Coordinator",Check that removing an account works for new logins and for open sessions.,Caspian Reedley is logged in with the patient list open. Dorian Kettle is inactive.,"caspian.reedley, dorian.kettle.","1. Log in as Dorian Kettle with the correct password.
+2. As administrator, deactivate Caspian Reedley.
+3. As Caspian, open another screen in the open session.
+4. Activate Caspian again and log in.","1. Login is refused.
+2. The account shows ""Inactive"".
+3. No data is shown and a login is requested.
+4. Login succeeds.",
+DSH-01,Every summary figure equals the list it opens,Dashboard,"TS-04 Dashboard figures, panels and tasks",FR-DSH-01,High,Positive,Decision table,All six roles,Check that figures can be trusted for each role.,Demonstration data reset.,Starting data.,"1. Log in as each role.
+2. Note each figure, open its link and compare with the total of the list.","1. Figures are shown for every role.
+2. Each figure equals the total of the linked list.",
+DSH-02,Pending approvals panel shows the oldest first with days waiting,Dashboard,"TS-04 Dashboard figures, panels and tasks",FR-DSH-02,Medium,Positive,Use case,Admissions Manager,Check order and waiting time.,Demonstration date is 14 December 2026.,"Oldest pending referral: REF-1025, received 7 December 2026.","1. Open the dashboard.
+2. Read the panel from top to bottom.","1. The panel is shown to the Admissions Manager.
+2. REF-1025 is first with 7 days waiting, and waiting days never increase down the list.",
+DSH-03,Upcoming appointments cover 7 days and leave out cancelled ones,Dashboard,"TS-04 Dashboard figures, panels and tasks",FR-DSH-03,Medium,Boundary,Boundary value analysis,Intake Coordinator,Check the window and the effect of a cancellation.,"Six booked appointments between 14 and 18 December, one on 22 December.",REF-1016 on 17 December; REF-1018 on 22 December.,"1. Read the panel.
+2. Cancel the appointment of REF-1016 and return to the dashboard.
+3. Directly after a reset, book REF-1019 on 21 December at 09:00 and REF-1020 on 21 December at 09:15 (Riverside) and read the panel.","1. The six appointments up to 18 December are listed in time order. The one on 22 December is not listed.
+2. Five appointments are listed and REF-1016 is gone.
+3. The one at 09:00 is listed, because it starts within 7 times 24 hours. The one at 09:15 is not.",
+DSH-04,Status chart adds up and follows a status change,Dashboard,"TS-04 Dashboard figures, panels and tasks",FR-DSH-04,Medium,Positive,State transition,Admissions Manager,Check the chart against the referral list before and after an approval.,32 referrals exist.,REF-1027.,"1. Add up the bars.
+2. Approve REF-1027 and return to the dashboard.","1. The sum equals the stated total and the total of the referral list.
+2. ""Pending approval"" is one lower, ""Approved"" one higher, the total is unchanged.",
+DSH-05,Tasks lead to matching work and disappear when done,Dashboard,"TS-04 Dashboard figures, panels and tasks",FR-DSH-05,Medium,Positive,State transition,"Clinician, Admissions Manager",Check that tasks are actionable and not shown at zero.,Four pending referrals have no clinical note.,Starting data.,"1. As Clinician, compare the task count with the linked list.
+2. Add a note to every referral in the list and return.
+3. As Admissions Manager, compare the approval task with the linked list.","1. The count equals the list.
+2. The task is no longer shown.
+3. The count equals the referrals this manager may decide, without own referrals.",
+PAT-01,Create a patient with valid details,Patient management,TS-05 Register a patient,FR-PAT-01 FR-PAT-03,High,Positive,Use case,Intake Coordinator,Check that a complete record is saved exactly as entered.,Logged in.,"ZZ-Test Aurelia, 1991-04-09, +1 (202) 555-0171, aurelia@example.com.","1. Open Patients > New patient.
+2. Fill in all fields and save.
+3. Search for the new patient.","1. The form opens.
+2. The record opens with a new patient number, the entered values and the correct age.
+3. The patient is found.",
+PAT-02,Each missing required field is reported and nothing is saved,Patient management,TS-05 Register a patient,FR-PAT-01,High,Negative,Equivalence partitioning,Intake Coordinator,Check all four required fields one at a time and together.,New patient form open.,Valid values with one field left empty each time.,"1. Leave first name, last name, date of birth and contact phone empty, one at a time, and save.
+2. Save an empty form.
+3. Send the request without a contact phone directly to the server.
+4. Check the number of patients.","1. Each save is refused with a message at the missing field.
+2. All four fields are marked.
+3. The server refuses it.
+4. The number has not changed.",
+PAT-03,Name characters and length,Patient management,TS-05 Register a patient,FR-PAT-09,Medium,Boundary,"Equivalence partitioning, boundary value analysis",Intake Coordinator,Accept real names and refuse clearly wrong input.,New patient form open.,"Valid: O'Neill-Smith, José, St. Clair, 60 letters. Invalid: 61 letters, ""Smith3"", ""Smith@"".","1. Save a patient with each valid last name.
+2. Try each invalid last name.","1. All valid names are saved and shown unchanged.
+2. Each invalid name is refused with a message at the field.",
+PAT-04,Phone number and email formats,Patient management,TS-05 Register a patient,FR-PAT-03,Medium,Boundary,Equivalence partitioning,Intake Coordinator,Check accepted notations and refused lengths.,New patient form open.,"Valid phones: 2025550172, 202-555-0172, (202) 555-0172, 202.555.0172, +1 202 555 0172. Invalid: 9 digits, 11 digits, letters. Emails: empty, name@example.com, ""name@"", ""name example.com"".","1. Save with each valid phone notation.
+2. Try each invalid phone.
+3. Try each email.","1. All are accepted and shown as (202) 555-0172.
+2. Each is refused with a message.
+3. Empty and valid emails are accepted, the other two are refused.",
+PAT-05,Editing a patient records old and new values,Patient management,TS-06 Edit a patient,FR-PAT-05 FR-AUD-01 FR-AUD-02,High,Positive,Use case,Intake Coordinator,"Check the edit, its validation and its history.",Patient WF-10001 exists.,"Phone changed to 202-555-0180, address changed.","1. Open Edit details, clear the phone and save.
+2. Enter the new phone and address and save.
+3. Read the first history entry.","1. The save is refused with a message at the phone field.
+2. The new values are shown.
+3. The entry names the user and shows the old and new value of both fields and no others.",
+PAT-06,A separate record needs confirmation and a reason,Patient management,TS-07 Duplicate patients,FR-PAT-04,High,Positive,Decision table,Intake Coordinator,Check the allowed way to register a second person with the same name and date of birth.,"Bram Thistlewood, 1971-07-29, exists.","Same name and date of birth, phone 202-555-0181.","1. Save the new patient.
+2. Choose ""Create a separate record"" without a reason.
+3. Enter a reason and confirm.
+4. Read the history of the new record.","1. The duplicate warning appears.
+2. It is refused and a reason is requested.
+3. A second record with its own number is created.
+4. The reason is recorded.",
+PAT-07,Search finds patients by every supported value,Patient management,TS-08 Find patients,FR-PAT-06,Medium,Positive,Equivalence partitioning,Intake Coordinator,"Check each search value, letter case, spaces and the empty state.",Starting data.,"""quill"", ""INES"", ""Ines Quillfeather"", ""  quillfeather  "", ""WF-10003"", ""555-0103"", ""zzzz"".","1. Search for each of the first six values.
+2. Search for ""zzzz"".
+3. Clear the search.","1. Ines Quillfeather is found every time.
+2. An empty state explains that nothing matches.
+3. All patients are listed again.",
+PAT-08,"Filter, sort and page the patient list",Patient management,TS-08 Find patients,FR-PAT-07,Low,Positive,Decision table,Intake Coordinator,"Check that filters combine and that sorting covers the whole list, not one page.","28 patients on three pages, five restricted.",Starting data. All five restricted patients have an open referral.,"1. Filter restricted = Yes, then add open referral = Yes, then change it to No.
+2. Clear the filters. Sort by date of birth, name, patient number and last update, each in both directions.
+3. Go to page 3, then set a filter.","1. Five patients, five patients, no patient.
+2. The first row is always the first or last value of the whole list, not only of the page.
+3. The list returns to page 1 and shows the filtered result.",
+PAT-09,Two users edit the same patient,Patient management,TS-06 Edit a patient,FR-PAT-08,High,Negative,Error guessing (concurrency),Two Intake Coordinators,Prevent a silent overwrite.,Both users have the edit form of WF-10001 open.,User A changes the phone. User B changes the address.,"1. User A saves.
+2. User B saves.
+3. User B loads the current record.","1. The change is saved.
+2. The save is refused, the message names user A, and the address typed by user B is still in the form.
+3. The form shows the phone saved by user A.",
+PAT-10,Markup in text fields is shown as plain text,Patient management,TS-05 Register a patient,FR-PAT-09,Medium,Negative,Error guessing,Intake Coordinator,Check that entered text cannot change the page.,Patient WF-10002 exists.,Address: <img src=x onerror=alert(1)> and <b>bold</b>.,"1. Save the text as the address.
+2. Open the record and its history.","1. The text is saved.
+2. The text is shown exactly as typed in both places. No message box, image or bold text appears.",
+PAT-11,Editing a patient into a duplicate shows the same warning,Patient management,TS-07 Duplicate patients,FR-PAT-04 FR-PAT-05,High,Negative,Error guessing,Intake Coordinator,Check that a correction cannot create a duplicate unnoticed.,"WF-10002 is Bram Thistlewood, 1971-07-29.","WF-10001 changed to Bram Thistlewood, 1971-07-29.","1. Edit WF-10001 with these values and save.
+2. Close the warning and change only the address back on the form with the original name. Save.
+3. Repeat step 1, give a reason and confirm.
+4. Read the history.","1. The warning links to WF-10002 and nothing is saved.
+2. Saved without a warning, because name and date of birth are unchanged.
+3. The change is saved.
+4. The reason is recorded with the edit.","New, from defect WF-007"
+INT-01,Create a referral from an outside provider for a new patient,Intake and referral,TS-09 Create a referral,FR-REF-01 FR-PAT-01,High,Positive,Use case,Intake Coordinator,Check the most frequent intake path.,Provider Alpha (fictional) is active. The test patient does not exist.,"New patient Zelda Testwell, 1988-02-14, 202-555-0160. External, Provider Alpha, Residential Programme, Riverside, today.","1. Open Referrals > New referral and choose ""New patient"".
+2. Enter the patient and referral details and save.
+3. Look for Approve on the referral.
+4. As Admissions Manager, open Approvals.","1. The form shows patient and referral fields.
+2. The referral opens with status ""Pending approval"", the creator, date and time.
+3. No Approve control is shown to the Intake Coordinator.
+4. The referral is in the queue.","Original, revised. Test patient identifier replaced by a name that passes the name rule. Creator, time and queue are checked separately."
+INT-02,Required fields block an incomplete referral,Intake and referral,TS-10 Referral validation rules,FR-REF-02 FR-PAT-01,High,Negative,Equivalence partitioning,Intake Coordinator,Check that incomplete work is refused as a whole.,"New referral form open with ""New patient"" chosen.",Valid details with one required field left empty each time.,"1. Leave out source type, provider, programme, facility, received date, reason, last name, date of birth and phone, one at a time, and save.
+2. Send an incomplete referral directly to the server.
+3. Check the referral list and the patient search.","1. Each save is refused and the message names the missing field.
+2. The server refuses it.
+3. No partial referral or patient exists.","Original, revised. Extended to all required referral fields and to a direct request."
+INT-03,Date of birth boundaries,Intake and referral,TS-10 Referral validation rules,FR-PAT-02,Medium,Boundary,Boundary value analysis,Intake Coordinator,Check both limits and impossible dates.,Demonstration date is 14 December 2026.,"2026-12-15, 2026-12-14, 2025-02-29, 2024-02-29, 1906-12-14, 1906-12-13.","1. Enter each date in turn, note the age shown and save.","1. Refused: 2026-12-15 (future), 2025-02-29 (does not exist), 1906-12-13 (more than 120 years). Accepted: 2026-12-14 with age 0, 2024-02-29 with age 2, 1906-12-14 with age 120.","Original, revised. The open question about today's date and old dates is answered by FR-PAT-02, so expected results are now exact."
+INT-04,Duplicate patient warning on intake,Intake and referral,TS-07 Duplicate patients,FR-PAT-04,High,Negative,Equivalence partitioning,Intake Coordinator,Check the match rule for capitals and spaces.,"Bram Thistlewood, 1971-07-29, exists as WF-10002.","""BRAM"" and ""thistlewood "" with a trailing space; ""Bram  "" with two spaces.","1. Start a referral with a new patient and enter the first variant. Save.
+2. Repeat with the second variant.
+3. Close the warning and search for Thistlewood.","1. A warning links to WF-10002.
+2. The same warning appears.
+3. Only one patient record exists.","Original, revised. Repeated spaces inside the name added. The continuation with the existing patient is a separate case (INT-12)."
+INT-05,Referral is unchanged after logout and reopening,Intake and referral,TS-09 Create a referral,FR-REF-01 NFR-05,Medium,Positive,Error guessing,Intake Coordinator,Check that values are stored exactly.,Logged in.,"Reason with accents, quotation marks, an ampersand and a line break.","1. Create a referral and note all values.
+2. Log out, log in and reopen it.","1. The referral is saved.
+2. All values, the status and the creation time are identical. Nothing is cut off or changed.","Original, kept. Special characters added to the reason."
+INT-06,Create a referral for an existing patient,Intake and referral,TS-09 Create a referral,FR-REF-01,High,Positive,Use case,Intake Coordinator,Check the patient picker and the start from a patient record.,Patient WF-10017 exists.,"Calliope Merriweather, Partial Day Programme.","1. Open New referral, type ""merri"" and select the patient.
+2. Complete and save the referral.
+3. Open the patient record and choose New referral.","1. The patient is found and shown as chosen.
+2. The referral is linked to WF-10017 and no new patient is created.
+3. The form opens with this patient already chosen.",
+INT-07,Source type controls the provider list,Intake and referral,TS-10 Referral validation rules,FR-REF-03,Medium,Positive,Decision table,Intake Coordinator,"Check matching, clearing and inactive providers.",Gable End Practice is an inactive external provider.,External and internal source.,"1. Choose External and read the provider list.
+2. Choose a provider, then change the source to Internal.
+3. Send a referral with source Internal and an external provider directly.
+4. Send a referral with the inactive provider directly.
+5. Send a referral with the unknown source type ""clinician"" directly.","1. Only active external providers are listed. Gable End Practice is not.
+2. The chosen provider is cleared and only internal departments are listed.
+3. Refused.
+4. Refused.
+5. Refused.",
+INT-08,Received date boundaries,Intake and referral,TS-10 Referral validation rules,FR-REF-02,Medium,Boundary,Boundary value analysis,Intake Coordinator,Check both limits of the received date.,Demonstration date is 14 December 2026.,"2026-12-15, 2026-12-14, 2025-12-14, 2025-12-13.",1. Save a referral with each date.,1. Tomorrow is refused. Today is accepted. Exactly 365 days ago is accepted. 366 days ago is refused.,
+INT-09,Reason for referral length,Intake and referral,TS-10 Referral validation rules,FR-REF-02,Medium,Boundary,Boundary value analysis,Intake Coordinator,Check minimum and maximum length.,New referral form open.,"9, 10, 1,000 and 1,001 characters; 12 spaces.",1. Save with each value.,"1. 9 characters, 1,001 characters and spaces only are refused. 10 and 1,000 characters are accepted.",
+INT-10,One open referral per programme,Intake and referral,TS-10 Referral validation rules,FR-REF-11,Medium,Negative,Decision table,Intake Coordinator,"Check the rule for same programme, other programme and closed referrals.",Odette Larkspur has REF-1027 open for the Residential Programme.,WF-10001.,"1. Create a second Residential Programme referral.
+2. Create a referral for Intensive Outpatient.
+3. Edit the new referral and change its programme to Residential Programme.
+4. Withdraw REF-1027 and create a Residential Programme referral again.
+5. Create a Residential Programme referral for WF-10006, whose rejected REF-1032 has the same programme. Then resubmit REF-1032.","1. Refused, and the message names REF-1027.
+2. Accepted.
+3. Refused, and the message names REF-1027.
+4. Accepted.
+5. The new referral is accepted. The resubmission is refused, and the message names the new referral.",
+INT-11,"Referral details can be edited until approval, then are locked",Intake and referral,TS-11 Maintain a referral,FR-REF-05,High,Negative,State transition,Intake Coordinator,Check the lock on screen and for a direct request.,"REF-1027 is pending, REF-1019 is approved.",Priority changed to Urgent.,"1. Edit REF-1027 and save.
+2. Open REF-1019 and look for Edit details.
+3. Open the edit address of REF-1019.
+4. Send an edit of REF-1019 directly.","1. The change is saved and listed in the history.
+2. The control is not offered.
+3. The page says that details are locked.
+4. The request is refused and nothing changes.",
+INT-12,Continue with the existing patient from the duplicate warning,Intake and referral,TS-07 Duplicate patients,FR-PAT-04 FR-REF-01,Medium,Positive,Use case,Intake Coordinator,Check that the referral details already typed are kept.,"Rosalind Cobblestone, 1982-05-06, exists as WF-10019.","Same name and date of birth, complete referral for Intensive Outpatient.","1. Save the referral with the patient entered as new.
+2. In the warning choose ""Use this patient"".
+3. Save.","1. The warning appears.
+2. The existing patient is chosen and the referral fields still have their values.
+3. The referral is created for WF-10019 and no patient is added.",
+INT-13,Assign and change the clinician until admission,Intake and referral,TS-11 Maintain a referral,FR-REF-04,Medium,Positive,State transition,Intake Coordinator,"Check assignment, the active list and the lock after admission.",REF-1027 has no clinician. REF-1005 is admitted. Dr Fenwick Moss is inactive.,"Dr Anselm Birchall, then Odile Crane.","1. Assign Dr Birchall to REF-1027, then change to Odile Crane.
+2. Look for Dr Moss in the list.
+3. Try to change the clinician of REF-1005 on screen and with a direct request.","1. Both changes are shown and recorded with old and new value.
+2. Dr Moss is not offered.
+3. No control is shown and the direct request is refused.",
+INT-14,Log a received document,Intake and referral,TS-11 Maintain a referral,FR-REF-06,Low,Positive,Use case,Intake Coordinator,Check the register and its limits.,REF-1027 is open.,"Referral letter, title ""Letter from family doctor"", today; then a date of tomorrow.","1. Log the document.
+2. Log a document without type and title.
+3. Log a document with a future date.
+4. Read the text above the register.","1. It is listed with type, title, date and user.
+2. Refused with messages at both fields.
+3. Refused.
+4. The text says that files are not uploaded.",
+INT-15,Clinical note is saved and shown only to permitted roles,Intake and referral,TS-12 Protection of clinical information,FR-REF-07,Critical,Positive,Decision table,"Clinician, then all roles with referral access",Check who can write and read a note.,REF-1027 is pending.,"Note text ""NOTE-MARKER-9001 Prefers a morning call.""; a note of 9 characters.","1. As Clinician, save the short note, then the full note.
+2. Open the referral as Admissions Manager.
+3. Open it as Intake Coordinator, Billing User and Records Viewer and check the page and the data it receives.","1. The short note is refused. The full note is shown with name and time.
+2. The note is shown, without a field to write one.
+3. The marker text appears neither on the page nor in the received data.",
+INT-16,Find referrals and keep the filters,Intake and referral,TS-13 Find referrals,FR-REF-10,Medium,Positive,Decision table,Intake Coordinator,"Check search, combined filters, sorting, reload and Back.",Starting data.,"Search ""REF-1014"", ""quill"", ""WF-10003""; status Pending approval with priority Urgent.","1. Search for each value.
+2. Filter by source Internal department and compare with the source shown.
+3. Combine status and priority and sort by received date.
+4. Reload the page.
+5. Open a referral and press Back.","1. REF-1014 is found each time.
+2. Only referrals from internal departments are listed.
+3. Only pending and urgent referrals are listed, in date order.
+4. Filters, sorting and rows are unchanged.
+5. Filters, sorting and rows are unchanged.",
+ADM-01,Admissions Manager approves a pending referral,Admissions decisions,TS-14 Decide referrals,FR-ADM-01 FR-ADM-02,High,Positive,Use case,Admissions Manager,Check the approval and what it records.,"REF-1027 is ""Pending approval"" and was created by Imogen Fairweather.",REF-1027.,"1. Open Approvals and then REF-1027.
+2. Approve and confirm.
+3. Return to Approvals.
+4. Open the referral as Intake Coordinator.","1. The referral is in the queue.
+2. Status ""Approved"" with approver, date and time.
+3. The referral is no longer in the queue.
+4. The new status is shown.","Original, kept. A second manager is used, because managers cannot decide their own referrals."
+ADM-02,Intake Coordinator cannot approve a referral,Admissions decisions,TS-15 Decisions and changes without permission,FR-AUT-07 FR-ADM-02,Critical,Negative,Error guessing,Intake Coordinator,Check separation of duties on screen and on the server.,"REF-1027 is ""Pending approval"".",REF-1027.,"1. Open the referral and look for Approve and Reject.
+2. Open the Approvals address.
+3. Send the approval request directly.
+4. Reload the referral.","1. Neither control is shown.
+2. The ""You do not have access"" page is shown.
+3. The request is refused.
+4. Status is still ""Pending approval"" and no approver is recorded.","Original, kept"
+ADM-03,A decision is made only once,Admissions decisions,TS-15 Decisions and changes without permission,FR-ADM-05,High,Negative,Error guessing (concurrency),Two Admissions Managers,Check two managers who decide at the same time.,Both managers have REF-1027 open.,REF-1027.,"1. Manager A approves.
+2. Manager B, whose page still shows Approve and Reject, rejects with a reason.
+3. Reload.","1. The approval is saved.
+2. The rejection is refused with an explanation.
+3. Status ""Approved"" with the name and time of manager A.","Original, revised. Priority raised from Medium to High. The edit after approval moved to INT-11."
+ADM-04,Rejecting a referral requires a reason,Admissions decisions,TS-14 Decide referrals,FR-ADM-03,High,Positive,Use case,"Admissions Manager, Intake Coordinator",Check the mandatory reason and that Intake can read it.,"REF-1027 is ""Pending approval"".","Reason ""The medication list is missing.""","1. Choose Reject and confirm without a reason.
+2. Enter the reason and confirm.
+3. Open the referral as Intake Coordinator.","1. Refused with a message.
+2. Status ""Rejected"".
+3. The reason is readable.","Original, revised. Priority raised from Medium to High, because the reason drives the correction."
+ADM-05,A manager cannot decide a referral they created or edited,Admissions decisions,TS-15 Decisions and changes without permission,FR-ADM-04,High,Negative,Decision table,Two Admissions Managers,Check the own-referral rule on screen and on the server.,REF-1029 was created by Marguerite Ashdown. REF-1027 was created by Imogen Fairweather.,"REF-1029, REF-1027.","1. As Marguerite, open REF-1029.
+2. Send approve and reject requests directly.
+3. As Tobias Wexcombe, approve REF-1029.
+4. As Tobias, edit the priority of REF-1027 and try to approve it.
+5. As Marguerite, approve REF-1027.","1. Approve and Reject are not offered and the page says why.
+2. Both are refused and the status is unchanged.
+3. The approval succeeds.
+4. The edit is saved. The approval is not offered, because he changed the content.
+5. The approval succeeds.",
+ADM-06,Approvals queue is complete and in order,Admissions decisions,TS-14 Decide referrals,FR-ADM-01,Medium,Positive,Use case,Admissions Manager,Check that no pending referral is missing.,Seven pending referrals.,Starting data.,"1. Open Approvals and note numbers and received dates.
+2. Compare with the referral list filtered by ""Pending approval"".
+3. Turn on ""Hide referrals that I created or edited"".","1. The oldest received date is first.
+2. Both contain the same seven referrals.
+3. REF-1029 is hidden and six remain.",
+ADM-07,Correct and resubmit a rejected referral,Admissions decisions,TS-16 Referral status model,FR-ADM-06 FR-REF-09,High,Positive,State transition,Intake Coordinator,Check the correction loop and the preserved history.,REF-1024 is rejected because the referral letter is missing.,"Note ""Letter received and logged today.""","1. Edit the reason for referral and save.
+2. Choose Resubmit without a note, with 9 and with 501 characters, then with the note.
+3. Read the history.
+4. Look for the referral in the approvals queue.","1. The change is saved while the status is ""Rejected"".
+2. Refused three times. With the note the status is ""Pending approval"" and no decision is shown in the details any more.
+3. The first rejection with its reason and the resubmission are both listed.
+4. It is in the queue.",
+ADM-08,Length of the rejection reason,Admissions decisions,TS-14 Decide referrals,FR-ADM-03,Low,Boundary,Boundary value analysis,Admissions Manager,Check both limits.,Several pending referrals.,"9, 10, 500 and 501 characters.",1. Reject a referral with each length.,1. 9 and 501 characters are refused. 10 and 500 characters are accepted.,
+ADM-09,Admission is possible only with booking date and cover,Admissions decisions,TS-17 Admission and discharge,FR-ADM-07,High,Negative,Decision table,Admissions Manager,Check each condition of RULE-03 separately.,"REF-1012: today, verified. REF-1013: today, policy pending. REF-1014: 16 December, verified. REF-1019: approved, not booked. REF-1022: approved, self-pay, no policy.",These five referrals. REF-1022 is booked for later today. Policy of REF-1012 with a start date of 1 January 2027 and with an end date of 13 December 2026.,"1. Correct the start date of the policy of REF-1012 to 1 January 2027 and admit. Set the old start date and an end date of 13 December 2026 and admit. Remove the end date.
+2. Admit REF-1012.
+3. Admit REF-1013.
+4. Admit REF-1014.
+5. Look for Admit on REF-1019 and send the request directly.
+6. Book REF-1022 for later today and admit.","1. Refused both times: the policy is not valid today. The referral says ""Verified, not valid today"".
+2. Admitted.
+3. Refused: no verified policy.
+4. Refused: the appointment is on a later date.
+5. Not offered and refused.
+6. Admitted, because self-pay needs no policy.",
+ADM-10,Discharge requires an outcome,Admissions decisions,TS-17 Admission and discharge,FR-ADM-08,Medium,Positive,State transition,Admissions Manager,Check the last step of the workflow.,REF-1005 is admitted.,"Outcome ""Completed programme"".","1. Choose Discharge and confirm without an outcome.
+2. Choose the outcome and confirm.
+3. Look for further actions.","1. Refused with a message.
+2. Status ""Discharged"" and the outcome is in the history.
+3. No further action is offered.",
+ADM-11,Withdrawal cancels bookings and frees the room,Admissions decisions,TS-16 Referral status model,FR-ADM-09 FR-SCH-03,Medium,Positive,State transition,Intake Coordinator,Check the effect on another module.,"REF-1016 is booked on 17 December, 10:00 to 11:00, Assessment Room 1.","Reason ""Patient moved to another state.""","1. Withdraw REF-1016 without a reason, then with the reason.
+2. Open the schedule for that week.
+3. Book REF-1019 in the same slot.
+4. Withdraw REF-1020 (approved) and REF-1024 (rejected).","1. Refused without a reason. With it the status is ""Withdrawn"".
+2. The appointment is no longer booked.
+3. The booking is accepted.
+4. Both have the status ""Withdrawn"".",
+ADM-12,All status and action combinations follow the model,Admissions decisions,TS-16 Referral status model,FR-REF-08,High,Negative,State transition (full matrix),Admissions Manager,"Check all 42 combinations of 7 states and 6 actions: 9 allowed actions are offered, 33 others are refused by the server. The allowed changes themselves are carried out in ADM-01, 04, 07, 09, 10 and 11.","One referral in each state, created by another user.","Actions: approve, reject, resubmit, withdraw, admit, discharge.","1. For each state, note the actions offered on screen.
+2. Send every action that is not allowed directly to the server.
+3. Read the status after each request.","1. Only allowed actions are offered.
+2. Every action that is not allowed is refused.
+3. No status has changed.",
+ADM-13,Decision on details that changed in the meantime,Admissions decisions,TS-15 Decisions and changes without permission,FR-ADM-10,High,Negative,Error guessing (concurrency),"Admissions Manager, Intake Coordinator",Check that a manager approves what they have read.,"REF-1027 (Residential Programme, Riverside) is open for the Admissions Manager.","Intake changes it to Outpatient Assessment, Mesa.","1. As Intake Coordinator, change programme and facility and save.
+2. As Admissions Manager, approve without reloading.
+3. Close the dialog and read the details.
+4. As Clinician, add a clinical note. As Admissions Manager, approve without reloading.
+5. Close the dialog, read the note and approve again.","1. Saved.
+2. Refused. The message names the Intake Coordinator.
+3. The current programme and facility are shown.
+4. Refused, because a note was added.
+5. The note is shown and the approval is accepted.","New, from defect WF-008"
+ADM-14,Change the funding after approval,Admissions decisions,TS-17 Admission and discharge,FR-REF-05 FR-ADM-07,Medium,Positive,State transition,"Admissions Manager, Intake Coordinator",Check that a patient without cover can still be admitted as self-pay.,"REF-1013 is scheduled today, the policy is ""Pending"".","Reason ""Patient pays privately until cover is confirmed.""","1. Admit REF-1013.
+2. Choose Change funding without a reason, then with the reason.
+3. Admit again.
+4. As Intake Coordinator, look for the control on REF-1019 and send the request directly.
+5. As manager, send the request for the pending REF-1027 directly.","1. Refused. The message names the change to self-pay as an option.
+2. Refused, then ""Self-pay"" is shown and the change is in the history.
+3. Admitted.
+4. No control, request refused.
+5. Refused, because details of a pending referral are edited in the form.","New, from defect WF-018"
+SCH-01,Book an admission appointment for an approved referral,Scheduling,TS-18 Book appointments,FR-SCH-01,High,Positive,Use case,Intake Coordinator,Check the booking and every place that shows it.,"REF-1019 is ""Approved"".","Riverside, Admission Suite B, 21 December 2026, 10:00, 60 minutes.","1. Open the referral and choose Book appointment.
+2. Enter the details and save.
+3. Check the schedule, the referral and the patient record.","1. The booking form opens with this referral chosen.
+2. The booking is confirmed and the referral status is ""Scheduled"".
+3. All three show 21 December 2026, 10:00 to 11:00 EST.","Original, kept"
+SCH-02,Booking is refused before approval,Scheduling,TS-18 Book appointments,FR-SCH-02,High,Negative,Error guessing,Intake Coordinator,Check every path to a booking.,"REF-1027 is ""Pending approval"".",REF-1027.,"1. Look for Book appointment on the referral.
+2. Open the booking form address with this referral.
+3. Send a booking request directly.","1. Not offered.
+2. A message says that approval is required and saving is not possible.
+3. Refused, and no appointment exists.","Original, kept. Direct request added."
+SCH-03,Two users book the same slot,Scheduling,TS-19 Booking conflicts,FR-SCH-10 FR-SCH-03,High,Negative,Error guessing (concurrency),Two Intake Coordinators,Check that a slot is given only once.,REF-1019 and REF-1020 are approved. The slot is free.,"Admission Suite A, 21 December 2026, 09:00.","1. Both users fill in the same slot. User A saves, then user B.
+2. Send ten booking requests for another free slot at the same moment.
+3. Count the appointments in both slots.","1. User B sees a conflict message with the time of the existing booking.
+2. Exactly one request succeeds.
+3. One appointment exists in each slot.","Original, revised. Requests that arrive at the same moment added."
+SCH-04,Reschedule and cancel keep a history,Scheduling,TS-20 Change and cancel appointments,FR-SCH-08 FR-SCH-09,Medium,Positive,State transition,Intake Coordinator,Check slot release and history.,"REF-1016 is booked on 17 December, 10:00.","New time: 18 December, 15:00.","1. Reschedule.
+2. Book REF-1019 in the old slot.
+3. Cancel the rescheduled appointment with a reason.
+4. Read the history of REF-1016.","1. The new time is shown.
+2. Accepted, because the old slot is free.
+3. The appointment shows ""Cancelled"" and is no longer in the week view.
+4. Both changes are listed with user, time, old and new slot and reason.","Original, kept"
+SCH-05,Late-evening appointment keeps its date in every view,Scheduling,TS-21 Time zones and clock changes,FR-SCH-06 FR-REP-06,High,Boundary,Boundary value analysis,"Intake Coordinator, Records Viewer",Find date shifts caused by time zone conversion.,"REF-1014 is booked on 16 December 2026, 23:30 at Riverside. The browser time zone is 10 hours ahead.",REF-1014.,"1. Read date and time on the dashboard, schedule, referral and patient record.
+2. Run the appointment report for 16 December only.
+3. Export it.
+4. Print it to PDF.
+5. Run the report for 17 December only.","1. All show Wednesday 16 December 2026, 23:30 EST.
+2. The appointment is listed with date 16 December.
+3. The export shows 2026-12-16 and 23:30.
+4. The PDF shows 16 Dec 2026, 23:30 and EST.
+5. The appointment is not listed.","Original, revised. Priority raised from Medium to High. Export and print added. The browser runs in the Asia/Karachi time zone."
+SCH-06,Room overlap boundaries,Scheduling,TS-19 Booking conflicts,FR-SCH-03,High,Boundary,Boundary value analysis,Intake Coordinator,Check every kind of overlap and both touching edges.,"REF-1017 is booked in Admission Suite B on 18 December, 11:00 to 13:00.",Same room and day for REF-1019: 10:30 for 60 min; 11:00 for 120; 11:30 for 30; 12:45 for 30; 10:30 for 30; 13:00 for 30.,"1. Try the four overlapping slots.
+2. Book 10:30 for 30 minutes (ends at 11:00).
+3. Book 13:00 for 30 minutes (starts at 13:00).","1. All four are refused and the message states 11:00 to 13:00.
+2. Accepted.
+3. Accepted.",
+SCH-07,One patient cannot be in two places,Scheduling,TS-19 Booking conflicts,FR-SCH-04,High,Negative,Decision table,Intake Coordinator,Check patient overlap across facilities with different time zones.,"REF-1012 (Philippa Duskwell) is booked today, 14:00 to 15:00 EST at Riverside. 12:30 in Mesa is 14:30 in Riverside.","Second appointment for REF-1012 in Mesa, Assessment Room M2.","1. Book today, 12:30 Mesa time, 30 minutes.
+2. Book today, 13:00 Mesa time, 30 minutes.","1. Refused, because the patient is at Riverside at that moment.
+2. Accepted, because the first appointment ends at that moment.",
+SCH-08,Booking window boundaries,Scheduling,TS-18 Book appointments,FR-SCH-05,Medium,Boundary,Boundary value analysis,Intake Coordinator,Check past times and the 180-day limit.,"Demonstration time is 14 December 2026, shortly after 09:00 Eastern Time.","REF-1019, Riverside, Admission Suite B, 30 minutes. 14 December 09:00 and 09:15 (reset immediately before), 12 June 2027 10:00 (180 calendar days), 13 June 2027 10:00 (181 calendar days).","1. Book today at 09:00.
+2. Book today at 09:15.
+3. Book 12 June 2027.
+4. Book 13 June 2027.","1. Refused: the start must be in the future.
+2. Accepted.
+3. Accepted.
+4. Refused: the limit of 180 days is named.",
+SCH-09,Time that does not exist when clocks go forward,Scheduling,TS-21 Time zones and clock changes,FR-SCH-07,Medium,Boundary,Boundary value analysis,Intake Coordinator,Check the spring clock change in both zones.,Clocks at Riverside go from 02:00 to 03:00 on 14 March 2027. Mesa does not change clocks.,"14 March 2027, 30 minutes each. REF-1019 at Riverside: 01:30 (Suite A, ends when clocks change), 02:30 (Suite A), 03:00 (Suite B). REF-1020 at Mesa: 02:30 (Suite M1).",1. Book each time.,1. Riverside 02:30 is refused with an explanation. The other three are accepted. 03:00 shows the abbreviation EDT and 01:30 shows EST.,
+SCH-10,Time that occurs twice when clocks go back,Scheduling,TS-21 Time zones and clock changes,FR-SCH-07 FR-SCH-06,Low,Boundary,Boundary value analysis,Intake Coordinator,Check that the first occurrence is booked.,"Separate test server whose demonstration clock starts on 20 October 2026, because the date lies outside the normal booking window. Clocks go back on 1 November 2026.","REF-1019, Riverside, Admission Suite B, 1 November 2026, 01:30, 60 minutes.","1. Book the appointment.
+2. Read the time and the zone abbreviation.","1. Accepted.
+2. 01:30 EDT, which is the first occurrence (05:30 UTC).",
+SCH-11,Only quarter hours and listed durations,Scheduling,TS-18 Book appointments,FR-SCH-05,Low,Negative,Equivalence partitioning,Intake Coordinator,Check the server when the lists on the screen are bypassed.,"REF-1019 is ""Approved"".",Direct requests: 10:10; duration 45; duration 0; duration -60; room 99.,"1. Read the start times and durations offered on screen.
+2. Send each invalid value directly.","1. Only quarter hours and 30, 60, 90 and 120 minutes are offered.
+2. All five are refused and no appointment is created.",
+SCH-12,Cancelling the only appointment returns the referral to the task list,Scheduling,TS-20 Change and cancel appointments,FR-SCH-09 FR-DSH-05,Medium,Positive,State transition,Intake Coordinator,Check that a patient without a booking is not forgotten.,REF-1018 is scheduled. Five referrals are approved and not booked.,"Reason ""Transport not available"".","1. Cancel with a reason of 4 and of 301 characters.
+2. Cancel with the full reason.
+3. Open the dashboard.","1. Both are refused.
+2. The referral status is ""Approved"".
+3. The booking task shows six referrals and its list contains REF-1018.",
+SCH-13,Rescheduling follows the conflict rules,Scheduling,TS-20 Change and cancel appointments,FR-SCH-08 FR-SCH-03,High,Negative,Decision table,Intake Coordinator,"Check that an appointment does not conflict with itself, but does with others.",REF-1012 today 14:00 in Suite A; REF-1013 today 15:30 in Suite B.,REF-1012.,"1. Move REF-1012 by 30 minutes to 14:30 in the same room.
+2. Move it to 15:00 for 60 minutes in Suite B.","1. Accepted, although old and new time overlap.
+2. Refused, because Suite B is booked from 15:30. The time stays 14:30.",
+SCH-14,Outdated reschedule in a second tab,Scheduling,TS-20 Change and cancel appointments,FR-SCH-08,Medium,Negative,Error guessing (concurrency),Intake Coordinator,Prevent an old page from overwriting a newer time.,REF-1016 is open in two tabs.,Tab 1: 18 December 10:00. Tab 2: 18 December 16:00.,"1. Reschedule in tab 1.
+2. Reschedule in tab 2 without reloading.","1. Accepted.
+2. Refused with a request to reload. The time of tab 1 is kept.",
+SCH-15,Move through weeks and filter the schedule,Scheduling,TS-18 Book appointments,FR-SCH-06 FR-SCH-01,Low,Positive,Use case,Records Viewer,Check the view-only schedule.,"REF-1018 is booked in Mesa on 22 December, 09:00.",Starting data.,"1. Open the schedule and go to the next week.
+2. Filter by Riverside, then by Mesa.
+3. Open the appointment and look for Reschedule and Cancel.","1. REF-1018 is shown on Tuesday 22 December at 09:00 MST.
+2. It is hidden for Riverside and shown for Mesa.
+3. Neither control is offered to a Records Viewer.",
+SCH-16,An appointment across midnight blocks the next morning,Scheduling,TS-19 Booking conflicts,FR-SCH-03 FR-SCH-06,Medium,Boundary,Boundary value analysis,Intake Coordinator,Check overlap and the booking hint when the date changes.,REF-1014 occupies Admission Suite A from 23:30 on 16 December to 00:30 on 17 December.,"REF-1019, Admission Suite A, 17 December: 00:00 for 30 minutes, 00:30 for 30 minutes.","1. Choose the room and 17 December and read the hint about other bookings.
+2. Book 00:00.
+3. Book 00:30.","1. The hint names the booking that ends at 00:30.
+2. Refused.
+3. Accepted.",
+SCH-17,Booking form shows approval and insurance status,Scheduling,TS-18 Book appointments,FR-INS-08 FR-SCH-01,Medium,Positive,Use case,Intake Coordinator,Check that missing cover is visible before a booking is made.,"REF-1019 has a verified policy, REF-1021 a policy that is not eligible, REF-1022 is self-pay.",These three referrals.,"1. Choose each referral in the booking form.
+2. Compare with the insurance status on the referral page.
+3. Change the referral in the form from REF-1019 (Riverside) to REF-1022 (Mesa).","1. Verified, Not eligible and Self-pay are shown.
+2. The referral page shows the same insurance status for the first two.
+3. The facility changes to Mesa.",
+SCH-18,Appointment during a clock change shows both abbreviations,Scheduling,TS-21 Time zones and clock changes,FR-SCH-06 FR-SCH-07,Low,Boundary,Boundary value analysis,Intake Coordinator,Check that the end time is not misread.,"REF-1019 is ""Approved"". Clocks go forward at 02:00 on 14 March 2027.","Riverside, 14 March 2027: 01:30 for 30 minutes and 04:00 for 30 minutes.","1. Book both times.
+2. Read them on the referral and in the appointment report.","1. Both are booked.
+2. 01:30 EST to 03:00 EDT for the first and 04:00 to 04:30 EDT for the second. The report shows EST/EDT and EDT.","New, from defect WF-010"
+SCH-19,"Booking form offers every referral, also when there are many",Scheduling,TS-18 Book appointments,FR-SCH-01 FR-REF-01,High,Boundary,Boundary value analysis,"Admissions Manager, Intake Coordinator",Check lists that are longer than one page of 12.,Twelve referrals can be booked at the start.,"REF-1025, REF-1026 and REF-1027 are approved first. Patient search ""202"".","1. Approve the three referrals.
+2. Open the booking form and count the referrals offered.
+3. Open Book appointment from REF-1026.
+4. In New referral, search for a patient with ""202"".","1. Approved.
+2. Fifteen, including the last names of the alphabet.
+3. REF-1026 is chosen in the list.
+4. Twelve patients are listed with the note that 12 of 28 are shown.","New, from defect WF-015"
+SCH-20,Release a booking after admission,Scheduling,TS-20 Change and cancel appointments,FR-SCH-09 FR-SCH-03,Medium,Positive,State transition,"Intake Coordinator, Admissions Manager",Check that no room stays blocked by an admitted patient.,REF-1012 is scheduled today and verified.,"Second booking on 18 December 2026, 09:00, Admission Suite A, 30 minutes.","1. Book the second appointment for REF-1012 and admit the patient.
+2. Cancel the second appointment with a reason.
+3. Read the referral status.
+4. Book REF-1019 in the released slot.","1. Both succeed.
+2. The appointment shows ""Cancelled"".
+3. Still ""Admitted"".
+4. Accepted.","New, from defect WF-019"
+INS-01,Member identifier format and length,Insurance,TS-22 Policy identity and format,FR-INS-02,High,Boundary,Boundary value analysis,Intake Coordinator,"Check clean-up, characters and both length limits.",Policy form open for WF-10019.,"5, 6, 15 and 16 characters; ""ab 12345""; ""AB-12345""; ""  abc12345  "".",1. Save each value.,"1. 6 and 15 characters are accepted. ""  abc12345  "" is saved as ABC12345. 5 and 16 characters, the inner space and the hyphen are refused with a message.","Original, revised. Limits are now exact (6 to 15). The duplicate caused by a space is a separate case (INS-05), so that one failure has one cause."
+INS-02,Verification status follows the allowed sequence,Insurance,TS-23 Verification status,FR-INS-04 FR-AUD-01,High,Positive,State transition,Billing User,Check the normal sequence and its record.,"Policy PWH4410023 of Odette Larkspur is ""Pending"".",PWH4410023.,"1. Set it to ""Verified"", then to ""Expired"", then back to ""Pending"".
+2. Look at the changes offered at each step.
+3. Read the patient history.","1. Each change is saved.
+2. Only allowed changes are offered. ""Expired"" cannot go directly to ""Verified"".
+3. Each change is listed with user, time, old and new status.","Original, revised. Role changed from Intake Coordinator to Billing User, because FR-INS-05 separates entering and verifying."
+INS-03,Report totals agree with a known set of referrals,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-01 FR-REP-02,High,Boundary,Boundary value analysis,Admissions Manager,Check both edges of the date range and three totals.,"Received from 3 to 5 December 2026: REF-1020 to REF-1024 (four approved, one rejected). REF-1019 is dated 2 December, REF-1025 is dated 7 December.",Range 3 to 5 December 2026.,"1. Run the referral status report.
+2. Add up the status counts.
+3. Export and count the rows.","1. Five referrals are listed, including those of the first and the last day.
+2. The sum is five: four approved, one rejected.
+3. The export has the same five referrals.","Original, revised. Belongs to Reporting; identifier kept. Known set now comes from the starting data."
+INS-04,All verification status changes follow the model,Insurance,TS-23 Verification status,FR-INS-04,Medium,Negative,State transition (full matrix),Billing User,Check all 16 combinations of current and new status with direct requests.,One policy in each status.,"Pending, Verified, Not eligible, Expired.","1. Send each of the 16 changes.
+2. Read the status after each request.","1. Exactly these five succeed: Pending to Verified, Pending to Not eligible, Verified to Expired, Not eligible to Pending, Expired to Pending.
+2. The status changes only for these.",
+INS-05,Spaces and small letters do not create a duplicate policy,Insurance,TS-22 Policy identity and format,FR-INS-03 FR-INS-02,High,Negative,Equivalence partitioning,Intake Coordinator,Check the policy identity rule with the situation of the draft defect DEMO-BUG-002.,Bram Thistlewood has a verified Copperleaf Mutual policy CLM778201.,"""CLM778201 "" with a trailing space; "" CLM778201""; ""clm778201""; ""CLM778201"".","1. Add a policy with the same payer and each variant.
+2. Send the same identifier with the payer ""Copperleaf Mutual "" (trailing space) directly to the server.
+3. Count the policies of the patient.","1. Each is refused and the message names the existing policy and its status.
+2. Refused, because the payer is unknown.
+3. There is still one policy with status ""Verified"".",
+INS-06,Same identifier with another payer or another patient,Insurance,TS-22 Policy identity and format,FR-INS-03,Medium,Positive,Decision table,Intake Coordinator,Check that the duplicate rule is not too strict.,Bram Thistlewood has CLM778201 with Copperleaf Mutual.,CLM778201 with Lanternway Benefits for the same patient; CLM778201 with Copperleaf Mutual for WF-10019.,1. Add both policies.,"1. Both are accepted with status ""Pending"" (ASM-04).",
+INS-07,Correcting a verified policy requires a new check,Insurance,TS-23 Verification status,FR-INS-05,High,Positive,Decision table,Intake Coordinator,Check which corrections reset the status.,"Policies of WF-10002 and WF-10004 are ""Verified"".",WF-10002: new member identifier. WF-10004: new group number only.,"1. Correct the member identifier of WF-10002.
+2. Correct the group number of WF-10004.","1. The status returns to ""Pending"", the history shows it and nobody is named as having checked it.
+2. The status stays ""Verified"".",
+INS-08,Policy dates,Insurance,TS-23 Verification status,FR-INS-06,Medium,Boundary,Boundary value analysis,"Intake Coordinator, Billing User",Check date order and policies that have ended.,"Policy CLM779388 (WF-10025) is ""Pending"" and ended on 30 November 2026.","End date one day before, equal to and after the start date.","1. Add policies with these end dates.
+2. As Billing User, set CLM779388 to ""Verified"".","1. The earlier end date is refused. The equal and later dates are accepted.
+2. Refused with the end date in the message.",
+INS-09,Entering and verifying are separate duties,Insurance,TS-24 Insurance duties and worklist,FR-INS-05 FR-AUT-07,High,Negative,Decision table,"Intake Coordinator, Billing User",Check both roles on screen and on the server.,WF-10001 has a pending policy.,PWH4410023.,"1. As Intake Coordinator, look for a control to verify and send the request directly.
+2. As Billing User, look for Add policy and Correct and send both requests directly.","1. No control, request refused.
+2. No controls, both requests refused. The policy is unchanged.",
+INS-10,Insurance worklist filters,Insurance,TS-24 Insurance duties and worklist,FR-INS-07,Low,Positive,Decision table,Billing User,"Check status, payer and search together.",Starting data.,"Pending; Lanternway Benefits; search ""millbrook"".","1. Filter by Pending.
+2. Add the payer.
+3. Add the search.
+4. Clear the filters.","1. Only pending policies are listed.
+2. Only pending policies of this payer are listed.
+3. One policy is left.
+4. All accessible policies are listed.",
+INS-11,Add a policy with required and optional details,Insurance,TS-22 Policy identity and format,FR-INS-01,High,Positive,Equivalence partitioning,Intake Coordinator,"Check required fields, optional fields and the starting status.",WF-10019 has no policy.,"Pinwheel Health Plan, RCB1982056, holder Rosalind Cobblestone, start 1 January 2026.","1. Save the form without payer, identifier, holder and start date.
+2. Fill in the required fields only and save.
+3. Read the policy on the patient record.","1. Refused, and all four fields are marked.
+2. Saved without group number and end date.
+3. The status is ""Pending"" and the details are as entered.",
+CON-01,Restricted record without consent is hidden on every surface,Consent restriction,TS-25 Restricted records,FR-CON-02 FR-CON-03 FR-DSH-01,Critical,Negative,Decision table,"Billing User, Records Viewer",Check every surface for one restricted patient.,"Leopold Brackenridge (WF-10014, REF-1023) is restricted and has no consent.","Search terms Brackenridge, WF-10014, REF-1023.","1. Look for the record in the patient, referral and insurance lists and in search.
+2. Check reports and exports.
+3. Compare the dashboard total with the Admissions Manager's total of 32.
+4. Open the patient and referral addresses.
+5. As Records Viewer, look for the appointment of the restricted WF-10024 (24 November 2026) on the schedule and in the appointment report.","1. Not found.
+2. Not included.
+3. 29 for the Billing User and 28 for the Records Viewer. Nothing explains the difference.
+4. The ""Record not available"" page is shown.
+5. It is in neither.","Original, revised. The direct address now shows ""Record not available"" instead of a permission page, because a permission page would confirm that the record exists."
+CON-02,Withdrawn consent removes access at once,Consent restriction,TS-26 Life of a consent,FR-CON-06 FR-CON-03 FR-REP-08,Critical,Negative,State transition,"Billing User, Intake Coordinator",Check open sessions and reports saved earlier.,Tabitha Winterbourne (WF-10009) is restricted with an active consent for Billing. The Billing User has the record open and has saved a report that includes REF-1026.,"WF-10009, REF-1026.","1. As Intake Coordinator, withdraw the consent without a reason, then with one.
+2. As Billing User, reload the open record.
+3. Open the saved report and export it.","1. Refused without a reason, then ""Withdrawn"".
+2. ""Record not available"" is shown.
+3. REF-1026 is in neither the report nor the export.","Original, revised. The scheduled export is replaced by a saved report, because scheduled exports are not part of the product."
+CON-03,Consent applies only to the roles it names,Consent restriction,TS-25 Restricted records,FR-CON-02,High,Positive,Decision table,"Billing User, Records Viewer, Clinician","Check the named role, a role that is not named and a role that needs no consent.",The active consent of WF-10009 names the Billing User only.,WF-10009.,"1. Open the record as Billing User.
+2. Open it as Records Viewer.
+3. Open it as Clinician.","1. Shown.
+2. ""Record not available"".
+3. Shown.",
+CON-04,Consent on its last day and the day after,Consent restriction,TS-26 Life of a consent,FR-CON-05,High,Boundary,Boundary value analysis,"Billing User, Intake Coordinator",Check the expiry date without any user action.,"Demonstration date is 14 December 2026. The consent of WF-10020 expires on 14 December, that of WF-10024 expired on 13 December.","WF-10020, WF-10024.","1. As Billing User, open both records.
+2. As Intake Coordinator, read the state of both consents.","1. WF-10020 is shown. WF-10024 is ""Record not available"".
+2. ""Active"" and ""Expired"".",
+CON-05,Consent form validation,Consent restriction,TS-26 Life of a consent,FR-CON-04,Medium,Negative,Equivalence partitioning,Intake Coordinator,Check every rule of the form.,WF-10014 is open.,No role; granted date tomorrow; expiry before granted; no method; expiry equal to granted.,"1. Save with each invalid value.
+2. Save with expiry equal to the granted date.","1. Each is refused with a message at the field.
+2. Accepted and ""Active"" on that day.",
+CON-06,Ended consents cannot be used again,Consent restriction,TS-26 Life of a consent,FR-CON-07,Medium,Negative,State transition,Intake Coordinator,Check withdrawn and expired consents and the correct way to restore access.,"WF-10016 has a withdrawn consent, WF-10024 an expired one.","New consent for the Billing User on WF-10016, today until 31 December 2026.","1. Look for a way to reactivate both.
+2. Send a withdrawal for the expired consent directly.
+3. Record a new consent and open the record as Billing User.","1. None is offered.
+2. Refused.
+3. The old entry stays ""Withdrawn"", the new one is ""Active"" and the record is shown.",
+CON-07,Restrict a record and remove the restriction,Consent restriction,TS-25 Restricted records,FR-CON-01,High,Positive,State transition,"Admissions Manager, Billing User",Check the effect on a role that could see the record before.,WF-10003 is not restricted and visible to Billing.,"Reason ""Requested by the patient in writing.""","1. Restrict without a reason, then with the reason.
+2. As Billing User, search for the patient.
+3. Remove the restriction and search again.
+4. As Intake Coordinator, look for the control and send the request directly.","1. Refused, then the ""Restricted"" mark appears.
+2. Not found.
+3. Found.
+4. No control and the request is refused.",
+CON-08,A restricted address looks the same as an unknown one,Consent restriction,TS-25 Restricted records,FR-CON-03,High,Negative,Error guessing,Billing User,Check that the answer does not confirm that a restricted record exists.,WF-10014 is restricted without consent. WF-99999 does not exist.,"Patient, referral, status change and list search for both.","1. Open both patient addresses and compare the pages.
+2. Compare status and content of the server answers.
+3. Compare the answers for REF-1023 and REF-9999.","1. The same page.
+2. Identical status and text.
+3. Identical status and text.",
+CON-09,Only one active consent per role,Consent restriction,TS-26 Life of a consent,FR-CON-04 FR-CON-06,High,Negative,Error guessing,"Intake Coordinator, Billing User",Check that a withdrawal cannot be undermined by a second consent.,WF-10009 has an active consent for the Billing User.,New consents from 14 December 2026 to 30 June 2027.,"1. Record a second consent for the Billing User.
+2. Record a consent for the Records Viewer.
+3. Withdraw the consent of the Billing User and open the record as Billing User.
+4. Record a new consent for the Billing User.","1. Refused, and the message names the existing consent and its end.
+2. Accepted.
+3. ""Record not available"".
+4. Accepted.","New, from defect WF-016"
+RB-01,Each role sees only its own menus and screens,Roles and permissions,TS-28 Access by role,FR-AUT-06,Critical,Positive and negative,Decision table,All six roles,Check menu and addresses of every screen against the matrix.,Role-permission matrix from the requirements.,14 screen addresses for 6 roles.,"1. Log in as each role and note the menu.
+2. Open the address of every screen.","1. The menu matches the matrix.
+2. Allowed screens open. All others show ""You do not have access"" and no data.","Original, kept. The matrix is now part of the requirements."
+RB-02,Billing User can view insurance details,Roles and permissions,TS-28 Access by role,FR-INS-07,High,Positive,Use case,Billing User,Check that restrictions do not block the work of the role.,WF-10003 has a verified policy.,"WF-10003, LWB5520917.","1. Open the patient record.
+2. Read the insurance section.","1. The record opens.
+2. Payer, member identifier, dates and verification status are visible.","Original, revised. The question whether Billing may edit details is answered by FR-INS-05."
+RB-03,Billing User receives no clinical information on any surface,Roles and permissions,TS-12 Protection of clinical information,FR-REF-07 FR-REP-03 FR-AUD-03,Critical,Negative,Decision table,Billing User,"Check every way data can reach the role, not only the screen.","REF-1014 has a clinical note with the marker NOTE-MARKER-7731 and the reason ""Residential stay requested, travels from another state.""",Marker text and reason text.,"1. Open the referral and inspect the page and the data it receives.
+2. Search for the marker.
+3. Export the referral list.
+4. Print the referral.
+5. Run and export the referral report.
+6. As Clinician, export the same list.","1. Neither text appears.
+2. No result.
+3. Neither text and no column for them.
+4. Neither text.
+5. Neither text and no column for them.
+6. Both texts are present, so the check is valid.","Original, revised. The reason for referral is covered as well. The clinical role is checked in the same data to prove that the marker exists."
+RB-04,"Billing User cannot create, edit or decide referrals",Roles and permissions,TS-15 Decisions and changes without permission,FR-AUT-07,High,Negative,Decision table,Billing User,Check controls and direct requests.,"REF-1027 is ""Pending approval"".",REF-1027.,"1. Look for New referral, Edit details, Approve, Reject and Withdraw.
+2. Send create, edit, approve, reject and withdraw requests directly.
+3. Compare the referral before and after.","1. None is shown.
+2. All five are refused.
+3. Nothing has changed.","Original, kept"
+RB-05,A role change takes effect in open sessions,Roles and permissions,TS-03 Changes to accounts and roles,FR-USR-01,High,Negative,State transition,"System Administrator, Admissions Manager",Check that old permissions end at once.,Tobias Wexcombe (Admissions Manager) has REF-1027 open.,New role: Billing User.,"1. Change the role as administrator.
+2. In the open page, choose Approve and confirm.
+3. Go to another screen.","1. The new role is saved.
+2. Refused, and the referral stays ""Pending approval"".
+3. Menu and role label are those of a Billing User.","Original, kept"
+RB-06,Records Viewer cannot change anything,Roles and permissions,TS-15 Decisions and changes without permission,FR-AUT-07,High,Negative,Decision table,Records Viewer,Check a view-only role against every operation that changes data.,Logged in as Records Viewer.,All changing requests of the application except the own saved reports.,"1. Look for controls that change data on the patient, referral and schedule screens.
+2. Send every changing request directly.
+3. Compare the content of six records before and after.","1. None is offered.
+2. All are refused.
+3. No record has changed.","Original, revised. Bulk actions and import do not exist in the product. The case now covers every changing request."
+RB-07,Decision reasons and edits stay hidden from supporting roles,Roles and permissions,TS-12 Protection of clinical information,FR-REF-07 FR-AUD-03,Critical,Negative,Error guessing,"Records Viewer, Billing User",Check indirect ways in which clinical text can appear: decision reasons and history values.,"REF-1024 was rejected with the reason ""The referral letter is missing..."". Its reason for referral is then edited by Intake.","New reason for referral ""REASON-MARKER-4410 updated text"".","1. As Intake Coordinator, edit the reason for referral of REF-1024.
+2. As Records Viewer and Billing User, open REF-1024 and check page, history and received data.","1. The history of the Intake Coordinator shows old and new text.
+2. Neither the marker, the old reason nor the rejection reason appears. The status changes are still listed.",
+RB-08,System Administrator has no patient access,Roles and permissions,TS-28 Access by role,FR-AUT-07,High,Negative,Decision table,System Administrator,Check least information for a technical role.,Logged in as System Administrator.,"Patient, referral, schedule, insurance and report requests.","1. Open the address of each patient-related screen.
+2. Send the matching requests directly.","1. ""You do not have access"" each time.
+2. All are refused without data.",
+RB-09,Server permissions match the matrix for every request type,Roles and permissions,TS-28 Access by role,FR-AUT-07,Critical,Negative,Decision table (full matrix),All six roles and no login,"Check every request type of the server for all roles, independent of the screens.",Role-permission matrix from the requirements.,"43 request types, 6 roles and one attempt without login. Not included: login, logout, own profile and own saved reports.","1. Send each request as each role.
+2. Send each request without login.
+3. Compare the result with the matrix.","1. Permitted requests are not refused for permission reasons. All others are refused.
+2. All are refused.
+3. No difference.",
+RB-10,Cancellation reasons are hidden from the Records Viewer,Roles and permissions,TS-12 Protection of clinical information,FR-REF-07 FR-AUD-03,Critical,Negative,Error guessing,"Intake Coordinator, Records Viewer",Check free text on every place that shows an appointment.,REF-1018 has a booked appointment on 22 December 2026.,"Reason ""Patient was taken to hospital.""","1. Cancel the appointment with this reason.
+2. As Records Viewer, open the referral, the patient record and the schedule with cancelled appointments shown.
+3. Check the data these pages receive.","1. The Intake Coordinator sees the reason.
+2. The appointment is shown as cancelled, without the reason.
+3. The reason is not in the data.","New, from defect WF-011"
+RB-11,Sections of a record follow the matrix,Roles and permissions,TS-28 Access by role,FR-AUT-07 FR-INS-08 FR-REF-07,Critical,Negative,Decision table,All roles with referral access,"Check the content of an answer, not only whether it is allowed.","WF-10003 with REF-1014 has a policy, an appointment, a note and a reason for referral.","Sections: policy details, verification status, consent, schedule, documents, clinical notes, reason for referral.","1. As each role, open WF-10003 and REF-1014.
+2. Note the sections on the page.
+3. Note the sections in the received data.
+4. Compare with the matrix.","1. Both open for all five roles.
+2. Only sections allowed by the matrix are shown.
+3. Only sections allowed by the matrix are contained.
+4. No difference.","New, from defect WF-017"
+REP-01,Referral report filters combine,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-01,Medium,Positive,Decision table,Admissions Manager,Check status and facility together with the date range.,Starting data.,"Status Pending approval, facility Mesa, received from 10 December 2026.","1. Set the three filters one after the other.
+2. Compare the rows with the referral list.","1. The total never increases when a filter is added.
+2. REF-1028 and REF-1030 are listed and nothing else.",
+REP-02,Export contains the filtered rows of all pages,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-04 FR-REP-02,High,Positive,Equivalence partitioning,Intake Coordinator,Check that an export is not limited to the visible page and does not ignore the filter.,32 referrals on three pages.,"No filter; facility Riverside; search ""thistlewood"".","1. Export without a filter.
+2. Export with the facility filter.
+3. Export with the search.","1. 32 rows.
+2. The number of rows equals the total on screen and all rows are Riverside.
+3. Only referrals of this patient.",
+REP-03,Export columns follow the role,Reporting and exports,TS-12 Protection of clinical information,FR-REP-03 FR-REF-07,Critical,Negative,Decision table,All roles with referral access,Check the column list of each role.,Starting data.,Referral list export of five roles.,"1. Export the list as each role.
+2. Compare the header rows.","1. The export is available to all five roles.
+2. reason_for_referral: Intake Coordinator, Admissions Manager, Clinician. clinical_notes: Admissions Manager, Clinician. Billing User and Records Viewer have neither column.",
+REP-04,Special characters and formula text in an export,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-05,Medium,Negative,Error guessing,Intake Coordinator,Check that a spreadsheet shows the text and runs nothing.,A referral can be created for WF-10007 (Élodie Marchwick).,"Reason: =HYPERLINK(""http://example.com"",""open""), second line with ""quotes"", a comma and é.","1. Save the referral and export the list.
+2. Read the file with a CSV reader.","1. The export succeeds.
+2. The number of columns is the same in every row. Quotation marks, comma, line break and accents are intact. The value does not start with an equals sign.",
+REP-05,Appointment report by facility and state,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-06,Medium,Positive,Decision table,Records Viewer,Check filters and export of the second report.,One booked appointment is cancelled first.,Facility Mesa; state Cancelled.,"1. Cancel the appointment of REF-1018 as Intake Coordinator.
+2. As Records Viewer, filter by Mesa, then by Cancelled.
+3. Export.","1. The appointment is cancelled.
+2. Only Mesa appointments are listed, then only the cancelled one.
+3. The export has the same rows.",
+REP-06,Printed report,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-07,Low,Positive,Checklist,Admissions Manager,Check the print layout as PDF.,Referral report open with a date range.,1 to 13 December 2026.,"1. Print the report to PDF.
+2. Check content and layout.","1. The PDF is created.
+2. It shows title, filters, date produced and role. Navigation, filters and buttons are missing. No column is cut off.",
+REP-07,Saved reports use current data and are private,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-08,Medium,Positive,Use case,Two Intake Coordinators,"Check saving, reuse, ownership and names.",No saved reports.,"Name ""Pending this month"", status Pending approval.","1. Save the filters under the name.
+2. Withdraw REF-1027 and open the saved report.
+3. Save another report with the same name.
+4. As the other user, look for the report and open it by its number.
+5. Delete it.","1. It is listed.
+2. REF-1027 is no longer included.
+3. Refused.
+4. Not listed and not available.
+5. It is removed.",
+REP-08,Start date later than end date,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-09,Low,Negative,Error guessing,Admissions Manager,Check that a wrong range is not mistaken for an empty result.,Report open.,From 13 December to 1 December 2026.,"1. Enter the dates.
+2. Correct the start date.","1. A message explains the problem. No table and no count of zero is shown.
+2. The report is shown.",
+REP-09,Insurance report for permitted roles,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-10,Medium,Positive,Decision table,"Billing User, Admissions Manager, Intake Coordinator",Check totals and access.,Starting data.,Status Pending.,"1. As Billing User, compare the counts with the insurance worklist.
+2. Export with the filter.
+3. As Intake Coordinator, look for the report and request it directly.","1. The counts agree.
+2. The rows equal the total on screen.
+3. Not offered and refused.",
+REP-10,Dates can be typed in report and audit filters,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-01 NFR-03 FR-AUD-04,High,Positive,Error guessing,"Admissions Manager, System Administrator","Check key by key input, which differs from setting a value at once.",Reports and Audit log are available.,"12 December 2026, which reads the same with day or month first.","1. Open the referral report, move to ""Received from"" and type the date key by key.
+2. Read the field and the filter line of the report.
+3. Do the same in the audit log.
+4. Delete the date in the report with the keyboard.","1. No key press clears the field and no error appears while typing.
+2. The field shows 12 December 2026 and the report is filtered.
+3. The audit log is filtered.
+4. The report is unfiltered again.","New, from defect WF-013"
+REP-11,Export after a timeout and after deleting a saved report,Reporting and exports,"TS-27 Reports, exports and print",FR-AUT-04 FR-REP-08,Low,Negative,Error guessing,Intake Coordinator,Check that an export never ends in a broken file or an unclear page.,Report open. Shortened idle limit on the test server.,"Saved report ""Pending"".","1. Wait for the timeout and choose Export CSV.
+2. Log in again and choose Export CSV.
+3. Save the filters, open the saved report, delete it and choose Export CSV.","1. The login dialog appears and no file is saved.
+2. The file is saved.
+3. The file is saved.","New, from defect WF-027"
+AUD-01,Relevant actions are recorded,Audit history,TS-29 Audit log,FR-AUD-01 FR-AUD-02,High,Positive,Checklist,Several roles,Check one example of each kind of action.,Demonstration data reset.,"Login, failed login, patient created, patient edited, referral approved, appointment booked, consent recorded, export, role change.","1. Perform each action.
+2. Read the audit log as System Administrator.","1. Each action succeeds or fails as intended.
+2. Each has an entry with the correct user, time and record number.",
+AUD-02,Clinical note text is never written to the audit log,Audit history,TS-29 Audit log,FR-AUD-03,High,Negative,Error guessing,"Clinician, System Administrator",Check that history does not become a second copy of clinical text.,REF-1027 is pending.,"Note ""NOTE-MARKER-5522 Audit check.""","1. Save the note.
+2. Read the audit log and the referral history, including the received data.","1. Saved.
+2. An entry says that a note was added. The marker text is in neither.",
+AUD-03,Audit log filters and patient identity,Audit history,TS-29 Audit log,FR-AUD-04,Medium,Positive,Decision table,System Administrator,Check filters and that names of patients are not disclosed.,Starting data.,"User tobias.wexcombe, action Approved, 1 to 31 December 2026.","1. Set the filters one after the other.
+2. Edit the phone and address of WF-10001 and correct the policy of WF-10002. Search the data of all pages of the log for names, old and new values and member identifiers.","1. Only matching entries are listed.
+2. Both changes are listed with the changed fields. No patient name and no value appears.",
+AUD-04,Audit entries cannot be changed through the application,Audit history,TS-29 Audit log,FR-AUD-04,Medium,Negative,Error guessing,System Administrator,Check that no request changes or removes an entry.,At least one entry exists.,Direct change and delete requests for an entry.,"1. Look for edit or delete controls.
+2. Send change and delete requests directly.
+3. Compare the entry.","1. None is offered.
+2. Refused.
+3. Unchanged.",
+USR-01,Administrator cannot lock themself out,User administration,TS-03 Changes to accounts and roles,FR-USR-02,Medium,Negative,Error guessing,System Administrator,Check own role and own account.,Logged in as Rowan Tilbury.,Own account.,"1. Look for controls on the own row.
+2. Send a role change and a deactivation for the own account directly.","1. None is offered.
+2. Both are refused.",
+USR-02,Reset gives identical data every time,User administration,TS-30 Persistence and reset,FR-USR-03,Medium,Positive,Use case,System Administrator,Check that demonstrations and tests start from the same point.,Some records were changed.,Export and lists of two resets.,"1. Change records, then reset and confirm.
+2. Note lists and exports. Change records and reset again.
+3. Compare.
+4. Use a session that was open before the reset.","1. All changes are gone and a login is required.
+2. Second reset succeeds.
+3. Lists and exports are identical.
+4. The session has ended.",
+UX-01,Layout at four screen widths,Usability and quality attributes,TS-31 Responsive layout,NFR-01,Medium,Positive,Checklist,Admissions Manager,Check that no main screen scrolls sideways or loses content.,Logged in.,"1440, 1024, 768 and 390 pixels; nine screens.","1. Open each screen at each width.
+2. Check the page width and the main action.
+3. At 390 pixels, scroll a wide table sideways and use the menu.","1. All 36 combinations open.
+2. The page does not scroll sideways and the main action is visible.
+3. Only the table scrolls. The menu opens and works.",
+UX-02,Reading at 400 percent zoom,Usability and quality attributes,TS-31 Responsive layout,NFR-01,Low,Positive,Checklist,Intake Coordinator,"Check the layout at 320 pixels, which equals 1280 pixels at 400 percent.",Logged in.,"Dashboard, referral, new referral and booking form.",1. Open each screen at 320 pixels.,1. No sideways scrolling of the page. Both forms can be completed and saved.,
+UX-03,Create a referral with the keyboard only,Usability and quality attributes,TS-32 Keyboard and accessibility,NFR-03,High,Positive,Use case,Intake Coordinator,"Check order, visible focus and operation without a mouse.","Logged in, dashboard open.","Existing patient Calliope Merriweather, Partial Day Programme.","1. Use only Tab, Shift+Tab, arrow keys, Space, Enter and typing to open the form, choose the patient, fill in the fields and save.
+2. Check the focus mark and the position at every stop.
+3. Press Shift+Tab three times in the form.","1. The referral is saved.
+2. Focus is always visible. Within the form it moves from top to bottom.
+3. Focus goes back over the same fields.",
+UX-04,Dialogs keep and return the focus,Usability and quality attributes,TS-32 Keyboard and accessibility,NFR-03,Medium,Positive,Checklist,Admissions Manager,Check dialog behaviour with the keyboard.,REF-1027 is open.,Reject dialog.,"1. Open the dialog with Enter.
+2. Press Tab ten times.
+3. Press Escape.","1. Focus moves into the dialog.
+2. Focus never reaches the page behind it.
+3. The dialog closes, nothing changes and focus is on the Reject button.",
+UX-05,Automated accessibility scan,Usability and quality attributes,TS-32 Keyboard and accessibility,NFR-04,Medium,Positive,Checklist,"Intake Coordinator, Admissions Manager, System Administrator",Find serious problems that a tool can detect. This does not replace a review with assistive technology.,Logged in.,"axe-core, WCAG 2.1 A and AA rules, 13 screens and states.","1. Scan each screen, a form with errors and an open dialog.
+2. Check that every status mark contains a word.","1. No serious or critical issue.
+2. No status is shown by colour alone.",
+UX-06,Errors are linked to their field,Usability and quality attributes,TS-32 Keyboard and accessibility,NFR-04 FR-PAT-01,Medium,Positive,Checklist,Intake Coordinator,Check that errors can be found without seeing the colour.,New patient form open.,Empty form.,"1. Save the empty form.
+2. Check where the focus is.
+3. Check label, error text and their connection to the field.","1. A summary says how many fields need attention.
+2. Focus is on the first field with an error.
+3. Each field is marked as invalid and its error text is connected to it.",
+UX-07,Data survives reload and server restart,Usability and quality attributes,TS-30 Persistence and reset,NFR-05,High,Positive,Error guessing,Intake Coordinator,Check real persistence.,Logged in.,New patient and new referral.,"1. Create both and reload.
+2. Stop and start the server.
+3. Open both records.","1. Both are shown.
+2. The server starts.
+3. Both are unchanged.",
+UX-08,Save while the server cannot be reached,Usability and quality attributes,TS-33 Failures and lost work,NFR-06,High,Negative,Error guessing,Intake Coordinator,"Check the message, kept values and the second attempt.",New patient form filled in.,"Valid patient. Network connection switched off, then on.","1. Switch the connection off and save.
+2. Switch it on and save again.
+3. Search for the patient.","1. A message says that nothing was saved. The values are still in the form.
+2. The patient is saved.
+3. Exactly one record exists.",
+UX-09,Pressing Save twice creates one record,Usability and quality attributes,TS-33 Failures and lost work,NFR-06,High,Negative,Error guessing,Intake Coordinator,Check double submit on a slow connection.,New referral form filled in. Server answers are delayed by one second.,Valid referral for WF-10017.,"1. Click Save twice quickly and press Enter in the form.
+2. Count the referrals.","1. The button shows that work is in progress.
+2. Exactly one referral was added.",
+UX-10,Warning about unsaved changes,Usability and quality attributes,TS-33 Failures and lost work,NFR-07,Medium,Positive,Decision table,Intake Coordinator,Check changed and unchanged forms.,New patient form open.,"Last name ""Unsaved"".","1. Leave the unchanged form through the menu.
+2. Open the form again, type a name and leave through the menu.
+3. Choose ""Stay on this page"", then leave and discard.
+4. Fill in and save a form.","1. No question.
+2. A dialog asks for confirmation.
+3. The value is still there. After discarding, the other screen opens.
+4. No question after saving.",
+UX-11,"Loading, error and empty states",Usability and quality attributes,TS-33 Failures and lost work,NFR-06,Low,Negative,Error guessing,Intake Coordinator,Check that no screen stays blank.,Logged in.,Delayed answer; server error; no data.,"1. Open the patient list with a delayed answer.
+2. Open it while the server returns an error, then choose Try again.
+3. Open the schedule for a week without appointments.","1. A loading state is shown.
+2. A message with Try again is shown, and the list appears after it.
+3. Each day says that there are no appointments.",
+UX-12,Main workflow with a screen reader,Usability and quality attributes,TS-32 Keyboard and accessibility,NFR-03 NFR-04,Medium,Positive,Use case,Intake Coordinator,Check what a scan cannot check: the spoken order and meaning.,NVDA on Windows or VoiceOver on macOS.,"Create, validate and save one referral.","1. Move through the dashboard by headings and landmarks.
+2. Complete the referral form, including one error.
+3. Open and close a dialog.","1. Headings, landmarks and links make sense when heard.
+2. Labels, hints and errors are announced.
+3. Opening, content and closing of the dialog are announced.",
+UX-13,Escape closes only the upper of two dialogs,Usability and quality attributes,TS-32 Keyboard and accessibility,NFR-03,Low,Positive,Error guessing,Intake Coordinator,Check dialogs that open on top of another dialog.,Schedule open.,Appointment of Alaric Wynterset.,"1. Open the appointment and choose Cancel booking.
+2. Press Escape once.
+3. Press Escape again.","1. The second dialog opens with the cursor in the reason field.
+2. Only the second dialog closes.
+3. The first dialog closes and focus is on the appointment.","New, from defect WF-009"
+UX-14,Long names on a phone,Usability and quality attributes,TS-31 Responsive layout,NFR-01 FR-PAT-09,Low,Boundary,Boundary value analysis,Intake Coordinator,Check the longest allowed name at the smallest supported width.,A patient with a last name of 60 letters exists.,Width 390 pixels.,"1. Open the patient record, the patient list and a new referral for this patient.
+2. Compare page width and window width.","1. The full name is readable.
+2. No page scrolls sideways.","New, from defect WF-012"
+UX-15,Timeout while a colleague changes the same record,Usability and quality attributes,TS-33 Failures and lost work,FR-AUT-04 FR-PAT-08,Medium,Negative,Error guessing (concurrency),Two Intake Coordinators,Check two problems that come together.,Shortened idle limit. User A has the edit form of WF-10001 open.,"User A types the address ""7 Kept Road"". User B changes the phone.","1. User A types and waits for the timeout. User B saves.
+2. User A saves and logs in again in the dialog.
+3. User A saves again.","1. The change of user B is saved.
+2. The typed address is still in the form.
+3. The save is refused, the message names user B, and the typed address is still there.","New, from defect WF-021"
+UX-16,Log out with unsaved work or without a connection,Usability and quality attributes,TS-33 Failures and lost work,NFR-07 FR-AUT-03,Medium,Negative,Error guessing,Intake Coordinator,Check the ways out of a form that are not links.,New patient form with a typed last name.,"Last name ""Unsaved"".","1. Choose Log out, then ""Stay logged in"".
+2. Choose Log out and discard. Log in as Billing User.
+3. As Intake Coordinator on an unchanged screen, switch the connection off and choose Log out.
+4. Let the session time out in a changed form, save, and press Escape in the login dialog once, then again.","1. The question appears and the typed name is still there.
+2. The login page appears. The Billing User starts on the dashboard.
+3. A message says that the user is still logged in.
+4. After the first Escape a warning appears and the form stays. After the second the login page appears.","New, from defects WF-023 and WF-026"
+UX-17,Work past midnight,Usability and quality attributes,TS-33 Failures and lost work,FR-REF-02,Medium,Boundary,Boundary value analysis,Intake Coordinator,Check that a page that stays open knows the new date.,Separate test server whose clock starts at 23:59:50 Eastern Time on 14 December 2026.,New referral for WF-10017.,"1. Log in and open the referral list before midnight.
+2. After midnight, open New referral and read the received date.
+3. Save the referral.","1. The list is shown.
+2. The proposed date is 15 December 2026.
+3. Accepted with this date.","New, from defect WF-024"
+CMP-01,Main workflow in Google Chrome,Browser compatibility,TS-34 Browser coverage,NFR-02,High,Positive,Configuration coverage,"Intake Coordinator, Admissions Manager",Check the main workflow in this browser.,Demonstration data reset.,"Installed Google Chrome, Windows 11.","1. Log in, create a referral with a new patient, and check validation once.
+2. Approve it, book it and open the schedule.
+3. Export the list and open the printable report.","1. Works without a script error.
+2. Works and shows the same dates and times as in Chromium.
+3. The file downloads and has the expected rows.",
+CMP-02,Main workflow in Microsoft Edge,Browser compatibility,TS-34 Browser coverage,NFR-02,Medium,Positive,Configuration coverage,"Intake Coordinator, Admissions Manager",Check the main workflow in this browser.,Demonstration data reset.,"Installed Microsoft Edge, Windows 11.","1. Log in, create a referral with a new patient, and check validation once.
+2. Approve it, book it and open the schedule.
+3. Export the list and open the printable report.","1. Works without a script error.
+2. Works and shows the same dates and times as in Chromium.
+3. The file downloads and has the expected rows.",
+CMP-03,Main workflow in Firefox,Browser compatibility,TS-34 Browser coverage,NFR-02,Medium,Positive,Configuration coverage,"Intake Coordinator, Admissions Manager",Check the main workflow in this browser.,Demonstration data reset.,"Firefox build supplied with Playwright, Windows 11.","1. Log in, create a referral with a new patient, and check validation once.
+2. Approve it, book it and open the schedule.
+3. Export the list and open the printable report.","1. Works without a script error.
+2. Works and shows the same dates and times as in Chromium.
+3. The file downloads and has the expected rows.",
+CMP-04,Main workflow in the WebKit engine,Browser compatibility,TS-34 Browser coverage,NFR-02,Medium,Positive,Configuration coverage,"Intake Coordinator, Admissions Manager",Check the main workflow in this browser.,Demonstration data reset.,"WebKit build supplied with Playwright, Windows 11. This is not Safari.","1. Log in, create a referral with a new patient, and check validation once.
+2. Approve it, book it and open the schedule.
+3. Export the list and open the printable report.","1. Works without a script error.
+2. Works and shows the same dates and times as in Chromium.
+3. The file downloads and has the expected rows.",
+CMP-05,Main workflow in Safari on macOS and iPhone,Browser compatibility,TS-34 Browser coverage,NFR-02 NFR-01,Medium,Positive,Configuration coverage,"Intake Coordinator, Admissions Manager",Check the main workflow in this browser.,Demonstration data reset.,"Real Safari on macOS and on an iPhone, including date fields and the touch keyboard.","1. Log in, create a referral with a new patient, and check validation once.
+2. Approve it, book it and open the schedule.
+3. Export the list and open the printable report.","1. Works without a script error.
+2. Works and shows the same dates and times as in Chromium.
+3. The file downloads and has the expected rows.",
+SMK-01,Build smoke check,"Smoke, end-to-end and regression",TS-35 Smoke checks,FR-AUT-06,Critical,Positive,Checklist,All six roles,Decide within a minute whether a build is worth testing.,New build started with reset data.,All menu items of all roles.,"1. Log in as each role.
+2. Open every menu item.
+3. Watch for script errors and failed requests.","1. All logins succeed.
+2. Every screen shows its title and content.
+3. There are none.",
+SMK-02,Controlled faults are absent from the normal build,"Smoke, end-to-end and regression",TS-35 Smoke checks,NFR-08,Critical,Negative,Checklist,No login,Make sure that a demonstration of the normal application never contains a deliberate defect.,Normal start command.,Start with environment settings that try to switch faults on.,"1. Start the normal application and read the build information.
+2. Start it with settings that name the faults.
+3. Start the separate faulty build with its normal command and open every screen of the Billing User.","1. No faulty banner and no active fault.
+2. Still no active fault.
+3. It runs on port 4311 instead of 4310, and the banner is shown on every screen.",
+E2E-01,Full life of a referral with a rejection on the way,"Smoke, end-to-end and regression",TS-36 End-to-end workflows,FR-ADM-06 FR-ADM-07 FR-ADM-08 FR-INS-05 FR-SCH-01,High,Positive,Use case (end to end),"Intake Coordinator, Admissions Manager, Billing User",Check all hand-offs between roles in one record.,Demonstration data reset.,"New patient Orla Endtoend, policy ORL1234567, appointment later today.","1. Intake creates the referral and a policy.
+2. Manager rejects, Intake corrects and resubmits, Manager approves.
+3. Intake books for today. Manager tries to admit.
+4. Billing verifies the policy. Manager admits and discharges.
+5. Read the history.","1. Both are saved.
+2. Status goes Pending approval, Rejected, Pending approval, Approved.
+3. Admission is refused, because the policy is not verified.
+4. Status goes Admitted, Discharged.
+5. All steps are listed in order with the correct users.",
+E2E-02,Work moves from one role's task list to the next,"Smoke, end-to-end and regression",TS-36 End-to-end workflows,FR-DSH-01 FR-INS-05 FR-DSH-05,Medium,Positive,Use case (integration),"Intake Coordinator, Billing User, Admissions Manager",Check that dashboards of all roles follow the same records.,Demonstration data reset.,New policy for WF-10019; REF-1027.,"1. Note the task counts of all three roles.
+2. Intake adds a policy. Compare the Billing task.
+3. Manager approves REF-1027. Compare the Intake task and the manager's own task.","1. Counts are noted.
+2. The Billing count is one higher.
+3. The Intake booking count is one higher and the manager's count one lower.",
+REG-01,Main path with the view of every other role,"Smoke, end-to-end and regression",TS-36 End-to-end workflows,FR-REF-08 FR-SCH-01 FR-ADM-02,High,Positive,Use case,All roles with referral access,Check what each role sees at each step.,Demonstration data reset.,REF-1027.,"1. Approve and book the referral, each step as the role that owns it.
+2. After each step, open the referral as every role with referral access.","1. Each step succeeds.
+2. All five roles show the same status. Appointment details are shown to all except the Billing User.","Original, kept"
+REG-02,"Permission set after any change to roles, menus, exports or reports","Smoke, end-to-end and regression",TS-37 Regression after access changes,FR-AUT-06 FR-AUT-07 FR-REP-03 FR-CON-03,Critical,Negative,Decision table,All six roles,Run the access checks as one group.,"A build that changes roles, menus, exports or reports.","Set: RB-01, RB-03, RB-04, RB-06, RB-07, RB-09, REP-03, CON-01.",1. Run the eight cases on the new build.,1. All pass.,"Original, kept. RB-07, RB-09 and REP-03 added to the set."
+REG-03,"Clinical notes in the export, by role","Smoke, end-to-end and regression",TS-37 Regression after access changes,FR-REP-03 FR-REF-07,High,Positive and negative,Decision table,"Billing User, Clinician",Check that notes are missing for one role and still present for the roles that need them.,Starting data.,Marker NOTE-MARKER-7731.,"1. Export the referral list as Billing User.
+2. Export it as Clinician and as Admissions Manager.","1. No note column and no marker.
+2. Both exports still contain the note.","Original, kept. Title changed, because the normal build never contained the fault CTL-01 (draft DEMO-BUG-001). The case is the quick check of this area after any change to exports."
+REG-04,Reports saved before a permission change follow the new rule,"Smoke, end-to-end and regression",TS-37 Regression after access changes,FR-REP-08 FR-REP-03,Medium,Negative,State transition,Admissions Manager who becomes Billing User,Check that a saved report does not keep old permissions.,Tobias Wexcombe saved a referral report as Admissions Manager.,New role: Billing User.,"1. Change the role as administrator.
+2. Open the saved report and export it.","1. The role is changed.
+2. Neither the reason for referral nor clinical notes are included, on screen or in the export.","Original, revised. The scheduled report is replaced by a saved report and a role change."
+UAT-01,Intake Coordinator records a phone referral during the call,User acceptance,TS-38 User acceptance,FR-REF-01 FR-PAT-04,High,Positive,Acceptance scenario,Business user (Intake Coordinator),Find out whether the form fits a real conversation.,Business user with a scripted caller.,Fictional caller script with one missing detail.,"1. Record the referral while the caller speaks.
+2. Handle the missing detail.
+3. Rate wording, order and speed.","1. The referral is complete at the end of the call.
+2. The user knows what to do without help.
+3. The user accepts the workflow or names changes.",
+UAT-02,Admissions Manager clears the morning queue,User acceptance,TS-38 User acceptance,FR-ADM-01 FR-ADM-03,High,Positive,Acceptance scenario,Business user (Admissions Manager),Find out whether the referral page has enough information for a decision.,"Business user, starting data.",Seven pending referrals.,"1. Decide the queue.
+2. Explain each decision from the screen alone.","1. All decisions are made without another source.
+2. Reasons are understandable for Intake.",
+UAT-03,Billing User verifies policies without clinical information,User acceptance,TS-38 User acceptance,FR-INS-07 FR-REF-07,Medium,Positive,Acceptance scenario,Business user (Billing User),Find out whether the role can work with the information it gets.,"Business user, starting data.",Pending policies.,"1. Verify the pending policies with a fictional payer list.
+2. Name any information that is missing.","1. The work can be completed.
+2. Missing information is recorded as a question, not solved by wider access.",
