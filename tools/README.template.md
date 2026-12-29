@@ -100,6 +100,6 @@ The genuine defects are in earlier builds. The scripts repeated each of them thr
 
 ## About
 
-**Ali Raza**, Senior QA and AI QA Engineer. More than 9 years in QA, Top Rated Plus on Upwork with over 21,000 hours.
+**Ali Raza**, Senior QA and AI QA Engineer. More than 9 years in QA, Top Rated Plus on Upwork with over 22,000 hours.
 
 You may read and run this project to evaluate my work. No licence for other use is granted.
