@@ -9,12 +9,12 @@ stateDiagram-v2
     direction LR
     [*] --> Pending: create
     Pending: Pending approval
-    Pending --> Approved: approve (not own referral)
+    Pending --> Approved: approve (not by its author)
     Pending --> Rejected: reject, with reason
     Rejected --> Pending: resubmit, with note
     Approved --> Scheduled: first booking
     Scheduled --> Approved: last booking cancelled
-    Scheduled --> Admitted: date reached and cover verified
+    Scheduled --> Admitted: date reached and cover valid
     Admitted --> Discharged: discharge, with outcome
     Pending --> Withdrawn: withdraw, with reason
     Rejected --> Withdrawn
@@ -56,7 +56,7 @@ flowchart LR
 |---|---|---|---|---|---|
 | Status is "Scheduled" | Yes | Yes | Yes | Yes | No |
 | Facility date has reached the appointment date | Yes | Yes | Yes | No | any |
-| A policy is "Verified" | Yes | No | No | any | any |
+| A policy is "Verified" and valid today | Yes | No | No | any | any |
 | Funding is self-pay | any | Yes | No | any | any |
 | **Admission** | **Allowed** | **Allowed** | Refused | Refused | Refused |
 

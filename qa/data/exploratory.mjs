@@ -11,7 +11,7 @@ export const SESSIONS = [
     charter: 'Explore decisions on referrals that somebody else edits at the same moment, to find approvals that do not match what was read.',
     areas: ['Approvals', 'Referral details', 'Two parallel sessions'],
     observations: ['Programme and facility were changed after the manager had opened the page. The approval was accepted without a message.', 'No requirement covered this situation. FR-ADM-10 was added.', 'A second decision by another manager is refused and names the first manager.'],
-    defects: ['WF-008'], questions: ['OQ-05: what if only one manager is on shift?'], risks: 'A note or document added in the meantime does not count as a change of the referral.' },
+    defects: ['WF-008'], questions: ['OQ-05: what if only one manager is on shift?'], risks: 'Clinical notes added in the meantime were noted as a risk in this session. The review later rated this as a defect (WF-022), and it was corrected.' },
   { id: 'CH-03', title: 'Billing work on records that change', role: 'Billing User', build: '0.9.1 and 0.9.2', method: METHOD,
     charter: 'Explore the insurance worklist while policies and access rights change, to find wrong updates and access that lasts too long.',
     areas: ['Insurance worklist', 'Patient record', 'Two tabs', 'Restriction during work'],

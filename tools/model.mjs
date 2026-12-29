@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as R from '../qa/data/requirements.mjs';
 import { TEST_CASES, SCENARIOS, REGRESSION_SETS } from '../qa/data/test-cases.mjs';
-import { DEFECTS, FINDINGS_NOT_DEFECTS } from '../qa/data/defects.mjs';
+import { DEFECTS as REGISTER } from '../qa/data/defects.mjs';
 import { SESSIONS } from '../qa/data/exploratory.mjs';
 import { RUNS } from '../qa/data/runs.mjs';
 
@@ -18,11 +18,16 @@ for (const k of known) if (!RUNS.some((r) => r.id === k)) throw new Error(`Run $
 
 /** What was observed, plus the difference if there was one. */
 export const actualText = (r) => [...r.actual, ...(r.stopped ? [`Execution stopped here. ${r.stopped}`] : [])].join('\n');
-export const methodOf = (c, r) => (!r ? 'Not executed' : c.id === 'REG-02' ? 'Result of member cases' : 'Automated browser execution');
-export const evidenceFor = (caseId, runId) => EVIDENCE.filter((e) => e.case === caseId && (!runId || e.run === runId));
 const FINAL = RUNS.at(-1).id;
 export const finalRun = runs.at(-1);
-
+/** The scripts record the method since run R5. Earlier records get the method of the same case in the final run. */
+export const methodOf = (c, r) => (!r ? 'Not executed' : c.id === 'REG-02' ? 'Result of member cases' : r.status === 'Blocked' ? 'Not executed' : r.method ?? finalRun.records.find((x) => x.id === c.id)?.method ?? 'Automated browser execution');
+/** Which defect made which record fail. WF-001 stopped many cases, so its records are found by the dialog that was on screen. */
+const first = runs[0]; const faultRun = runs.find((r) => r.phase.startsWith('Controlled'));
+const stoppedBy = (text) => first.records.filter((r) => r.stopped.includes(text)).map((r) => r.id);
+const FAILED = { 'WF-001': [...stoppedBy('Leave without saving'), 'REG-02'], 'WF-002': ['AUT-08'], 'WF-003': stoppedBy('Nothing was saved'), 'WF-004': ['SCH-16'], 'WF-005': ['UX-03'], 'WF-006': ['UX-02'] };
+export const DEFECTS = REGISTER.map((d) => ({ ...d, failedIn: d.kind === 'Controlled' ? [{ run: faultRun.id, cases: [d.cases[0]] }] : FAILED[d.id] ? [{ run: first.id, cases: FAILED[d.id] }] : [] }));
+export const evidenceFor = (caseId, runId) => EVIDENCE.filter((e) => e.case === caseId && (!runId || e.run === runId));
 let n = 0;
 export const executions = runs.flatMap((run) => run.records.map((r) => {
   const c = TEST_CASES.find((x) => x.id === r.id);
@@ -31,7 +36,7 @@ export const executions = runs.flatMap((run) => run.records.map((r) => {
 }));
 export const cases = TEST_CASES.map((c) => {
   const last = executions.filter((e) => e.case === c.id && e.run === FINAL).at(-1);
-  const defects = DEFECTS.filter((d) => d.failedIn.some((f) => f.cases.includes(c.id)));
+  const defects = DEFECTS.filter((d) => d.cases.includes(c.id));
   const retested = defects.length ? (last?.status === 'Passed' ? 'Passed' : last?.status ?? 'Not executed') : 'Not needed';
   return { ...c, scenarioName: SCENARIOS[c.scenario], last, status: last?.status ?? 'Not executed', defects: defects.map((d) => d.id), retest: retested, evidence: evidenceFor(c.id).map((e) => e.id) };
 });
@@ -41,10 +46,12 @@ export const stats = (() => {
   s.executed = s.passed + s.failed; s.passRate = s.passed / s.executed; s.executionRate = s.executed / s.total;
   s.requirements = R.REQUIREMENTS.length;
   s.covered = R.REQUIREMENTS.filter((r) => cases.some((c) => c.reqs.includes(r.id))).length;
-  s.verified = R.REQUIREMENTS.filter((r) => { const m = cases.filter((c) => c.reqs.includes(r.id)); return m.some((c) => c.status === 'Passed') && !m.some((c) => c.status === 'Failed'); }).length;
+  const state = (r) => { const m = cases.filter((c) => c.reqs.includes(r.id)); return m.some((c) => c.status === 'Failed') ? 'Failed' : m.every((c) => c.status === 'Passed') ? 'Verified' : m.some((c) => c.status === 'Passed') ? 'Partly verified' : 'Not executed'; };
+  s.requirementStates = Object.fromEntries(['Verified', 'Partly verified', 'Not executed', 'Failed'].map((k) => [k, R.REQUIREMENTS.filter((r) => state(r) === k).length]));
+  s.verified = s.requirementStates.Verified;
   s.natural = DEFECTS.filter((d) => d.kind === 'Natural'); s.controlled = DEFECTS.filter((d) => d.kind === 'Controlled');
   s.open = DEFECTS.filter((d) => !d.status.startsWith('Closed')).length;
   s.executions = executions.length;
   return s;
 })();
-export { R, TEST_CASES, SCENARIOS, REGRESSION_SETS, DEFECTS, FINDINGS_NOT_DEFECTS, SESSIONS, RUNS };
+export { R, TEST_CASES, SCENARIOS, REGRESSION_SETS, SESSIONS, RUNS };

@@ -216,9 +216,4 @@ export const CONTROLLED = [
   D({ id: 'CTL-10', fault: 'CF-10', title: 'A saved report still shows a patient after the consent was withdrawn', module: 'Consent restriction', reqs: ['FR-CON-06', 'FR-REP-08'], cases: ['CON-02'], severity: 'Critical', priority: 'P1', why: 'Protected information stays visible after the patient withdrew the permission.', preconditions: 'Tabitha Winterbourne is restricted with an active consent for Billing. The Billing User saved a report that includes REF-1026.', data: 'WF-10009, REF-1026.',
     steps: ['As Intake Coordinator, withdraw the consent.', 'As Billing User, open the patient record.', 'Open the saved report.'], expected: 'The record is not available and REF-1026 is not in the report.', actual: 'The record is not available, but the saved report and its export still list REF-1026.', impact: 'The withdrawal looks complete, but is not.', rootCause: 'Saved reports used an older version of the visibility rule that ignored withdrawals.', fix: 'Saved reports use the same visibility rule as every other list.', regression: ['CON-01', 'CON-04', 'CON-08', 'REP-07'] }),
 ];
-const FAILED = {};
-export const DEFECTS = [...NATURAL.map((d) => ({ kind: 'Natural', status: 'Closed, fix verified', failedIn: [], ...d })), ...CONTROLLED.map((d) => ({ kind: 'Controlled', status: 'Closed, absent from the normal build', build: 'Faulty build', foundBy: `Test case ${d.cases[0]} on the faulty build`, fixedIn: 'Normal build', failedIn: [], ...d }))];
-void FAILED;
-
-// Things that were looked at and are not defects.
-export const FINDINGS_NOT_DEFECTS = [];
+export const DEFECTS = [...NATURAL.map((d) => ({ kind: 'Natural', status: 'Closed, fix verified', ...d })), ...CONTROLLED.map((d) => ({ kind: 'Controlled', status: 'Closed, absent from the normal build', build: 'Faulty build', foundBy: `Test case ${d.cases[0]} on the faulty build`, fixedIn: 'Normal build', ...d }))];

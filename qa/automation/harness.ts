@@ -63,7 +63,17 @@ export const usage = { screens: 0, requests: 0 };
 export type Answer = { status: number; body: any; text: string };
 export class Person {
   page: Page; ctx: BrowserContext; url: string; who: Who;
-  constructor(page: Page, ctx: BrowserContext, url: string, who: Who) { this.page = page; this.ctx = ctx; this.url = url; this.who = who; }
+  constructor(page: Page, ctx: BrowserContext, url: string, who: Who) {
+    this.page = page; this.ctx = ctx; this.url = url; this.who = who;
+    // A short pause is not enough on a busy computer. Every pause also waits until all answers of the server have arrived.
+    let open = 0;
+    page.on('request', (r) => { if (r.url().includes('/api/')) open++; });
+    const ended = (r: { url: () => string }) => { if (r.url().includes('/api/')) open--; };
+    page.on('requestfinished', ended);
+    page.on('requestfailed', ended);
+    const pause = page.waitForTimeout.bind(page);
+    page.waitForTimeout = async (ms: number) => { await pause(ms); for (let i = 0; i < 100 && open > 0; i++) await pause(50); await pause(30); };
+  }
   /** Sends a request directly, without the screen, with the session of this person. */
   async send(method: string, path: string, data?: unknown): Promise<Answer> {
     usage.requests++;

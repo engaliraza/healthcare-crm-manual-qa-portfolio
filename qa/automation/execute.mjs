@@ -41,4 +41,4 @@ if (missing.length) { console.log(`NO RECORD: ${missing.join(', ')}`); outputs.f
 const n = (x) => records.filter((r) => r.status === x).length;
 console.log(`${run}: ${records.length} records, ${n('Passed')} passed, ${n('Failed')} failed, ${n('Blocked')} blocked, ${Math.round((Date.now() - started) / 1000)} s`);
 for (const r of records.filter((x) => x.status !== 'Passed')) console.log(`${r.id}: ${[...r.differences, r.stopped].filter(Boolean).join(' || ').replace(/\s+/g, ' ').slice(0, Number(opt('width') ?? 260))}`);
-rmSync(resolve(root, '.qa-tmp/db'), { recursive: true, force: true });
+try { rmSync(resolve(root, '.qa-tmp/db'), { recursive: true, force: true }); } catch { /* a server may still be closing its file */ }
