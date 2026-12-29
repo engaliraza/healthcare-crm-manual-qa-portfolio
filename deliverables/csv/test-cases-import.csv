@@ -582,7 +582,7 @@ REP-09,Insurance report for permitted roles,Reporting and exports,"TS-27 Reports
 3. As Intake Coordinator, look for the report and request it directly.","1. The counts agree.
 2. The rows equal the total on screen.
 3. Not offered and refused.",
-REP-10,Dates can be typed in report and audit filters,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-01 NFR-03 FR-AUD-04,High,Positive,Error guessing,"Admissions Manager, System Administrator","Check key by key input, which differs from setting a value at once.",Reports and Audit log are available.,"12 December 2026, which reads the same with day or month first.","1. Open the referral report, move to ""Received from"" and type the date key by key.
+REP-10,Dates can be typed in report and audit filters,Reporting and exports,"TS-27 Reports, exports and print",FR-REP-01 NFR-03 FR-AUD-04,High,Positive,Error guessing,"Admissions Manager, System Administrator","Check key by key input, which differs from setting a value at once.",Reports and Audit log are available.,"12 December 2026, which reads the same with day or month first. In a browser without a calendar field: 2026-12-12.","1. Open the referral report, move to ""Received from"" and type the date key by key.
 2. Read the field and the filter line of the report.
 3. Do the same in the audit log.
 4. Delete the date in the report with the keyboard.","1. No key press clears the field and no error appears while typing.

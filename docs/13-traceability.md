@@ -73,7 +73,7 @@ Every requirement has at least one test case. The workbook shows the same links 
 | FR-CON-05 | Consent expiry | CON-04 | Verified |  |
 | FR-CON-06 | Consent withdrawal | CON-02, CON-09 | Verified | WF-016, CTL-10 |
 | FR-CON-07 | Ended consents stay ended | CON-06 | Verified |  |
-| FR-REP-01 | Referral status report | INS-03, REP-01, REP-10 | Verified | WF-013, CTL-07 |
+| FR-REP-01 | Referral status report | INS-03, REP-01, REP-10 | Verified | WF-013, WF-030, CTL-07 |
 | FR-REP-02 | Totals agree | INS-03, REP-02 | Verified |  |
 | FR-REP-03 | Exports follow the role | RB-03, REP-03, REG-02, REG-03, REG-04 | Verified | CTL-01 |
 | FR-REP-04 | Exports follow the filter | REP-02 | Verified |  |
@@ -91,7 +91,7 @@ Every requirement has at least one test case. The workbook shows the same links 
 | FR-USR-02 | Activate and deactivate | AUT-09, USR-01 | Verified |  |
 | FR-USR-03 | Repeatable demonstration data | USR-02 | Verified |  |
 | NFR-01 | Responsive layout | UX-01, UX-02, UX-14, CMP-05 | Partly verified | WF-006, WF-012 |
-| NFR-02 | Browser support | CMP-01, CMP-02, CMP-03, CMP-04, CMP-05 | Partly verified |  |
+| NFR-02 | Browser support | CMP-01, CMP-02, CMP-03, CMP-04, CMP-05 | Partly verified | WF-030 |
 | NFR-03 | Keyboard operation | REP-10, UX-03, UX-04, UX-12, UX-13 | Partly verified | WF-005, WF-009, WF-013 |
 | NFR-04 | Accessible labels and contrast | UX-05, UX-06, UX-12 | Partly verified | WF-003 |
 | NFR-05 | Data persistence | INT-05, UX-07 | Verified |  |

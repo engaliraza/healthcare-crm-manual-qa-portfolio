@@ -6,7 +6,7 @@ Plain tables with one header row, UTF-8 without BOM, line breaks inside quoted c
 |---|---|
 | [test-cases-import.csv](test-cases-import.csv) | 156 test cases, one row each, without results |
 | [test-execution.csv](test-execution.csv) | 755 execution records of all runs |
-| [defects.csv](defects.csv) | 39 defects |
+| [defects.csv](defects.csv) | 40 defects |
 | [requirements.csv](requirements.csv) | 92 requirements with their cases |
 | [draft-test-cases-import.csv](draft-test-cases-import.csv) | The 29 cases of the first draft, without the line of free text above the header |
 

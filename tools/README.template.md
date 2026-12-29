@@ -33,12 +33,12 @@ A Records Viewer may see that an appointment was cancelled, but not why, because
 | {{cases}} | {{executed}} ({{execrate}}) | {{passed}} | {{failed}} | {{blocked}} | {{notexecuted}} |
 
 - **{{requirements}} requirements**, each linked to at least one test case, {{verified}} of them fully verified ([traceability](docs/13-traceability.md)).
-- **{{natural}} genuine defects.** Nobody planned them: {{byfirst}} found by the first execution, {{byexplore}} by exploratory testing, {{byreview}} by a separate AI review of the code, each reproduced before it was accepted. All are corrected and retested.
+- **{{natural}} genuine defects.** Nobody planned them: {{byfirst}} found by the first execution, {{byexplore}} by exploratory testing, {{byreview}} by a separate AI review of the code, {{byengine}} while the suite was prepared for WebKit. Each was reproduced before it was accepted. All are corrected and retested.
 - **{{controlled}} controlled defects.** They were built into a separate faulty build on purpose, to test the test suite. It detected all of them.
 - **{{runs}} runs, {{executions}} recorded executions.** The first run on the untouched build: {{firstpassed}} passed, {{firstfailed}} failed. Two more runs were replaced and are not counted; one of them had six failures that came from the scripts ([history](docs/11-results-and-regression.md#execution-history)).
-- **Recommendation: ready for user acceptance testing, not ready for release.** Still needed: three acceptance cases, a check in Firefox and Safari, a screen reader check, and decisions on [six open questions](docs/02-requirements.md#open-questions).
+- **Recommendation: ready for user acceptance testing, not ready for release.** Still needed: three acceptance cases, a check in {{browsersleft}}, a screen reader check, and decisions on [six open questions](docs/02-requirements.md#open-questions).
 
-Two lessons are worth more than the pass rate. On build 0.9.1 no scripted case failed, yet AI-assisted exploratory sessions still found seven defects. On the candidate 1.0.0 nearly everything passed, yet a code review still found {{byreview}}.
+The history is worth more than the pass rate. On build 0.9.1 no scripted case failed, yet AI-assisted exploratory sessions still found seven defects. On the candidate 1.0.0 nearly everything passed, yet a code review still found {{byreview}}. And on 1.0.1, where everything had passed, another browser engine showed one more.
 
 ## Who did what
 
@@ -92,7 +92,7 @@ The genuine defects are in earlier builds. The scripts repeated each of them thr
 
 - **Fictional.** Names, identifiers, providers and payers are invented. The requirements are invented as well and say nothing about healthcare law, privacy regulation or clinical practice.
 - **AI assistance.** An AI assistant built the application, scripts and documents and carried out the recorded executions and reviews. The method "Human manual execution" exists in the workbook but no result has it.
-- **Not executed:** three acceptance cases, the screen reader case and Safari. **Blocked:** Firefox, whose local test build does not start.
+- **Not executed:** three acceptance cases, the screen reader case and Safari on Apple devices (CMP-05).{{blockedtext}}
 - **Demonstration time.** The clock of the application starts at Monday 14 December 2026, 09:00 Eastern Time. "Today" in the test cases means that date.
 - **Language.** Application and documents use British English.
 - **One origin.** Requirements, application and tests come from the same project. Independent requirements would find other gaps.

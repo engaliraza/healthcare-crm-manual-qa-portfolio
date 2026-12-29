@@ -185,6 +185,12 @@ export const NATURAL = [
     expected: 'Status "Pending" and no name.', actual: 'Status "Pending" next to "checked by Osric Penhallow", who never saw the new identifier.',
     impact: 'It looks as if the correction had been checked.',
     rootCause: 'Only the status was set back.', fix: 'Name and time are cleared together with the status.', fixedIn: '1.0.1', regression: ["INS-02","INS-04"] }),
+  D({ id: 'WF-030', engine: 'webkit', title: 'Report shows an error while a date is typed in a browser without a calendar field', module: 'Reporting and exports', reqs: ["FR-REP-01","NFR-02"], cases: ["REP-10"], foundBy: 'Preparation of REP-10 for the WebKit engine in GitHub Actions', build: '1.0.1', severity: 'Low', priority: 'P4',
+    why: 'The error disappears as soon as the date is complete. Current Chrome, Edge, Firefox and Safari have a calendar field, so few users can see it.',
+    preconditions: 'Referral status report open in the WebKit test build, which shows date fields as plain text boxes.', data: '2026-12-12.', steps: ["Move to \"Received from\".","Type the date key by key and watch the page."],
+    expected: 'No message while typing. The report is filtered when the date is complete.', actual: 'The report disappears after the first key and "Enter a real calendar date." is shown until the date is complete.',
+    impact: 'It looks as if the entry were wrong.',
+    rootCause: 'The filter compared the text with "1900-01-01" to recognise a complete date. "2" is greater than that, so unfinished dates were passed on. Browsers with a calendar field report only complete dates, so it did not show there.', fix: 'Only a text in the form year-month-day is passed on.', fixedIn: '1.0.2', regression: ["REP-01","REP-08","AUD-03","INS-03"] }),
 ];
 
 const steps = { login: (r) => `Log in to the faulty build as ${r}.` };

@@ -14,7 +14,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Confirmation: Patient WF-10029 created.. Dialog: none. Address: /patients/WF-10029",
    "shots": [
@@ -41,7 +41,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Heading: Dashboard. Address: /",
    "shots": [
@@ -68,7 +68,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Referrals in the system: 33 (32 before). Message on screen: none",
    "shots": [
@@ -95,7 +95,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Hint: Already booked in this room on this date: 23:30–00:30 (starts the evening before).",
    "shots": [
@@ -122,7 +122,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Element with focus: Change patient",
    "shots": [
@@ -149,7 +149,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Page is 0 pixels wider than the window",
    "shots": [
@@ -176,7 +176,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Dialog: This patient may already exist. Patients named Thistlewood: 1",
    "shots": [
@@ -203,7 +203,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Page showed Residential Programme. Approval refused: Imogen Fairweather changed this referral after you opened it. Close this dialog, read the current details and then decide.",
    "shots": [
@@ -230,7 +230,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Open dialogs before and after one Escape: 2, 1",
    "shots": [
@@ -257,7 +257,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Shown time: Sun 14 Mar 2027, 01:30 EST–03:00 EDT",
    "shots": [
@@ -284,7 +284,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Appointment section: Appointments Tue 22 Dec 2026, 09:00–10:00 MST Admission Suite M1, Mesa Cancelled",
    "shots": [
@@ -311,7 +311,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Page is 0 pixels wider than the window",
    "shots": [
@@ -338,7 +338,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Value of the field: 2026-12-12. Filters: From: 12 Dec 2026",
    "shots": [
@@ -365,7 +365,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Status: Pending approval. Decision in the details: none",
    "shots": [
@@ -392,7 +392,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Referrals offered: 15 of 15. Chosen: Winterbourne, Tabitha · REF-1026 · Residential Programme",
    "shots": [
@@ -419,7 +419,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Second consent: refused, There is already an active consent for Billing User until 2027-03-31. Withdraw it first.. Page of the Billing User after the withdrawal: Record not available",
    "shots": [
@@ -446,7 +446,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Insurance status on the page: none. In the data: no",
    "shots": [
@@ -473,7 +473,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Change funding is offered and the referral is self-pay now",
    "shots": [
@@ -500,7 +500,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Status: Admitted. Controls for the booking of 18 December: Cancel booking",
    "shots": [
@@ -527,7 +527,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Policy valid from 1 June 2027. Result: No verified insurance policy that is valid today. Ask Billing to verify a policy, or change the funding to self-pay.",
    "shots": [
@@ -554,7 +554,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Address in the form after login: 7 Kept Road",
    "shots": [
@@ -581,7 +581,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Approval: A note or a booking was added or changed after you opened it. Close this dialog, read the current details and then decide.",
    "shots": [
@@ -608,7 +608,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Dialog: Log out without saving?. Heading: New patient",
    "shots": [
@@ -635,7 +635,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Proposed date after midnight: 2026-12-15",
    "shots": [
@@ -662,7 +662,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Approve offered to the editor: no. Status: Pending approval",
    "shots": [
@@ -689,7 +689,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Screen after Log out: Referrals. After reconnecting and reloading: Referrals",
    "shots": [
@@ -716,7 +716,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Dialog after Export CSV: Your session has ended",
    "shots": [
@@ -743,7 +743,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Answer: 422 Choose a payer.. Policies: 1",
    "shots": [
@@ -770,7 +770,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Shown: Insurance Copperleaf Mutual Member identifier CLM778299 · 1 Jul 2025 to open Pending",
    "shots": [
@@ -783,9 +783,36 @@
   "date": "2026-12-29"
  },
  {
+  "id": "WF-030",
+  "before": {
+   "build": "1.0.1",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Messages while typing: Enter a real calendar date.. Afterwards: Filters: From: 12 Dec 2026",
+   "shots": [
+    {
+     "file": "WF-030-before-1.png",
+     "caption": "The report while the date is being typed"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.2",
+   "reproduced": false,
+   "observed": "Messages while typing: none. Afterwards: Filters: From: 12 Dec 2026",
+   "shots": [
+    {
+     "file": "WF-030-after-1.png",
+     "caption": "The report while the date is being typed"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
   "id": "CTL-01",
   "before": {
-   "build": "1.0.1 faulty (CF-01)",
+   "build": "1.0.2 faulty (CF-01)",
    "attempts": 3,
    "reproduced": 3,
    "observed": "Columns: referral, patient, patient_number, source, referring_provider, programme, facility, priority, received_date, status, assigned_clinician, clinical_notes. Marker in the file: yes",
@@ -801,7 +828,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Columns: referral, patient, patient_number, source, referring_provider, programme, facility, priority, received_date, status, assigned_clinician. Marker in the file: no",
    "shots": [
@@ -820,7 +847,7 @@
  {
   "id": "CTL-02",
   "before": {
-   "build": "1.0.1 faulty (CF-02)",
+   "build": "1.0.2 faulty (CF-02)",
    "attempts": 3,
    "reproduced": 3,
    "observed": "Policies: \"CLM778201\" Verified, \"CLM778201 \" Pending",
@@ -832,7 +859,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Policies: \"CLM778201\" Verified",
    "shots": [
@@ -847,7 +874,7 @@
  {
   "id": "CTL-03",
   "before": {
-   "build": "1.0.1 faulty (CF-03)",
+   "build": "1.0.2 faulty (CF-03)",
    "attempts": 3,
    "reproduced": 3,
    "observed": "Fri 18 Dec 11:00–13:00 EST Nightjar, Thaddeus Admission Suite B 11:30–12:00 EST Merriweather, Calliope Admission Suite B",
@@ -859,7 +886,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Admission Suite B is already booked from 11:00 to 13:00 EST on Fri 18 Dec 2026 (REF-1017).",
    "shots": [
@@ -874,7 +901,7 @@
  {
   "id": "CTL-04",
   "before": {
-   "build": "1.0.1 faulty (CF-04)",
+   "build": "1.0.2 faulty (CF-04)",
    "attempts": 3,
    "reproduced": 3,
    "observed": "Report row: 17 Dec 2026 23:30 00:30 EST Riverside Admission Suite A REF-1014 Quillfeather, Ines WF-10003 Booked",
@@ -886,7 +913,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Report row: 16 Dec 2026 23:30 00:30 EST Riverside Admission Suite A REF-1014 Quillfeather, Ines WF-10003 Booked",
    "shots": [
@@ -901,7 +928,7 @@
  {
   "id": "CTL-05",
   "before": {
-   "build": "1.0.1 faulty (CF-05)",
+   "build": "1.0.2 faulty (CF-05)",
    "attempts": 3,
    "reproduced": 3,
    "observed": "Saved. Contact phone Not recorded",
@@ -913,7 +940,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Refused: Contact phone is required.",
    "shots": [
@@ -928,7 +955,7 @@
  {
   "id": "CTL-06",
   "before": {
-   "build": "1.0.1 faulty (CF-06)",
+   "build": "1.0.2 faulty (CF-06)",
    "attempts": 3,
    "reproduced": 3,
    "observed": "Figure: 10. List: 7",
@@ -940,7 +967,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Figure: 7. List: 7",
    "shots": [
@@ -955,7 +982,7 @@
  {
   "id": "CTL-07",
   "before": {
-   "build": "1.0.1 faulty (CF-07)",
+   "build": "1.0.2 faulty (CF-07)",
    "attempts": 3,
    "reproduced": 3,
    "observed": "Listed: REF-1020, REF-1021, REF-1022, REF-1023. 4 Total",
@@ -967,7 +994,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Listed: REF-1020, REF-1021, REF-1022, REF-1023, REF-1024. 5 Total",
    "shots": [
@@ -982,7 +1009,7 @@
  {
   "id": "CTL-08",
   "before": {
-   "build": "1.0.1 faulty (CF-08)",
+   "build": "1.0.2 faulty (CF-08)",
    "attempts": 3,
    "reproduced": 3,
    "observed": "Account role: Billing User. Role in the open session: Admissions Manager. Status of REF-1027: Approved",
@@ -994,7 +1021,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Account role: Billing User. Role in the open session: Billing User. Status of REF-1027: Pending approval",
    "shots": [
@@ -1009,7 +1036,7 @@
  {
   "id": "CTL-09",
   "before": {
-   "build": "1.0.1 faulty (CF-09)",
+   "build": "1.0.2 faulty (CF-09)",
    "attempts": 3,
    "reproduced": 3,
    "observed": "Offered: Edit details, Withdraw, Approve, Resubmit. Direct approval: 200",
@@ -1021,7 +1048,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Offered: Edit details, Withdraw, Resubmit. Direct approval: 409",
    "shots": [
@@ -1036,7 +1063,7 @@
  {
   "id": "CTL-10",
   "before": {
-   "build": "1.0.1 faulty (CF-10)",
+   "build": "1.0.2 faulty (CF-10)",
    "attempts": 3,
    "reproduced": 3,
    "observed": "Patient record: Record not available. REF-1026 in the saved report: yes",
@@ -1048,7 +1075,7 @@
    ]
   },
   "after": {
-   "build": "1.0.1",
+   "build": "1.0.2",
    "reproduced": false,
    "observed": "Patient record: Record not available. REF-1026 in the saved report: no",
    "shots": [

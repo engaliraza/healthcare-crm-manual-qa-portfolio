@@ -1,6 +1,6 @@
 // Replays every defect of the register: three times on the build in which it was found and once on the corrected build.
 // Writes qa/results/reproduction.json and the before-and-after pictures. Run: node qa/automation/reproduce.ts [ids]
-import { chromium, type Browser, type BrowserContext, type Locator, type Page } from '@playwright/test';
+import { chromium, webkit, type Browser, type BrowserContext, type Locator, type Page } from '@playwright/test';
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -44,6 +44,7 @@ const REPRO: Record<string, (t: T) => Promise<Seen>> = {
   'WF-026': async (t) => { const a = await t.as('intake', '/referrals'); await a.ctx.setOffline(true); await a.button('Log out').click(); await wait(a, 700); const h = await a.h1(); await t.shot(a.page, h === 'Log in' ? 'The login page appears although the session was not ended' : 'The user is told that the log out failed', h === 'Log in' ? [] : a.page.locator('.toast div')); await a.ctx.setOffline(false); await a.page.reload(); await wait(a, 900); return { seen: h === 'Log in', text: `Screen after Log out: ${h}. After reconnecting and reloading: ${await a.h1()}` }; },
   'WF-027': async (t) => { const a = await t.as('intake', '/reports?type=referrals'); await wait(a, 3700); await a.link(/Export CSV/).click(); await wait(a, 1000); const d = await dialogTitle(a); await t.shot(a.page, d === 'none' ? 'After the timeout nothing visible happens' : 'The login dialog appears', d === 'none' ? a.link(/Export CSV/) : a.dialog()); return { seen: d === 'none', text: `Dialog after Export CSV: ${d}` }; },
   'WF-028': async (t) => { const i = await t.as('intake'); const r = await i.send('POST', '/patients/WF-10002/policies', { payer: 'Copperleaf Mutual ', member_id: 'CLM778201', holder: 'Bram Thistlewood', start_date: '2026-01-01' }); await i.open('/patients/WF-10002'); const s = i.page.getByRole('region', { name: 'Insurance' }); await s.scrollIntoViewIfNeeded(); await t.shot(i.page, r.status === 201 ? 'Two policies with the same identifier after a direct request' : 'The direct request was refused, one policy exists', s); return { seen: r.status === 201, text: `Answer: ${r.status} ${r.body.fields?.payer ?? ''}. Policies: ${(await i.send('GET', '/patients/WF-10002')).body.policies.length}` }; },
+  'WF-030': async (t) => { const m = await t.as('manager', '/reports?type=referrals'); const f = m.page.getByLabel('Received from'); await f.focus(); const errors = new Set<string>(); for (const [n, k] of [...'2026-12-12'].entries()) { await m.page.keyboard.press(k); await wait(m, 250); for (const x of await m.page.getByRole('alert').allInnerTexts()) errors.add(x); if (n === 6) await t.shot(m.page, 'The report while the date is being typed', f); } await wait(m, 500); return { seen: errors.size > 0, text: `Messages while typing: ${[...errors].join(', ') || 'none'}. Afterwards: ${flat(await m.page.locator('.report-filters').innerText())}` }; },
   'WF-029': async (t) => { const i = await t.as('intake'); const p = (await i.send('GET', '/patients/WF-10002')).body.policies[0]; await i.send('PUT', `/policies/${p.id}`, { ...p, member_id: 'CLM778299' }); await i.open('/patients/WF-10002'); const s = i.page.getByRole('region', { name: 'Insurance' }); await s.scrollIntoViewIfNeeded(); const x = flat(await s.innerText()); await t.shot(i.page, 'Policy after the correction of the member identifier', s); return { seen: x.includes('checked by'), text: `Shown: ${x.replace(' Correct Add policy', '')}` }; },
 
   'CTL-01': async (t) => { const b = await t.as('billing', '/referrals/REF-1014'); await t.shot(b.page, 'REF-1014 as Billing User: the screen shows no clinical notes', []); const x = await b.export('/referrals/export.csv'); const has = x.raw.includes('NOTE-MARKER-7731'); if (t.last) { mkdirSync(EXPORTS, { recursive: true }); writeFileSync(resolve(EXPORTS, `CTL-01-${t.phase}-referrals.csv`), x.raw); } const rows = x.rows.filter((r) => ['REF-1012', 'REF-1013', 'REF-1014', 'REF-1015', 'REF-1016'].includes(r.referral)); const esc = (s = '') => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`); const cols = ['referral', 'patient', 'programme', 'status', 'assigned_clinician', ...(x.header.includes('clinical_notes') ? ['clinical_notes'] : [])]; const v = await b.ctx.newPage(); await v.setContent(`<body style="font:14px 'Segoe UI',sans-serif;margin:24px;color:#17252f"><h1 style="font-size:19px;margin:0 0 4px">referrals.csv, exported by the Billing User</h1><p style="margin:0 0 14px;color:#51626e">Five of ${x.rows.length} rows and ${cols.length} of ${x.header.length} columns, read from the exported file. ${x.header.includes('clinical_notes') ? 'The file contains the column clinical_notes.' : 'The file has no column for clinical notes.'}</p><table style="border-collapse:collapse;width:100%">${[cols, ...rows.map((r) => cols.map((c) => r[c]))].map((r, i) => `<tr>${r.map((c, k) => `<${i ? 'td' : 'th'} style="border:1px solid #b9c5cd;padding:7px 10px;text-align:left;${i ? '' : 'background:#eef2f4;'}${cols[k] === 'clinical_notes' ? 'background:#fbe7e4;' : ''}">${esc(c).replace('NOTE-MARKER-7731', '<mark style="background:#ffd84d;font-weight:700">NOTE-MARKER-7731</mark>')}</${i ? 'td' : 'th'}>`).join('')}</tr>`).join('')}</table></body>`); await v.setViewportSize({ width: 1180, height: 200 }); await v.setViewportSize({ width: 1180, height: await v.evaluate(() => Math.ceil(document.querySelector('table')!.getBoundingClientRect().bottom) + 22) }); await t.shot(v, has ? 'Excerpt of the exported file, laid out by the script: it contains the clinical notes' : 'Excerpt of the exported file, laid out by the script: no clinical notes column'); return { seen: has, text: `Columns: ${x.header.join(', ')}. Marker in the file: ${has ? 'yes' : 'no'}` }; },
@@ -64,7 +65,7 @@ function build(tag: string) {
   if (!existsSync(resolve(dir, 'dist/index.html'))) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); execSync(`git archive ${tag} | tar -x -C "${dir.replaceAll('\\', '/').replace(/^([A-Z]):/, (_, d) => `/${d.toLowerCase()}`)}"`, { cwd: ROOT, shell: process.env.SHELL_PATH ?? 'bash' }); execSync(`node "${resolve(ROOT, 'node_modules/vite/bin/vite.js')}" build --logLevel error`, { cwd: dir }); }
   return dir;
 }
-const TAG: Record<string, string> = { '1.0.0': 'v1.0.0-candidate', '0.9.0': 'v0.9.0-initial', '0.9.1': 'v0.9.1', '0.9.2': 'v0.9.2' };
+const TAG: Record<string, string> = { '1.0.1': 'v1.0.1', '1.0.0': 'v1.0.0-candidate', '0.9.0': 'v0.9.0-initial', '0.9.1': 'v0.9.1', '0.9.2': 'v0.9.2' };
 const wanted = process.argv.slice(2).filter((a) => /^(WF|CTL)-/.test(a));
 const list = DEFECTS.filter((d) => !wanted.length || wanted.includes(d.id));
 mkdirSync(OUT, { recursive: true });
@@ -80,7 +81,9 @@ async function once(browser: Browser, server: Server, id: string, phase: 'before
   const shot: T['shot'] = async (page, caption, mark = []) => { if (!last) return; for (const m of [mark].flat()) if (await m.count()) await m.first().evaluate((e) => { (e as HTMLElement).style.outline = '3px solid #d0342c'; (e as HTMLElement).style.outlineOffset = '3px'; }); const file = `${id}-${phase}-${shots.length + 1}.png`; await page.screenshot({ path: resolve(OUT, file), animations: 'disabled' }); shots.push({ file, caption }); };
   try { const r = await REPRO[id]({ as, shot, phase, last, url: server.url }); return { ...r, shots }; } finally { for (const c of contexts) await c.close(); }
 }
-const host = await chromium.launchServer(); const browser = await chromium.connect(host.wsEndpoint());
+const host = await chromium.launchServer(); const main = await chromium.connect(host.wsEndpoint());
+// Defects of another engine are reproduced there.
+const kit = list.some((d) => d.engine === 'webkit') ? await webkit.launchServer() : null; const inWebkit = kit ? await webkit.connect(kit.wsEndpoint()) : main;
 const env = { SESSION_IDLE_SECONDS: '1800' }; 
 const queue = [...list]; const now = JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8')).version as string;
 for (const v of new Set(list.map((d) => TAG[d.build]).filter(Boolean))) build(v);
@@ -88,7 +91,7 @@ async function worker() {
   for (let d = queue.shift(); d; d = queue.shift()) {
     const idle: Record<string, string> = ['WF-002', 'WF-021', 'WF-027'].includes(d.id) ? { SESSION_IDLE_SECONDS: '3' } : d.id === 'WF-024' ? { DEMO_ANCHOR: '2026-12-15T04:59:50.000Z' } : env;
     const before = await startServer(d.kind === 'Genuine' ? { root: build(TAG[d.build]), env: idle } : { faults: [d.fault], env: idle });
-    const seen: Seen[] = []; let b: { file: string; caption: string }[] = [];
+    const browser = d.engine === 'webkit' ? inWebkit : main; const seen: Seen[] = []; let b: { file: string; caption: string }[] = [];
     for (let n = 1; n <= 3; n++) { const r = await attempt(browser, before, d.id, 'before', n === 3); seen.push(r); b = r.shots; }
     await before.stop();
     const after = await startServer({ env: idle }); const a = await attempt(browser, after, d.id, 'after', true); await after.stop();
@@ -99,5 +102,5 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: Number(process.env.WORKERS ?? 3) }, worker));
-await Promise.race([host.kill(), new Promise((r) => setTimeout(r, 3000))]);
+await Promise.race([Promise.all([host.kill(), kit?.kill()]), new Promise((r) => setTimeout(r, 3000))]);
 process.exit(0);

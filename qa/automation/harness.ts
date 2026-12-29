@@ -48,7 +48,7 @@ export async function startServer(options: { root?: string; env?: Record<string,
     if (i > 100) throw new Error(`Server did not start: ${text}`);
     await new Promise((r) => setTimeout(r, 100));
   }
-  const stop = () => new Promise<void>((done) => { if (child.exitCode !== null) return done(); child.once('exit', () => done()); child.kill(); });
+  const stop = () => new Promise<void>((done) => { if (child.exitCode !== null || child.signalCode !== null) return done(); child.once('exit', () => done()); child.kill(); });
   return { url, child, stop, output: () => text };
 }
 
@@ -205,8 +205,10 @@ export function tc(id: string, body: Body, options: { timeout?: number } = {}) {
         method: usage.screens && usage.requests ? 'Automated browser execution with server requests' : usage.screens ? 'Automated browser execution' : 'Automated server requests',
         actual: rec.actual, differences: rec.failures, stopped, evidence: rec.shots, startedAt: started.toISOString(), durationMs: Date.now() - started.getTime(),
       }, null, 1));
-      for (const c of contexts) await c.close().catch(() => {});
-      for (const s of extra) await s.stop();
+      // The record is complete at this point. Closing a browser window must not take longer than five seconds.
+      const limit = (work: Promise<unknown>) => Promise.race([work.catch(() => {}), new Promise((r) => setTimeout(r, 5000))]);
+      for (const c of contexts) await limit(c.close());
+      for (const s of extra) await limit(s.stop());
     }
     if (stopped) throw new Error(`Stopped: ${stopped}`);
     if (rec.failures.length) throw new Error(rec.failures.join('\n'));

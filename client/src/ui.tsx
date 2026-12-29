@@ -192,7 +192,8 @@ export function DateFilter({ label, value, onChange }: { label: string; value: s
   return <label><span>{label}</span><input type="date" value={draft} onChange={(e) => {
     const v = e.target.value;
     setDraft(v);
-    if (v >= '1900-01-01') onChange(v);
+    // Without a calendar field the browser shows a plain text box and reports every key.
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v) && v >= '1900-01-01') onChange(v);
   }} onKeyUp={(e) => clearIfEmpty(e.currentTarget)} onBlur={(e) => { clearIfEmpty(e.currentTarget); if (e.currentTarget.validity.badInput) setDraft(value); }} /></label>;
 }
 
