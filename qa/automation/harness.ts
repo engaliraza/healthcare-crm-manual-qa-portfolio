@@ -61,18 +61,21 @@ export const NAME: Record<string, string> = { intake: 'Intake Coordinator', inta
 /** Counts how a case worked: screens opened and requests sent without a screen. */
 export const usage = { screens: 0, requests: 0 };
 export type Answer = { status: number; body: any; text: string };
+/** A short pause is not enough on a busy computer. After this call, every pause also waits until all answers of the server have arrived. */
+export function calm(page: Page) {
+  let open = 0;
+  const api = (r: { url: () => string }) => r.url().includes('/api/');
+  page.on('request', (r) => { if (api(r)) open++; });
+  page.on('requestfinished', (r) => { if (api(r)) open--; });
+  page.on('requestfailed', (r) => { if (api(r)) open--; });
+  const pause = page.waitForTimeout.bind(page);
+  page.waitForTimeout = async (ms: number) => { await pause(ms); for (let quiet = 0, n = 0; quiet < 3 && n < 200; n++) { quiet = open > 0 ? 0 : quiet + 1; await pause(40); } };
+}
 export class Person {
   page: Page; ctx: BrowserContext; url: string; who: Who;
   constructor(page: Page, ctx: BrowserContext, url: string, who: Who) {
     this.page = page; this.ctx = ctx; this.url = url; this.who = who;
-    // A short pause is not enough on a busy computer. Every pause also waits until all answers of the server have arrived.
-    let open = 0;
-    page.on('request', (r) => { if (r.url().includes('/api/')) open++; });
-    const ended = (r: { url: () => string }) => { if (r.url().includes('/api/')) open--; };
-    page.on('requestfinished', ended);
-    page.on('requestfailed', ended);
-    const pause = page.waitForTimeout.bind(page);
-    page.waitForTimeout = async (ms: number) => { await pause(ms); for (let i = 0; i < 100 && open > 0; i++) await pause(50); await pause(30); };
+    calm(page);
   }
   /** Sends a request directly, without the screen, with the session of this person. */
   async send(method: string, path: string, data?: unknown): Promise<Answer> {
@@ -83,7 +86,7 @@ export class Person {
     try { body = JSON.parse(text); } catch { /* CSV */ }
     return { status: res.status(), body, text };
   }
-  async open(path: string) { usage.screens++; await this.page.goto(this.url + path); await this.page.locator('.skeleton').first().waitFor({ state: 'detached' }).catch(() => {}); await this.page.locator('h1').first().waitFor(); }
+  async open(path: string) { usage.screens++; await this.page.goto(this.url + path); await this.page.locator('h1').first().waitFor(); await this.page.waitForTimeout(40); await this.page.locator('.skeleton').first().waitFor({ state: 'detached' }).catch(() => {}); await this.page.locator('h1').first().waitFor(); }
   h1 = async () => (await this.page.locator('h1').first().innerText()).trim();
   status = async () => (await this.page.locator('.status-line .badge').innerText()).trim();
   text = async () => await this.page.locator('#content').innerText();
@@ -180,7 +183,7 @@ export function tc(id: string, body: Body, options: { timeout?: number } = {}) {
     };
     const app: App = {
       url: sut.url, browser, launch: async (o) => { const s = await startServer(o); extra.push(s); return s; },
-      guest: async (s, o) => { const c = await make(o); const p = await c.newPage(); await p.goto((s ?? sut).url); usage.screens++; return p; },
+      guest: async (s, o) => { const c = await make(o); const p = await c.newPage(); calm(p); await p.goto((s ?? sut).url); usage.screens++; return p; },
       as: async (who, path, s) => { const c = await make(); const url = (s ?? sut).url; await signIn(c, url, who); const person = new Person(await c.newPage(), c, url, who); if (path) await person.open(path); return person; },
       reset: async () => { const c = await make(); await signIn(c, sut.url, 'admin'); await c.request.post(`${sut.url}/api/admin/reset`, { headers: { 'X-Wrenfield': '1' } }); },
     };
@@ -212,7 +215,7 @@ export const cleanDb = () => rmSync(resolve(TMP, 'db'), { recursive: true, force
 
 /** Waits for the page that should follow a save. If it does not come, the error says what is on the screen instead. */
 export async function landed(page: Page, address: RegExp) {
-  try { await page.waitForURL((u) => address.test(u.pathname), { timeout: 9_000 }); } catch {
+  try { await page.waitForURL((u) => address.test(u.pathname), { timeout: 9_000 }); await page.waitForTimeout(60); } catch {
     const dialog = (await page.getByRole('dialog').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ')).join(' ');
     const alert = (await page.getByRole('alert').allInnerTexts()).join(' ');
     const toast = (await page.locator('.toast').innerText().catch(() => '')).trim();
@@ -248,6 +251,7 @@ export const PATIENT_BODY = { first_name: 'Zelda', last_name: 'Testwell', dob: '
 export async function confirm(person: Person, name: string, reason?: string) {
   if (reason !== undefined) await person.dialog().locator('textarea, select').first().fill(reason);
   await person.dialog().getByRole('button', { name, exact: true }).click();
+  await person.page.waitForTimeout(80);
 }
 /** Opens a referral and performs one status action through the screen. */
 export async function act(person: Person, ref: string, action: string, reason?: string) {
@@ -255,6 +259,7 @@ export async function act(person: Person, ref: string, action: string, reason?: 
   await person.button(action).click();
   await confirm(person, action, reason);
   await person.dialog().waitFor({ state: 'detached' });
+  await person.page.waitForTimeout(80);
   await person.page.waitForFunction(() => !document.querySelector('.skeleton'));
 }
 export async function fillSlot(p: Page, v: { facility?: string; room?: string; date?: string; time?: string; duration?: string }) {

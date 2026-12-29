@@ -1,5 +1,5 @@
 # Opens the generated workbook in Microsoft Excel, adds three charts, calculates every formula and saves the result.
-param([string]$Base, [string]$Out, [string]$Layout, [string]$PdfDir)
+param([string]$Base, [string]$Out, [string]$Layout, [string]$HtmlFile)
 $ErrorActionPreference = 'Stop'
 $l = Get-Content -Raw -Encoding UTF8 $Layout | ConvertFrom-Json
 $xl = New-Object -ComObject Excel.Application
@@ -36,6 +36,6 @@ try {
   foreach ($s in $wb.Worksheets) { try { $e = $s.UsedRange.SpecialCells(-4123, 16); $errors += $e.Count; "ERROR cells in $($s.Name): $($e.Address())" } catch {} }
   $ws.Range('A1').Select() | Out-Null
   $wb.SaveAs($Out, 51)
-  if ($PdfDir) { foreach ($s in $wb.Worksheets) { $s.ExportAsFixedFormat(0, (Join-Path $PdfDir ("{0:00}-{1}.pdf" -f $s.Index, ($s.Name -replace ' ', '-')))) } }
+  if ($HtmlFile) { $wb.SaveAs($HtmlFile, 44) }   # for a visual check without a printer
   "formula errors: $errors"
 } finally { if ($wb) { $wb.Close($false) }; $xl.Quit(); [void][Runtime.InteropServices.Marshal]::ReleaseComObject($xl); [GC]::Collect() }

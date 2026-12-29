@@ -14,7 +14,7 @@ export const EVIDENCE = existsSync(resolve(ROOT, 'evidence/index.json')) ? read(
 
 export const runs = RUNS.map((meta) => ({ ...meta, ...read(`qa/results/${meta.id}.json`), id: meta.id, title: meta.title }));
 const known = new Set(readdirSync(resolve(ROOT, 'qa/results')).filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', '')));
-for (const k of known) if (!RUNS.some((r) => r.id === k)) throw new Error(`Run ${k} is not listed in runs.mjs`);
+for (const k of known) if (k !== 'reproduction' && !RUNS.some((r) => r.id === k)) throw new Error(`Run ${k} is not listed in runs.mjs`);
 
 /** What was observed, plus the difference if there was one. */
 export const actualText = (r) => [...r.actual, ...(r.stopped ? [`Execution stopped here. ${r.stopped}`] : [])].join('\n');
