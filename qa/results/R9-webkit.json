@@ -1,0 +1,3273 @@
+{
+ "run": "ci-webkit",
+ "title": "Same cases in the WebKit engine",
+ "date": "2026-12-29",
+ "environment": "GitHub Actions, Ubuntu 26.04, Node.js 24.24.0, server on the same machine, browser window 1280 x 860, browser time zone Asia/Karachi",
+ "commit": "cff7b3a61f189ccf861fd6436b171b24a489aff9",
+ "url": "https://github.com/engaliraza/healthcare-crm-manual-qa-portfolio/actions/runs/52437349460",
+ "records": [
+  {
+   "id": "AUT-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Intake Coordinator: heading, role, user: [Dashboard, Intake Coordinator, Imogen Fairweather]",
+    "Intake Coordinator: menu: [Dashboard, Patients, Referrals, Schedule, Insurance, Reports]",
+    "Admissions Manager: heading, role, user: [Dashboard, Admissions Manager, Marguerite Ashdown]",
+    "Admissions Manager: menu: [Dashboard, Patients, Referrals, Approvals, Schedule, Insurance, Reports]",
+    "Clinician: heading, role, user: [Dashboard, Clinician, Linnea Marsh]",
+    "Clinician: menu: [Dashboard, Patients, Referrals, Schedule]",
+    "Billing User: heading, role, user: [Dashboard, Billing User, Osric Penhallow]",
+    "Billing User: menu: [Dashboard, Patients, Referrals, Insurance, Reports]",
+    "Records Viewer: heading, role, user: [Dashboard, Records Viewer, Petra Vale]",
+    "Records Viewer: menu: [Dashboard, Patients, Referrals, Schedule, Reports]",
+    "System Administrator: heading, role, user: [Dashboard, System Administrator, Rowan Tilbury]",
+    "System Administrator: menu: [Dashboard, Users, Audit log]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "AUT-01-1.png",
+     "caption": "Dashboard after login as Intake Coordinator"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:44.976Z",
+   "durationMs": 16950
+  },
+  {
+   "id": "AUT-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Message for a wrong password: The username or password is not correct.",
+    "Message for an unknown username: The username or password is not correct.",
+    "Message for empty fields: Enter your username and password.",
+    "Request with this browser session: 401"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "AUT-02-1.png",
+     "caption": "Message after a wrong password"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:44.968Z",
+   "durationMs": 3948
+  },
+  {
+   "id": "AUT-03",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Attempts 1 to 4: The username or password is not correct.",
+    "Attempt 5: Too many failed attempts. Try again in a few minutes.",
+    "Correct password directly afterwards: Too many failed attempts. Try again in a few minutes.",
+    "Test server with a lock of 3 seconds, during the lock: Too many failed attempts. Try again in a few minutes.",
+    "After the lock: correct password accepted, dashboard shown"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "AUT-03-1.png",
+     "caption": "Account locked after five failures"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:48.942Z",
+   "durationMs": 10773
+  },
+  {
+   "id": "AUT-04",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Round 1, message after the fourth failure: The username or password is not correct.",
+    "Round 1: correct password accepted, dashboard shown",
+    "Round 2, message after the fourth failure: The username or password is not correct.",
+    "Round 2: correct password accepted, dashboard shown"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:00:59.899Z",
+   "durationMs": 4753
+  },
+  {
+   "id": "AUT-05",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Page after logout: Log in",
+    "Page after Back: Log in",
+    "Patient name visible after Back: false",
+    "Page at the direct address: Log in",
+    "Request with the old session: 401 session_ended"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:02.075Z",
+   "durationMs": 3654
+  },
+  {
+   "id": "AUT-06",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Dialog after saving: Your session has ended",
+    "Values in the form after login: [Session, Keeper, 1990-05-05, 202-555-0170]",
+    "Record after the second save: Session Keeper",
+    "Patients named Keeper: 1"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "AUT-06-1.png",
+     "caption": "Login dialog above the form after a timeout"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:04.666Z",
+   "durationMs": 6639
+  },
+  {
+   "id": "AUT-07",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Answers at 2-second intervals with a 3-second limit (8 seconds in total): [200, 200, 200, 200]",
+    "Screen after 8 seconds: Referrals"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:05.744Z",
+   "durationMs": 10360
+  },
+  {
+   "id": "AUT-08",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Screen after login as Billing User: Dashboard",
+    "Address: /",
+    "Dialogs still open: 0",
+    "Menu: [Dashboard, Patients, Referrals, Insurance, Reports]",
+    "Same role, other user: screen, user, dialogs: [Dashboard, Caspian Reedley, 0]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "AUT-08-1.png",
+     "caption": "Screen after a different user logged in"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:11.336Z",
+   "durationMs": 13461
+  },
+  {
+   "id": "AUT-09",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Login of the inactive account: The username or password is not correct.",
+    "Caspian Reedley: account state \"Inactive\"",
+    "Open session of Caspian after the next action: Your session has ended",
+    "Referral rows shown: 0",
+    "After activation the login succeeds"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:16.165Z",
+   "durationMs": 4146
+  },
+  {
+   "id": "DSH-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Intake Coordinator: figures, compared with their lists: [Pending approval 7, Approved, not booked 5, Scheduled 7, Admitted 5]",
+    "Admissions Manager: figures, compared with their lists: [Pending approval 7, Approved, not booked 5, Scheduled 7, Admitted 5]",
+    "Clinician: figures, compared with their lists: [Pending approval 7, Approved, not booked 5, Scheduled 7, Admitted 5]",
+    "Billing User: figures, compared with their lists: [Policies: pending 8, Policies: verified 11, Policies: not eligible 1, Policies: expired 2]",
+    "Records Viewer: figures, compared with their lists: [Pending approval 6, Approved, not booked 4, Scheduled 7, Admitted 3]",
+    "System Administrator: figures, compared with their lists: [Active users 8, Inactive users 1, Audit entries today 6]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "DSH-01-1.png",
+     "caption": "Dashboard of the Admissions Manager"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:57.568Z",
+   "durationMs": 14742
+  },
+  {
+   "id": "DSH-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Panel: O'Thornby, Maeve REF-1025 · Intensive Outpatient Urgent 7 days waiting / Winterbourne, Tabitha REF-1026 · Residential Programme 6 days waiting / Larkspur, Odette REF-1027 · Residential Programme 5 days waiting / Millbrook, Seraphina REF-1028 · Partial Day Programme 4 days waiting / Silverbrook, Evander REF-1029 · Outpatient Assessment 3 days waiting",
+    "First entry: [true, true]",
+    "Days waiting: 7, 6, 5, 4, 3"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:01.027Z",
+   "durationMs": 1085
+  },
+  {
+   "id": "DSH-03",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Panel: [Duskwell, Frost-Vale, Hazelgrove, Quillfeather, Wynterset, Nightjar]",
+    "Panel after the cancellation of REF-1016: [Duskwell, Frost-Vale, Hazelgrove, Quillfeather, Nightjar]",
+    "Booked on 21 December at 09:00 and 09:15: [201, 201]",
+    "Merriweather (09:00) and Marchwick (09:15) in the panel: [true, false]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:02.154Z",
+   "durationMs": 3333
+  },
+  {
+   "id": "DSH-04",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Sum of bars, stated total, list total: [32, 32, 32]",
+    "Change of Pending approval, Approved, total: [-1, 1, 0]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:05.541Z",
+   "durationMs": 2380
+  },
+  {
+   "id": "DSH-05",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Clinician: task count and list: [5, 5]",
+    "Referrals without a note: REF-1026, REF-1028, REF-1029, REF-1030, REF-1031",
+    "Clinician: tasks afterwards: Your tasks Nothing needs your action right now.",
+    "Manager: task count, list, own referral included: [6, 6, false]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:07.933Z",
+   "durationMs": 8457
+  },
+  {
+   "id": "PAT-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Form: New patient",
+    "Record: Aurelia ZZ-Test",
+    "Patient number: WF-10029",
+    "Details: [9 Apr 1991 (age 35), (202) 555-0171, aurelia@example.com, 5 Invented Lane, Sampletown]",
+    "Search result: 1"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "PAT-01-1.png",
+     "caption": "New patient record"
+    }
+   ],
+   "startedAt": "2026-12-29T03:02:39.082Z",
+   "durationMs": 3446
+  },
+  {
+   "id": "PAT-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Without first name: First name is required.",
+    "Without last name: Last name is required.",
+    "Without date of birth: Date of birth is required.",
+    "Without contact phone: Contact phone is required.",
+    "Fields marked on the empty form: [First name, Last name, Date of birth, Contact phone]",
+    "Direct request without phone: 422",
+    "Patients added: 0"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "PAT-02-1.png",
+     "caption": "Save without a contact phone"
+    },
+    {
+     "file": "PAT-02-2.png",
+     "caption": "Validation messages on the empty patient form"
+    }
+   ],
+   "startedAt": "2026-12-29T03:02:41.546Z",
+   "durationMs": 6247
+  },
+  {
+   "id": "PAT-03",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Saved name for O'Neill-Smith: Zelda O'Neill-Smith",
+    "Saved name for José: Zelda José",
+    "Saved name for St. Clair: Zelda St. Clair",
+    "Saved name for 60 letters: Zelda LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "Message for 61 letters: Last name can have at most 60 characters.",
+    "Message for Smith3: Last name can contain letters, spaces, hyphens, apostrophes and full stops only.",
+    "Message for Smith@: Last name can contain letters, spaces, hyphens, apostrophes and full stops only."
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:42.542Z",
+   "durationMs": 7646
+  },
+  {
+   "id": "PAT-04",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "\"2025550172\": (202) 555-0172",
+    "\"202-555-0172\": (202) 555-0172",
+    "\"(202) 555-0172\": (202) 555-0172",
+    "\"202.555.0172\": (202) 555-0172",
+    "\"+1 202 555 0172\": (202) 555-0172",
+    "\"202555017\": Enter a 10-digit phone number.",
+    "\"20255501721\": Enter a 10-digit phone number.",
+    "\"202-555-CALL\": Enter a 10-digit phone number.",
+    "Email \"name@\": Enter an email address such as name@example.com.",
+    "Email \"name example.com\": Enter an email address such as name@example.com.",
+    "Email \"name@example.com\": name@example.com"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:47.820Z",
+   "durationMs": 7006
+  },
+  {
+   "id": "PAT-05",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Empty phone: Contact phone is required.",
+    "Values: [(202) 555-0180, 99 New Street, Sampletown]",
+    "First history entry: 14 Dec 2026, 09:00 ET Edited WF-10001, by Imogen Fairweather Contact phone: 2025550101 → 2025550180 Address: 17 Invented Lane, Sampletown → 99 New Street, Sampletown",
+    "Names the user: true",
+    "Changed fields listed: 2",
+    "Shows old values: [true, true]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "PAT-05-1.png",
+     "caption": "History with old and new values"
+    }
+   ],
+   "startedAt": "2026-12-29T03:02:50.199Z",
+   "durationMs": 2183
+  },
+  {
+   "id": "PAT-06",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Warning: This patient may already exist",
+    "Without a reason: Reason needs at least 10 characters.",
+    "New record: WF-10029",
+    "History: 14 Dec 2026, 09:00 ET Created WF-10029, by Imogen Fairweather “Separate record confirmed: Different person, checked by address.”",
+    "Patients with this name: 2"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:52.392Z",
+   "durationMs": 1144
+  },
+  {
+   "id": "PAT-07",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "\"quill\": Quillfeather, Ines WF-10003 2 Nov 1992 (202) 555-0103 1 25 N",
+    "\"INES\": Quillfeather, Ines WF-10003 2 Nov 1992 (202) 555-0103 1 25 N",
+    "\"Ines Quillfeather\": Quillfeather, Ines WF-10003 2 Nov 1992 (202) 555-0103 1 25 N",
+    "\"  quillfeather  \": Quillfeather, Ines WF-10003 2 Nov 1992 (202) 555-0103 1 25 N",
+    "\"WF-10003\": Quillfeather, Ines WF-10003 2 Nov 1992 (202) 555-0103 1 25 N",
+    "\"555-0103\": Quillfeather, Ines WF-10003 2 Nov 1992 (202) 555-0103 1 25 N",
+    "\"zzzz\": No patient matches.",
+    "Total after clearing: 28"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "PAT-07-1.png",
+     "caption": "Empty state of the patient search"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:43.907Z",
+   "durationMs": 8341
+  },
+  {
+   "id": "PAT-08",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Restricted patients: 5",
+    "Restricted with an open referral: 5",
+    "Restricted without an open referral: 0",
+    "First row by date of birth, both directions: [Stillwater, Ambrose, Merriweather, Calliope]",
+    "First row by patient number: [Larkspur, Odette WF-10001, Harrowgate, Quentin WF-10028]",
+    "First row by name: [Applegarth, Rufus WF-10010, Wynterset, Alaric WF-10026]",
+    "First row by last update: [Harrowgate, Quentin WF-10028, Millbrook, Seraphina WF-10027]",
+    "Page: 28 patients, page 3 of 3",
+    "Rows after setting a filter on page 3: 5"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:00:43.903Z",
+   "durationMs": 11681
+  },
+  {
+   "id": "PAT-09",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "User A: (202) 555-0190",
+    "Message for user B: Imogen Fairweather changed this record while you were editing. Your changes were not saved. Load the current record (this replaces what you typed).",
+    "Address in the form of user B: 1 Lost Update Road",
+    "Phone in the form after loading: (202) 555-0190",
+    "Stored phone and address: [(202) 555-0190, 17 Invented Lane, Sampletown]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "PAT-09-1.png",
+     "caption": "Conflict message for the second user"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:52.264Z",
+   "durationMs": 3265
+  },
+  {
+   "id": "PAT-10",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Address on the record: <img src=x onerror=alert(1)> and <b>bold</b>",
+    "Text in the history: true",
+    "Message boxes, images, bold elements: [0, 0, 0]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "PAT-10-1.png",
+     "caption": "Markup shown as plain text"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:55.549Z",
+   "durationMs": 2035
+  },
+  {
+   "id": "PAT-11",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Warning: This patient may already exist",
+    "Link: /patients/WF-10002",
+    "Stored name: Larkspur",
+    "Only the address changed: [Odette Larkspur, 4 Changed Lane]",
+    "Saved with a reason: Bram Thistlewood",
+    "Latest history entry: 14 Dec 2026, 09:00 ET Edited WF-10001, by Imogen Fairweather First name: Odette → Bram Last name: Larkspur → Thistlewood Date of birth: 1984-03-11 → 1971-07-29 “Separate record confirmed: Different person, passport checked.”"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "PAT-11-1.png",
+     "caption": "Editing WF-10001 into the name and date of birth of WF-10002"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:55.616Z",
+   "durationMs": 5147
+  },
+  {
+   "id": "INT-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Sections of the form: [Patient, Referral]",
+    "Status: Pending approval",
+    "Created: 14 Dec 2026, 09:00 ET, Imogen Fairweather",
+    "Created on: 14 Dec 2026, 09:00 ET, Imogen Fairweather",
+    "Approve control for the Intake Coordinator: 0",
+    "REF-1033 in the approvals queue: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INT-01-1.png",
+     "caption": "New referral with a new patient, before saving"
+    },
+    {
+     "file": "INT-01-2.png",
+     "caption": "Saved referral, pending approval"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:57.601Z",
+   "durationMs": 3154
+  },
+  {
+   "id": "INT-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Without source type: Choose a source type.",
+    "Without referring provider: Choose the referring provider.",
+    "Without programme: Choose a programme.",
+    "Without facility: Choose a facility.",
+    "Without received date: Received date is required.",
+    "Without reason for referral: Reason for referral is required.",
+    "Without last name: Last name is required.",
+    "Without date of birth: Date of birth is required.",
+    "Without contact phone: Contact phone is required.",
+    "Direct request without a reason: 422 Reason for referral is required.",
+    "Referrals and patients named Testwell: [32, 0]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INT-02-1.png",
+     "caption": "Referral refused because of a missing phone number"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:00.778Z",
+   "durationMs": 11222
+  },
+  {
+   "id": "INT-03",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "2026-12-15: Date of birth cannot be in the future.",
+    "2025-02-29: Enter a real calendar date.",
+    "1906-12-13: Date of birth cannot be more than 120 years ago.",
+    "2026-12-14: saved, Age 0",
+    "2024-02-29: saved, Age 2",
+    "1906-12-14: saved, Age 120"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INT-03-1.png",
+     "caption": "Date of birth in the future"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:00.793Z",
+   "durationMs": 7690
+  },
+  {
+   "id": "INT-04",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Warning for \"BRAM\" \"thistlewood \": Thistlewood, Bram WF-10002 · born 29 Jul 1971 Use this patient",
+    "Link: /patients/WF-10002",
+    "Warning for \"Bram  \" \"Thistlewood\": Thistlewood, Bram WF-10002 · born 29 Jul 1971 Use this patient",
+    "Link: /patients/WF-10002",
+    "Patients named Thistlewood: 1"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INT-04-1.png",
+     "caption": "Duplicate patient warning"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:08.493Z",
+   "durationMs": 2221
+  },
+  {
+   "id": "INT-05",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Reason as saved: Référé par le médecin – says \"please hurry\" & asks for <quiet> room.\nSecond line.",
+    "After the new login: Source External provider: Provider Alpha (fictional) Programme Residential Programme Facility Riverside Received 14 Dec 2026 Priority Urgent Funding Insurance Insurance Verified Created 14 Dec 2026, 09:00 ET, Imogen Fairweather Assigned clinician Not assigned Assign",
+    "All values identical: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:10.724Z",
+   "durationMs": 3444
+  },
+  {
+   "id": "INT-06",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Chosen patient: Merriweather, Calliope WF-10017 · born 12 Sep 2003 Change patient",
+    "Patient of the referral: Merriweather, Calliope WF-10017",
+    "Number of patients: 28",
+    "Patient when started from the record: Merriweather, Calliope"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:12.011Z",
+   "durationMs": 3075
+  },
+  {
+   "id": "INT-07",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "External list: [Old Quarry Hospital, Social Work, Provider Alpha (fictional), Saltmarsh Community Clinic, Thistle Lane Counselling]",
+    "Provider after changing the source: (none)",
+    "Internal list: [Community Outreach Desk, Night Helpline, Outpatient Assessment Team]",
+    "Direct requests: wrong type, inactive provider, unknown source type: [422, 422, 422]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:14.183Z",
+   "durationMs": 1461
+  },
+  {
+   "id": "INT-08",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "2026-12-15: Received date cannot be in the future.",
+    "2025-12-13: Received date cannot be more than 365 days ago.",
+    "2026-12-14: accepted",
+    "2025-12-14: accepted"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:15.101Z",
+   "durationMs": 7488
+  },
+  {
+   "id": "INT-09",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "9 characters: Reason for referral needs at least 10 characters.",
+    "1,001 characters: Reason for referral can have at most 1,000 characters.",
+    "12 spaces: Reason for referral is required.",
+    "10 characters: accepted",
+    "1,000 characters: accepted"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:15.676Z",
+   "durationMs": 8661
+  },
+  {
+   "id": "INT-10",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Second referral, same programme: This patient already has an open referral for Residential Programme (REF-1027).",
+    "Other programme: saved as REF-1033",
+    "Edit to the same programme: This patient already has an open referral for Residential Programme (REF-1027).",
+    "Same programme after withdrawal: saved as REF-1034",
+    "Status: Pending approval",
+    "WF-10006: new referral saved as REF-1035",
+    "Resubmission of REF-1032: This patient already has an open referral for Residential Programme (REF-1035)."
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INT-10-1.png",
+     "caption": "Second open referral for the same programme is refused"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:22.601Z",
+   "durationMs": 7436
+  },
+  {
+   "id": "INT-11",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "History of REF-1027: 14 Dec 2026, 09:00 ET Edited REF-1027, by Imogen Fairweather Priority: routine → urgent",
+    "Edit details on the approved referral: 0",
+    "Edit address of the approved referral: Edit REF-1019\nReferral details are locked because the status is “Approved”.\nBack to the referral",
+    "Direct edit: 409 locked",
+    "Programme unchanged: Outpatient Assessment"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INT-11-1.png",
+     "caption": "Locked referral details"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:24.350Z",
+   "durationMs": 1969
+  },
+  {
+   "id": "INT-12",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "The duplicate warning appears",
+    "Chosen patient: Cobblestone, Rosalind",
+    "Referral fields: [Intensive Outpatient, Family doctor recommends a residential stay.]",
+    "Referral patient: Cobblestone, Rosalind WF-10019",
+    "Number of patients: 28"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:26.332Z",
+   "durationMs": 1841
+  },
+  {
+   "id": "INT-13",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "After assignment: Dr Anselm Birchall\nChange",
+    "After the change: Odile Crane, Nurse Practitioner\nChange",
+    "Latest history entry: 14 Dec 2026, 09:00 ET Clinician assigned REF-1027, by Imogen Fairweather Clinician: Dr Anselm Birchall → Odile Crane, Nurse Practitioner",
+    "Dr Fenwick Moss offered: false",
+    "Control on the admitted referral: 0",
+    "Direct request: 409 locked"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:28.184Z",
+   "durationMs": 2625
+  },
+  {
+   "id": "INT-14",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Entry: Letter from family doctor Referral letter · received 14 Dec 2026 · logged by Imogen Fairweather",
+    "Without type and title: Choose a document type. | Title is required.",
+    "Future date: Received date cannot be in the future.",
+    "Text above the register: This register records which documents arrived. Files are not uploaded in this release.",
+    "Entries added: 1"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:30.057Z",
+   "durationMs": 3092
+  },
+  {
+   "id": "INT-15",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Note of 9 characters: Clinical note needs at least 10 characters.",
+    "Saved note: NOTE-MARKER-9001 Prefers a morning call. Linnea Marsh, 14 Dec 2026, 09:00 ET",
+    "Admissions Manager: note shown, field to write: [true, 0]",
+    "Intake Coordinator: marker on page, in data: [false, false]",
+    "Billing User: marker on page, in data: [false, false]",
+    "Records Viewer: marker on page, in data: [false, false]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INT-15-1.png",
+     "caption": "Clinical note as Clinician"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:30.832Z",
+   "durationMs": 4674
+  },
+  {
+   "id": "INT-16",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "\"REF-1014\": [REF-1014]",
+    "\"quill\": [REF-1014]",
+    "\"WF-10003\": [REF-1014]",
+    "Referring providers with source Internal department: [Community Outreach Desk, Night Helpline, Outpatient Assessment Team]",
+    "Pending and urgent, by date: [REF-1025, REF-1031]",
+    "After reload: [REF-1025, REF-1031]",
+    "After Back: [REF-1025, REF-1031]",
+    "Filters after Back: [pending, urgent]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:33.160Z",
+   "durationMs": 6505
+  },
+  {
+   "id": "ADM-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "REF-1027 in the queue: true",
+    "Status: Approved",
+    "Decided: 14 Dec 2026, 09:00 ET, Marguerite Ashdown",
+    "Decided on: 14 Dec 2026, 09:00 ET, Marguerite Ashdown",
+    "REF-1027 in the queue after approval: false",
+    "Status for the Intake Coordinator: Approved"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-01-1.png",
+     "caption": "Approvals queue"
+    },
+    {
+     "file": "ADM-01-2.png",
+     "caption": "Approved referral with approver and time"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:35.599Z",
+   "durationMs": 2942
+  },
+  {
+   "id": "ADM-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Approve and Reject controls: [0, 0]",
+    "Approvals address: You do not have access",
+    "Direct approval request: 403: You do not have access to this action.",
+    "Status and approver: [Pending approval, null]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-02-1.png",
+     "caption": "REF-1027 as Intake Coordinator: no decision controls"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:38.554Z",
+   "durationMs": 2695
+  },
+  {
+   "id": "ADM-03",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Manager A: Approved",
+    "Manager B: This action is not possible while the status is \"Approved\". Marguerite Ashdown already decided it.",
+    "Status after reload: Approved",
+    "Decided: 14 Dec 2026, 09:00 ET, Marguerite Ashdown"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-03-1.png",
+     "caption": "Second decision is refused"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:39.683Z",
+   "durationMs": 3181
+  },
+  {
+   "id": "ADM-04",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Without a reason: Reason is required.",
+    "Status: Rejected",
+    "Shown to the Intake Coordinator: Rejected “The medication list is missing.”"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-04-1.png",
+     "caption": "Rejection without a reason is refused"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:42.885Z",
+   "durationMs": 3202
+  },
+  {
+   "id": "ADM-05",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Approve and Reject controls: [0, 0]",
+    "Explanation: You created or edited this referral, so another Admissions Manager must decide it.",
+    "Direct requests: [own_referral, own_referral]",
+    "Status: pending",
+    "Decision by Tobias Wexcombe: Approved",
+    "Tobias after editing REF-1027: Approve offered: 0",
+    "Tobias, direct approval: own_referral",
+    "Approval by Marguerite Ashdown: Approved"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-05-1.png",
+     "caption": "Own referral: decision not offered"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:46.099Z",
+   "durationMs": 4106
+  },
+  {
+   "id": "ADM-06",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Queue: [REF-1025, REF-1026, REF-1027, REF-1028, REF-1029, REF-1030, REF-1031]",
+    "Same referrals in the filtered list: [REF-1025, REF-1026, REF-1027, REF-1028, REF-1029, REF-1030, REF-1031]",
+    "Filter is turned on: true",
+    "Queue without own referrals: [REF-1025, REF-1026, REF-1027, REF-1028, REF-1030, REF-1031]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:47.257Z",
+   "durationMs": 2236
+  },
+  {
+   "id": "ADM-07",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Status after the correction: Rejected",
+    "Without a note: Note is required.",
+    "Note of 9 characters: Note needs at least 10 characters.",
+    "Note of 501 characters: Note can have at most 500 characters.",
+    "Status after resubmission: Pending approval",
+    "Decision still shown in the details: false",
+    "History contains rejection reason and note: [true, true]",
+    "In the queue: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-07-1.png",
+     "caption": "Resubmitted referral with preserved history"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:49.504Z",
+   "durationMs": 4687
+  },
+  {
+   "id": "ADM-08",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "9 characters: Reason needs at least 10 characters.",
+    "501 characters: Reason can have at most 500 characters.",
+    "10 characters: Rejected",
+    "500 characters: Rejected"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:50.220Z",
+   "durationMs": 5769
+  },
+  {
+   "id": "ADM-09",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "REF-1012, cover starts on 1 January 2027: refused: No verified insurance policy that is valid today. Ask Billing to verify a policy, or change the funding to self-pay.",
+    "Insurance on the referral: Verified, not valid today",
+    "REF-1012, cover ended yesterday: refused: No verified insurance policy that is valid today. Ask Billing to verify a policy, or change the funding to self-pay.",
+    "Insurance on the referral: Verified, not valid today",
+    "REF-1012, today and verified: Admitted",
+    "REF-1013, today, policy pending: refused: No verified insurance policy that is valid today. Ask Billing to verify a policy, or change the funding to self-pay.",
+    "REF-1014, later date: refused: The appointment is on Wed 16 Dec 2026. Admission is possible from that date.",
+    "Admit control on REF-1019: 0",
+    "Direct request for REF-1019: wrong_status",
+    "REF-1022, self-pay, booked today: Admitted"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-09-1.png",
+     "caption": "Admission refused without a verified policy"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:54.205Z",
+   "durationMs": 12436
+  },
+  {
+   "id": "ADM-10",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Without an outcome: Choose a discharge outcome.",
+    "Status: Discharged",
+    "History: 14 Dec 2026, 09:00 ET Discharged REF-1005, by Marguerite Ashdown Status: Admitted → Discharged “Completed programme”",
+    "Actions offered: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:56.013Z",
+   "durationMs": 1801
+  },
+  {
+   "id": "ADM-11",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Without a reason: Reason is required.",
+    "Status: Withdrawn",
+    "Wynterset in the week view: false",
+    "REF-1019 in the same slot: booked",
+    "REF-1020 (approved): Withdrawn",
+    "REF-1024 (rejected): Withdrawn"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:57.860Z",
+   "durationMs": 5027
+  },
+  {
+   "id": "ADM-12",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "REF-1027 (pending): actions offered: [approve, reject, withdraw]",
+    "REF-1027: status afterwards: pending",
+    "REF-1019 (approved): actions offered: [withdraw]",
+    "REF-1019: status afterwards: approved",
+    "REF-1012 (scheduled): actions offered: [admit, withdraw]",
+    "REF-1012: status afterwards: scheduled",
+    "REF-1005 (admitted): actions offered: [discharge]",
+    "REF-1005: status afterwards: admitted",
+    "REF-1001 (discharged): actions offered: []",
+    "REF-1001: status afterwards: discharged",
+    "REF-1024 (rejected): actions offered: [resubmit, withdraw]",
+    "REF-1024: status afterwards: rejected",
+    "REF-1003 (withdrawn): actions offered: []",
+    "REF-1003: status afterwards: withdrawn",
+    "Combinations refused: 33"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-12-1.png",
+     "caption": "Actions offered for a rejected referral"
+    }
+   ],
+   "startedAt": "2026-12-29T03:02:06.659Z",
+   "durationMs": 3654
+  },
+  {
+   "id": "ADM-13",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Programme and facility the manager sees: [Residential Programme, Riverside]",
+    "Intake Coordinator changed both",
+    "Approval from the outdated page: Imogen Fairweather changed this referral after you opened it. Close this dialog, read the current details and then decide.",
+    "Details after closing the dialog: [Outpatient Assessment, Mesa, Pending approval]",
+    "Approval after a new clinical note: A note or a booking was added or changed after you opened it. Close this dialog, read the current details and then decide.",
+    "The new note is shown after closing the dialog",
+    "Approval of the current details: Approved"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-13-1.png",
+     "caption": "Approval of a referral that changed in the meantime"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:41.268Z",
+   "durationMs": 5945
+  },
+  {
+   "id": "ADM-14",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Admission before the change: No verified insurance policy that is valid today. Ask Billing to verify a policy, or change the funding to self-pay.",
+    "Without a reason: Reason is required.",
+    "Funding: Self-pay\nChange funding",
+    "History: 14 Dec 2026, 09:00 ET Funding changed REF-1013, by Marguerite Ashdown Funding: Insurance → Self-pay “Patient pays privately until cover is confirmed.”",
+    "Admission after the change: Admitted",
+    "Control for the Intake Coordinator: 0",
+    "Direct requests: Intake Coordinator on REF-1019, manager on the pending REF-1027: [403, 409]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "ADM-14-1.png",
+     "caption": "Funding changed after approval"
+    }
+   ],
+   "startedAt": "2026-12-29T03:02:02.896Z",
+   "durationMs": 5097
+  },
+  {
+   "id": "SCH-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Referral chosen in the form: REF-1019",
+    "Message: Appointment booked.",
+    "Status: Scheduled",
+    "Referral: Appointments Mon 21 Dec 2026, 10:00–11:00 EST Admission Suite B, Riverside Booked Reschedule Cancel booking",
+    "Schedule, Monday 21 December: Mon 21 Dec 10:00–11:00 EST Merriweather, Calliope Admission Suite B",
+    "Patient record: Appointments Mon 21 Dec 2026, 10:00–11:00 EST Admission Suite B, Riverside · REF-1019 Booked"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-01-1.png",
+     "caption": "Booking form before saving"
+    },
+    {
+     "file": "SCH-01-2.png",
+     "caption": "Week view with the new appointment"
+    }
+   ],
+   "startedAt": "2026-12-29T03:02:08.031Z",
+   "durationMs": 2856
+  },
+  {
+   "id": "SCH-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Book appointment on the referral: 0",
+    "Booking form: Approval is required before booking. The status of REF-1027 is “Pending approval”.",
+    "Save button disabled: true",
+    "Direct request: 409 not_approved",
+    "Appointments of REF-1027: 0"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-02-1.png",
+     "caption": "Booking blocked before approval"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:42.517Z",
+   "durationMs": 2680
+  },
+  {
+   "id": "SCH-03",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "User A: booked",
+    "User B: Admission Suite A is already booked from 09:00 to 10:00 EST on Mon 21 Dec 2026 (REF-1019).",
+    "Ten requests at the same moment: accepted, refused: [1, 9]",
+    "Appointments at 09:00 in Suite A and 13:00 in Suite B: [1, 1]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-03-1.png",
+     "caption": "Conflict message for the second user"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:42.460Z",
+   "durationMs": 4477
+  },
+  {
+   "id": "SCH-04",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "New time: Fri 18 Dec 2026, 15:00–16:00 EST",
+    "REF-1019 in the old slot: booked",
+    "Appointment: Appointments Fri 18 Dec 2026, 15:00–16:00 EST Assessment Room 1, Riverside · “Transport not available.” Cancelled",
+    "History: 14 Dec 2026, 09:00 ET Returned to scheduling REF-1016, by Imogen Fairweather Status: Scheduled → Approved 14 Dec 2026, 09:00 ET Cancelled · Appointment REF-1016, by Imogen Fairweather Appointment: 2026-12-18 15:00 EST, Assessment Room 1, Riverside → Cancelled “Transport not available.” 14 Dec 2026, 09:00 ET Rescheduled · Appoint",
+    "History has old slot, new slot, reason and user: [true, true, true, true]",
+    "Wynterset in the week view: false"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-04-1.png",
+     "caption": "History of a rescheduled and cancelled appointment"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:45.230Z",
+   "durationMs": 6842
+  },
+  {
+   "id": "SCH-06",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "10:30 for 60 minutes: Admission Suite B is already booked from 11:00 to 13:00 EST on Fri 18 Dec 2026 (REF-1017).",
+    "11:00 for 120 minutes: Admission Suite B is already booked from 11:00 to 13:00 EST on Fri 18 Dec 2026 (REF-1017).",
+    "11:30 for 30 minutes: Admission Suite B is already booked from 11:00 to 13:00 EST on Fri 18 Dec 2026 (REF-1017).",
+    "12:45 for 30 minutes: Admission Suite B is already booked from 11:00 to 13:00 EST on Fri 18 Dec 2026 (REF-1017).",
+    "10:30 for 30 minutes: booked",
+    "13:00 for 30 minutes: booked"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-06-1.png",
+     "caption": "Booking at 11:30 in a room that is occupied from 11:00 to 13:00"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:46.983Z",
+   "durationMs": 8848
+  },
+  {
+   "id": "SCH-07",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "12:30 MST: This patient already has an appointment from 14:00 to 15:00 EST on Mon 14 Dec 2026 (REF-1012).",
+    "13:00 MST: booked"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:00:52.083Z",
+   "durationMs": 3154
+  },
+  {
+   "id": "SCH-08",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "14 December, 09:00: The start must be in the future.",
+    "14 December, 09:15: booked",
+    "12 June 2027: booked",
+    "13 June 2027: Appointments can be booked up to 180 days ahead."
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:00:55.250Z",
+   "durationMs": 5562
+  },
+  {
+   "id": "SCH-09",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Riverside 01:30: booked",
+    "Riverside 02:30: 02:30 does not exist on this date in Riverside, because clocks go forward.",
+    "Riverside 03:00: booked",
+    "Mesa 02:30: booked",
+    "Stored times: [01:30 EST, 03:00 EDT, 02:30 MST]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-09-1.png",
+     "caption": "Local time that does not exist"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:55.857Z",
+   "durationMs": 5662
+  },
+  {
+   "id": "SCH-10",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "2026-11-01 01:30, Riverside: booked",
+    "Stored time: 01:30 EDT, 2026-11-01T05:30:00.000Z"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:08.013Z",
+   "durationMs": 2272
+  },
+  {
+   "id": "SCH-11",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Start times offered: [96, true]",
+    "Durations offered: [30 minutes, 60 minutes, 90 minutes, 120 minutes]",
+    "Direct requests: [422, 422, 422, 422, 422]",
+    "Appointments of REF-1019: 0"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:10.316Z",
+   "durationMs": 1185
+  },
+  {
+   "id": "SCH-12",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Reason of 4 characters: Reason needs at least 5 characters.",
+    "Reason of 301 characters: Reason can have at most 300 characters.",
+    "Status: Approved",
+    "Booking task: 6",
+    "REF-1018 in the list: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:10.820Z",
+   "durationMs": 3715
+  },
+  {
+   "id": "SCH-13",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "14:30 in the same room: Mon 14 Dec 2026, 14:30–15:30 EST",
+    "15:00 in Suite B: refused: Admission Suite B is already booked from 15:30 to 16:30 EST on Mon 14 Dec 2026 (REF-1013).",
+    "Time afterwards: [14:30 Admission Suite A]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:11.531Z",
+   "durationMs": 2995
+  },
+  {
+   "id": "SCH-14",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Tab 1: Fri 18 Dec 2026, 10:00–11:00 EST",
+    "Tab 2: refused: This appointment was changed by someone else. Reload to see the current time.",
+    "Time afterwards: [10:00]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:14.561Z",
+   "durationMs": 4404
+  },
+  {
+   "id": "SCH-15",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Next week: Tue 22 Dec 09:00–10:00 MST Tansley, Marigold Admission Suite M1",
+    "Shown for Riverside, Mesa: [0, 1]",
+    "Buttons in the appointment dialog: [Close]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:14.572Z",
+   "durationMs": 2404
+  },
+  {
+   "id": "SCH-16",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Hint for 17 December: Already booked in this room on this date: 23:30–00:30 (starts the evening before).",
+    "00:00 for 30 minutes: Admission Suite A is already booked from 23:30 to 00:30 EST on Wed 16 Dec 2026 (REF-1014).",
+    "00:30 for 30 minutes: booked"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-16-1.png",
+     "caption": "Booking hint for the day after a late appointment"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:17.010Z",
+   "durationMs": 4519
+  },
+  {
+   "id": "SCH-17",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Booking form: {\"REF-1019\":[\"Approved\",\"Verified\"],\"REF-1021\":[\"Approved\",\"Not eligible\"],\"REF-1022\":[\"Approved\",\"Self-pay\"]}",
+    "Referral pages: [Verified, Not eligible]",
+    "Facility for REF-1019, then REF-1022: [Riverside, Mesa]",
+    "Movement of Save while the note loads, in pixels: 0",
+    "Status after this click: Scheduled"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:18.990Z",
+   "durationMs": 7048
+  },
+  {
+   "id": "SCH-18",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "01:30 and 04:00: [booked, booked]",
+    "Referral: [Sun 14 Mar 2027, 01:30 EST–03:00 EDT, Sun 14 Mar 2027, 04:00–04:30 EDT]",
+    "Report: [01:30 03:00 EST/EDT, 04:00 04:30 EDT]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-18-1.png",
+     "caption": "Appointments on the day of the clock change"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:06.807Z",
+   "durationMs": 3976
+  },
+  {
+   "id": "SCH-19",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "REF-1025, REF-1026 and REF-1027 approved",
+    "Referrals offered: 15",
+    "Contains Winterbourne and Wynterset: [true, true]",
+    "Chosen when opened from REF-1026: Winterbourne, Tabitha · REF-1026 · Residential Programme",
+    "Patients listed for \"202\": 12",
+    "Note below the list: Applegarth, Rufus WF-10010 · born 3 Oct 1963 Select Ashenford, Juniper WF-10025 · born 29 Feb 2000 Select Brackenridge, Leopold WF-10014 · born 19 Nov 1974 Select Cobblestone, Rosalind WF-10019 · born 6 May 1982 Select Duskwell, Philippa WF-10013 · born 7 Jul 1986 Select Fernsby, Lucian WF-10006 · born 8 Sep 1958 Select Frost-Vale, Wilhelmina WF-10015 · born 31 Jan 1990 Select Greenmantle, Saoirse WF-10011 · born 21 …"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SCH-19-1.png",
+     "caption": "Booking form opened from REF-1026"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:00.861Z",
+   "durationMs": 7108
+  },
+  {
+   "id": "SCH-20",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Second booking for REF-1012: booked",
+    "Status: Admitted",
+    "Controls for the second appointment: [Cancel booking]",
+    "Second appointment: Cancelled",
+    "Status after the cancellation: Admitted",
+    "REF-1019 in the released slot: booked"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:01.542Z",
+   "durationMs": 5247
+  },
+  {
+   "id": "INS-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "\"ABC12\" (5 characters): Member identifier has 6 to 15 letters and digits, without spaces or symbols.",
+    "\"AAAAAAAAAAAAAAAA\" (16 characters): Member identifier has 6 to 15 letters and digits, without spaces or symbols.",
+    "\"ab 12345\" (8 characters): Member identifier has 6 to 15 letters and digits, without spaces or symbols.",
+    "\"AB-12345\" (8 characters): Member identifier has 6 to 15 letters and digits, without spaces or symbols.",
+    "\"ABC123\" (6 characters): saved",
+    "\"ABCDE1234567890\" (15 characters): saved",
+    "\"  abc12345  \" (8 characters): saved",
+    "Stored identifiers: [ABC123, ABC12345, ABCDE1234567890]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:38.920Z",
+   "durationMs": 7979
+  },
+  {
+   "id": "INS-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Changes offered at Pending, Verified, Expired, Pending: [[\"Set to verified\",\"Set to not eligible\"], [\"Set to expired\"], [\"Back to pending\"], [\"Set to verified\",\"Set to not eligible\"]]",
+    "Latest entries: 14 Dec 2026, 09:00 ET Verification changed · Policy WF-10001, by Osric Penhallow Verification: Expired → Pending / 14 Dec 2026, 09:00 ET Verification changed · Policy WF-10001, by Osric Penhallow Verification: Verified → Expired / 14 Dec 2026, 09:00 ET Verification changed · Policy WF-10001, by Osric Penhallow Verification: Pending → Verified",
+    "History shows user and time: [true, true]",
+    "History shows old and new status: [true, true, true]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INS-02-1.png",
+     "caption": "Policy set to Verified by the Billing User"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:40.964Z",
+   "durationMs": 2185
+  },
+  {
+   "id": "INS-03",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Referrals listed: [REF-1020, REF-1021, REF-1022, REF-1023, REF-1024]",
+    "Counts above zero: {\"Approved\":4,\"Rejected\":1}",
+    "Total and sum of counts: [5, 5]",
+    "Rows in the export: [REF-1020, REF-1021, REF-1022, REF-1023, REF-1024]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INS-03-1.png",
+     "caption": "Referral status report, 3 to 5 December 2026"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:55.326Z",
+   "durationMs": 1152
+  },
+  {
+   "id": "INS-04",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated server requests",
+   "actual": [
+    "16 changes sent",
+    "Changes accepted: [pending to verified, pending to not_eligible, verified to expired, not_eligible to pending, expired to pending]",
+    "Unexpected status afterwards: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:43.165Z",
+   "durationMs": 914
+  },
+  {
+   "id": "INS-05",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "\"CLM778201 \": This patient already has a Copperleaf Mutual policy with member identifier CLM778201 (status: Verified).",
+    "\" CLM778201\": This patient already has a Copperleaf Mutual policy with member identifier CLM778201 (status: Verified).",
+    "\"clm778201\": This patient already has a Copperleaf Mutual policy with member identifier CLM778201 (status: Verified).",
+    "\"CLM778201\": This patient already has a Copperleaf Mutual policy with member identifier CLM778201 (status: Verified).",
+    "Direct request with a space after the payer: 422 Choose a payer.",
+    "Policies of the patient: [\"CLM778201\" Verified]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "INS-05-1.png",
+     "caption": "Result of adding \"CLM778201 \" with a trailing space"
+    },
+    {
+     "file": "INS-05-2.png",
+     "caption": "Policies of WF-10002 afterwards"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:44.093Z",
+   "durationMs": 5953
+  },
+  {
+   "id": "INS-06",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Same identifier, other payer: saved",
+    "Same identifier and payer, other patient: saved",
+    "WF-10002, policies with this identifier: [Copperleaf Mutual: Verified, Lanternway Benefits: Pending]",
+    "WF-10019, policies with this identifier: [Copperleaf Mutual: Pending]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:46.911Z",
+   "durationMs": 2587
+  },
+  {
+   "id": "INS-07",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Correct the member identifier: saved",
+    "WF-10002: Insurance Copperleaf Mutual Member identifier CLM778299 · 1 Jul 2025 to open Pending Correct Add policy",
+    "WF-10002 status: Pending",
+    "Names who checked the policy: false",
+    "History: 14 Dec 2026, 09:00 ET Policy edited · Policy WF-10002, by Imogen Fairweather Member identifier: CLM778201 → CLM778299 Verification: Verified → Pending",
+    "Correct the group number: saved",
+    "WF-10004 status: Verified"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:49.510Z",
+   "durationMs": 3039
+  },
+  {
+   "id": "INS-08",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "End one day before start: End date cannot be before the start date.",
+    "End equal to start: saved",
+    "End after start: saved",
+    "Verify a policy that has ended: This policy ended on 2026-11-30 and cannot be verified."
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:50.063Z",
+   "durationMs": 5233
+  },
+  {
+   "id": "INS-09",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Intake Coordinator: verify controls: 0",
+    "Billing User: Add policy, Correct: [0, 0]",
+    "Direct requests: verify, add, correct: [403, 403, 403]",
+    "Policy unchanged: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:52.566Z",
+   "durationMs": 1606
+  },
+  {
+   "id": "INS-10",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Status values with filter Pending: [Pending]",
+    "Payers with both filters: [true]",
+    "With search: 1",
+    "After clearing: 22",
+    "Totals: 22 policies, 8 pending, 3 pending with this payer"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:54.197Z",
+   "durationMs": 3422
+  },
+  {
+   "id": "INS-11",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Empty form: Choose a payer. | Member identifier is required. | Policy holder is required. | Start date is required.",
+    "Required fields only: saved",
+    "Policy on the record: Insurance Pinwheel Health Plan Member identifier RCB1982056 · 1 Jan 2026 to open Pending Correct Add policy",
+    "Status: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:38.178Z",
+   "durationMs": 2760
+  },
+  {
+   "id": "CON-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Billing User: search results: [0]",
+    "Billing User: found in reports, exports and insurance: []",
+    "Billing User: dashboard total (Admissions Manager: 32): 29",
+    "Billing User: found on the pages of /patients: []",
+    "Billing User: found on the pages of /referrals: []",
+    "Billing User: found on the pages of /insurance: []",
+    "Billing User: direct addresses: [Record not available, Record not available]",
+    "Records Viewer: search results: [0]",
+    "Records Viewer: found in reports, exports and insurance: []",
+    "Records Viewer: dashboard total (Admissions Manager: 32): 28",
+    "Records Viewer: found on the pages of /patients: []",
+    "Records Viewer: found on the pages of /referrals: []",
+    "Records Viewer: direct addresses: [Record not available, Record not available]",
+    "Appointment of WF-10024 in the week of 24 November: Admissions Manager, Records Viewer: [true, false]",
+    "Appointment report of the Records Viewer contains REF-1010: false"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "CON-01-1.png",
+     "caption": "Restricted record at its direct address"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:56.735Z",
+   "durationMs": 12157
+  },
+  {
+   "id": "CON-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Report before the withdrawal contains REF-1026: true",
+    "Record before the withdrawal: Tabitha Winterbourne",
+    "Withdrawal without a reason: Reason is required.",
+    "Consent state for the Intake Coordinator: Withdrawn",
+    "Open record after reload: Record not available",
+    "Saved report on screen contains REF-1026: false",
+    "Saved report export contains REF-1026: false"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "CON-02-1.png",
+     "caption": "Saved report after the withdrawal"
+    }
+   ],
+   "startedAt": "2026-12-29T03:02:08.944Z",
+   "durationMs": 5492
+  },
+  {
+   "id": "CON-03",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Page shown: {\"Billing User\":\"Tabitha Winterbourne\",\"Records Viewer\":\"Record not available\",\"Clinician\":\"Tabitha Winterbourne\"}"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:14.453Z",
+   "durationMs": 3503
+  },
+  {
+   "id": "CON-04",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Billing User: consent ends today, consent ended yesterday: [Thaddeus Nightjar, Record not available]",
+    "WF-10020: Billing User, Records Viewer 1 Dec 2026 to 14 Dec 2026 · Signed form Active Withdraw",
+    "WF-10024: Billing User, Records Viewer 17 Nov 2026 to 13 Dec 2026 · Recorded call Expired"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "CON-04-1.png",
+     "caption": "Consent on its last valid day"
+    }
+   ],
+   "startedAt": "2026-12-29T03:02:17.992Z",
+   "durationMs": 3293
+  },
+  {
+   "id": "CON-05",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "No role: 1 field needs attention. Nothing was saved. | Choose at least one role.",
+    "Granted tomorrow: 1 field needs attention. Nothing was saved. | The granted date cannot be in the future.",
+    "Expiry before granted date: 1 field needs attention. Nothing was saved. | The expiry date cannot be before the granted date.",
+    "No method: 1 field needs attention. Nothing was saved. | Choose how the consent was obtained.",
+    "Expiry equal to granted date: saved",
+    "State on the same day: Active"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "CON-05-1.png",
+     "caption": "Consent form validation"
+    }
+   ],
+   "startedAt": "2026-12-29T03:02:21.310Z",
+   "durationMs": 4392
+  },
+  {
+   "id": "CON-06",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Controls for the expired and the withdrawn consent: [[\"Record consent\"], [\"Record consent\"]]",
+    "Withdrawal of the expired consent: 409: Only an active consent can be withdrawn.",
+    "States listed: [Active, Withdrawn]",
+    "Billing User opens the record: Desmond Oakhollow"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:25.715Z",
+   "durationMs": 2638
+  },
+  {
+   "id": "CON-07",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Without a reason: Reason is required.",
+    "Mark on the record: WF-10003 Restricted",
+    "Billing User search while restricted: 0",
+    "Billing User search after removal: 1",
+    "Control for the Intake Coordinator: 0",
+    "Direct request of the Intake Coordinator: 403"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "CON-07-1.png",
+     "caption": "Record marked as restricted"
+    }
+   ],
+   "startedAt": "2026-12-29T03:02:28.371Z",
+   "durationMs": 3761
+  },
+  {
+   "id": "CON-08",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Pages are identical: true",
+    "Text of both pages: Record not available There is no record at this address that you can open. Check the number, or go back to the list. Go to dashboard",
+    "/patients/WF-10014 answers like /patients/WF-99999: true",
+    "/referrals/REF-1023 answers like /referrals/REF-9999: true",
+    "/referrals?search=REF-1023 answers like /referrals?search=REF-9999: true",
+    "Answer: 404 This record is not available."
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:32.163Z",
+   "durationMs": 1183
+  },
+  {
+   "id": "CON-09",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Second consent for the Billing User: 1 field needs attention. Nothing was saved. There is already an active consent for Billing User until 2027-03-31. Withdraw it first.",
+    "Consent for the Records Viewer: saved",
+    "Billing User after the withdrawal: Record not available",
+    "New consent for the Billing User: saved"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:33.358Z",
+   "durationMs": 5666
+  },
+  {
+   "id": "RB-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Intake Coordinator: menu: [Dashboard, Patients, Referrals, Schedule, Insurance, Reports]",
+    "Intake Coordinator: screens refused: [/approvals, /users, /audit]",
+    "Admissions Manager: menu: [Dashboard, Patients, Referrals, Approvals, Schedule, Insurance, Reports]",
+    "Admissions Manager: screens refused: [/users, /audit]",
+    "Clinician: menu: [Dashboard, Patients, Referrals, Schedule]",
+    "Clinician: screens refused: [/patients/new, /patients/WF-10001/edit, /referrals/new, /approvals, /schedule/book, /insurance, /reports, /users, /audit]",
+    "Billing User: menu: [Dashboard, Patients, Referrals, Insurance, Reports]",
+    "Billing User: screens refused: [/patients/new, /patients/WF-10001/edit, /referrals/new, /approvals, /schedule, /schedule/book, /users, /audit]",
+    "Records Viewer: menu: [Dashboard, Patients, Referrals, Schedule, Reports]",
+    "Records Viewer: screens refused: [/patients/new, /patients/WF-10001/edit, /referrals/new, /approvals, /schedule/book, /insurance, /users, /audit]",
+    "System Administrator: menu: [Dashboard, Users, Audit log]",
+    "System Administrator: screens refused: [/patients, /patients/new, /patients/WF-10001, /patients/WF-10001/edit, /referrals, /referrals/new, /referrals/REF-1027, /approvals, /schedule, /schedule/book, /insurance, /reports]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "RB-01-1.png",
+     "caption": "Billing User opens the schedule address"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:22.545Z",
+   "durationMs": 72908
+  },
+  {
+   "id": "RB-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Record: Ines Quillfeather",
+    "Insurance section: Insurance Lanternway Benefits Member identifier LWB5520917 · group LW-22 · 1 Jan 2026 to 30 Jun 2027 · checked by Osric Penhallow Verified Set to expired",
+    "Shows \"Lanternway Benefits\": true",
+    "Shows \"LWB5520917\": true",
+    "Shows \"1 Jan 2026\": true",
+    "Shows \"30 Jun 2027\": true",
+    "Shows \"Verified\": true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "RB-02-1.png",
+     "caption": "Insurance details as Billing User"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:24.845Z",
+   "durationMs": 1612
+  },
+  {
+   "id": "RB-03",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Referral page: clinical texts found: []",
+    "Data received by the page: clinical texts found: []",
+    "Search for the marker: Referrals\nExport CSV\nReferral number, patient or patient number\nSearch\nStatus\nAll\nPending approval\nApproved\nScheduled\nAdmitted\nDischarged\nRejected\nWithdrawn\nSource\nAll\nExternal provider\nInternal department\nPriority\nAll\nRoutine\nUrgent\nFacility\nAll\nRiverside\nMesa\nClear filters\nNo referral matches.\n\nChange the search or clear the filters.\n\n0 referrals",
+    "Export file: referrals.csv",
+    "Referral list export: columns: [referral, patient, patient_number, source, referring_provider, programme, facility, priority, received_date, status, assigned_clinician]",
+    "Referral list export: clinical texts found: []",
+    "Print view: clinical texts found: []",
+    "Referral report on screen: clinical texts found: []",
+    "Referral report export: clinical texts found: []",
+    "Control: clinical texts in the Clinician export: [NOTE-MARKER-7731, travels from another state]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "RB-03-1.png",
+     "caption": "REF-1014 as Billing User: no clinical notes section"
+    },
+    {
+     "file": "RB-03-2.png",
+     "caption": "Referral report as Billing User"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:26.470Z",
+   "durationMs": 3679
+  },
+  {
+   "id": "RB-04",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Controls on the list: []",
+    "Controls on the referral: []",
+    "Direct requests: {\"create\":403,\"edit\":403,\"approve\":403,\"reject\":403,\"withdraw\":403}",
+    "Referral unchanged: true",
+    "Number of referrals: 32"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:30.205Z",
+   "durationMs": 1802
+  },
+  {
+   "id": "RB-05",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Administrator message: Tobias Wexcombe: account updated.",
+    "Status of REF-1027 after Approve in the open page: Pending approval",
+    "Role label: Billing User",
+    "Menu: [Dashboard, Patients, Referrals, Insurance, Reports]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "RB-05-1.png",
+     "caption": "Open page after the role change"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:32.059Z",
+   "durationMs": 4500
+  },
+  {
+   "id": "RB-06",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Controls that change data: []",
+    "Answers to 25 changing requests: [403]",
+    "Records unchanged: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:36.598Z",
+   "durationMs": 3553
+  },
+  {
+   "id": "RB-07",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "History of the Intake Coordinator shows new and old text: [true, true]",
+    "Records Viewer: protected texts on the page: []",
+    "Records Viewer: protected texts in the received data: []",
+    "Records Viewer: history still lists the rejection: true",
+    "Billing User: protected texts on the page: []",
+    "Billing User: protected texts in the received data: []",
+    "Billing User: history still lists the rejection: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "RB-07-1.png",
+     "caption": "REF-1024 as Records Viewer"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:40.205Z",
+   "durationMs": 2847
+  },
+  {
+   "id": "RB-08",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "/patients: You do not have access",
+    "/patients/WF-10001: You do not have access",
+    "/referrals: You do not have access",
+    "/referrals/REF-1027: You do not have access",
+    "/schedule: You do not have access",
+    "/insurance: You do not have access",
+    "/reports: You do not have access",
+    "/approvals: You do not have access",
+    "Direct requests: [403]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:46.223Z",
+   "durationMs": 6457
+  },
+  {
+   "id": "RB-09",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "43 request types sent as 6 roles: 105 combinations permitted by the matrix, 153 not permitted",
+    "Differences from the matrix: []",
+    "Without login: [401]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:52.692Z",
+   "durationMs": 3929
+  },
+  {
+   "id": "RB-10",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Intake Coordinator sees the reason: true",
+    "Places that show the reason to the Records Viewer: []",
+    "Data that contains the reason: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "RB-10-1.png",
+     "caption": "Cancelled appointment as Records Viewer"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:43.099Z",
+   "durationMs": 3093
+  },
+  {
+   "id": "RB-11",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Intake Coordinator: sections in the data: [patient policies, patient consents, patient appointments, referral insurance, referral appointments, referral documents, referral reason]",
+    "Intake Coordinator: sections on the page: [patient policies, patient consents, patient appointments, referral insurance, referral appointments, referral documents, referral reason]",
+    "Admissions Manager: sections in the data: [patient policies, patient consents, patient appointments, referral insurance, referral appointments, referral documents, referral notes, referral reason]",
+    "Admissions Manager: sections on the page: [patient policies, patient consents, patient appointments, referral insurance, referral appointments, referral documents, referral notes, referral reason]",
+    "Clinician: sections in the data: [patient consents, patient appointments, referral appointments, referral documents, referral notes, referral reason]",
+    "Clinician: sections on the page: [patient consents, patient appointments, referral appointments, referral documents, referral notes, referral reason]",
+    "Billing User: sections in the data: [patient policies, referral insurance]",
+    "Billing User: sections on the page: [patient policies, referral insurance]",
+    "Records Viewer: sections in the data: [patient appointments, referral appointments, referral documents]",
+    "Records Viewer: sections on the page: [patient appointments, referral appointments, referral documents]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:35.531Z",
+   "durationMs": 5929
+  },
+  {
+   "id": "REP-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Totals after each filter: 32, 7, 2, 2",
+    "Rows: [REF-1028, REF-1030]",
+    "Filters named on the report: Filters: From: 10 Dec 2026 · Status: Pending approval · Facility: Mesa",
+    "Filters after two changes in the same moment: Filters: Status: Pending approval · Facility: Mesa"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:56.512Z",
+   "durationMs": 4664
+  },
+  {
+   "id": "REP-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Total on screen and rows in the export: [32, 32]",
+    "Riverside: screen, export: 22, 22",
+    "Facilities in the export: [Riverside]",
+    "Search \"thistlewood\": [REF-1011 Thistlewood, Bram]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:57.635Z",
+   "durationMs": 1687
+  },
+  {
+   "id": "REP-03",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Intake Coordinator: export offered, protected columns: [1, reason_for_referral]",
+    "Admissions Manager: export offered, protected columns: [1, reason_for_referral, clinical_notes]",
+    "Clinician: export offered, protected columns: [1, reason_for_referral, clinical_notes]",
+    "Billing User: export offered, protected columns: [1]",
+    "Records Viewer: export offered, protected columns: [1]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:59.333Z",
+   "durationMs": 4103
+  },
+  {
+   "id": "REP-04",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated server requests",
+   "actual": [
+    "Column counts in the file: [12]",
+    "Patient: Marchwick, Élodie",
+    "Exported reason: '=HYPERLINK(\"http://example.com\",\"open\")\nSecond \"line\", with a comma and é"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:01.200Z",
+   "durationMs": 875
+  },
+  {
+   "id": "REP-05",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Appointment of REF-1018 cancelled",
+    "Facilities listed: [Mesa]",
+    "Referrals and states listed: [[\"REF-1018\"], [\"Cancelled\"]]",
+    "Export: [REF-1018 2026-12-22 Cancelled]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:02.117Z",
+   "durationMs": 3472
+  },
+  {
+   "id": "REP-07",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Saved report \"Pending this month\" is listed",
+    "REF-1027 in the saved report after withdrawal: false",
+    "Same name again: You already have a saved report with this name.",
+    "Listed for the other user: 0",
+    "Opened by its number by the other user: 404",
+    "Deleted: the list of saved reports is empty"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:00:45.171Z",
+   "durationMs": 9342
+  },
+  {
+   "id": "REP-08",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Message: The end date cannot be before the start date.",
+    "Tables and counts shown: [0, 0]",
+    "After the correction: 0 Pending approval 0 Approved 7 Scheduled 5 Admitted 0 Discharged 1 Rejected 1 Withdrawn 14 Total"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "REP-08-1.png",
+     "caption": "Message for a reversed date range"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:54.564Z",
+   "durationMs": 1654
+  },
+  {
+   "id": "REP-09",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Counts of the report, compared with the worklist: {\"Pending\":8,\"Verified\":11,\"Not eligible\":1,\"Expired\":2,\"Total\":22}",
+    "Rows in the export with status Pending: 8",
+    "Report types offered to the Intake Coordinator: [Referral status, Appointments]",
+    "Direct request: 403"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:00:56.235Z",
+   "durationMs": 1314
+  },
+  {
+   "id": "REP-10",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Blocked",
+   "method": "Automated browser execution",
+   "actual": [
+    "Field after typing: (empty). Control with a plain date field outside the application: (empty)",
+    "Blocked: This browser build ignores typed digits in every date field, also outside the application. The case needs Safari on an Apple device (CMP-05)."
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "REP-10-1.png",
+     "caption": "Report after typing a date"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:44.956Z",
+   "durationMs": 7188
+  },
+  {
+   "id": "REP-11",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Dialog after the timeout: Your session has ended",
+    "Files saved: 0",
+    "Export after login: referrals-report.csv, 7 rows",
+    "Export after deleting the open saved report: referrals-report.csv, 7 rows"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "REP-11-1.png",
+     "caption": "Export after a timeout leads to the login dialog"
+    }
+   ],
+   "startedAt": "2026-12-29T03:00:52.161Z",
+   "durationMs": 8821
+  },
+  {
+   "id": "AUD-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Booking request: 201",
+    "Consent request: 201",
+    "Entries not found: []",
+    "Entries found: Login (imogen.fairweather), Login failed (petra.vale), Created (WF-10029), Edited (WF-10029), Approved (REF-1027), Booked (REF-1027), Consent recorded (WF-10014), Exported (32 rows), Account changed (petra.vale)"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "AUD-01-1.png",
+     "caption": "Audit log after the actions"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:20.384Z",
+   "durationMs": 5477
+  },
+  {
+   "id": "AUD-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Note saved",
+    "Audit log: entry, marker: [true, false]",
+    "Referral history: entry, marker: [true, false]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:21.500Z",
+   "durationMs": 1805
+  },
+  {
+   "id": "AUD-03",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Users and actions listed: [[\"tobias.wexcombe\"], [\"Approved\"]]",
+    "Dates listed: 5 Dec 2026, 10:20 ET, 4 Dec 2026, 10:20 ET, 2 Dec 2026, 10:20 ET, 1 Dec 2026, 10:20 ET",
+    "Policy corrected: saved",
+    "Entries for both changes: [true, true]",
+    "Patient names, phones, addresses and member identifiers (90 values) found in 15 pages of data: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:23.350Z",
+   "durationMs": 6257
+  },
+  {
+   "id": "AUD-04",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Buttons in the table: 0",
+    "Direct requests: [404]",
+    "Entry unchanged: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:25.903Z",
+   "durationMs": 791
+  },
+  {
+   "id": "USR-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Controls on the own row: 0",
+    "Direct requests: role change, deactivation: [409, 409]",
+    "Message: You cannot change your own role or deactivate your own account.",
+    "Own role afterwards: admin"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:20.436Z",
+   "durationMs": 2095
+  },
+  {
+   "id": "USR-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "First reset: login page shown",
+    "Patient \"Vanish\" after the reset: 0",
+    "Lists and exports of both resets identical: true",
+    "Session opened before the reset: 401"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:26.713Z",
+   "durationMs": 4853
+  },
+  {
+   "id": "UX-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "36 combinations of screen and width opened",
+    "Pages that scroll sideways: []",
+    "Main action not visible: []",
+    "Table area at 390 pixels scrolls on its own: true",
+    "Menu at 390 pixels opens and leads to Patients"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "UX-01-1.png",
+     "caption": "Schedule at 768 pixels"
+    },
+    {
+     "file": "UX-01-2.png",
+     "caption": "Dashboard at 390 pixels"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:29.847Z",
+   "durationMs": 25381
+  },
+  {
+   "id": "UX-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Pages that scroll sideways at 320 pixels: []",
+    "Booking form completed and saved at 320 pixels",
+    "Referral form completed at 320 pixels: saved as REF-1033"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "UX-02-1.png",
+     "caption": "Referral at 320 pixels"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:31.743Z",
+   "durationMs": 4992
+  },
+  {
+   "id": "UX-03",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Focus after each change of the page is on the heading: [Referrals, New referral]",
+    "Focus after choosing the patient is still in the page: true",
+    "Shift+Tab three times from the reason: [Assigned clinician, Funding, Priority]",
+    "Saved: Pending approval, Merriweather, Calliope",
+    "Position of the fields from top to bottom: 284, 367, 367, 450, 450, 698, 698",
+    "Stops without a visible focus mark: []",
+    "45 focus stops recorded"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "UX-03-1.png",
+     "caption": "Visible focus on Save referral"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:36.746Z",
+   "durationMs": 2623
+  },
+  {
+   "id": "UX-04",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Focus after opening: dialog",
+    "Focus during ten Tab presses: dialog, no element of the page",
+    "Focus after further Tab presses: dialog",
+    "Focus after Escape: Reject",
+    "Status: Pending approval"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:39.380Z",
+   "durationMs": 885
+  },
+  {
+   "id": "UX-05",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "13 screens and states scanned, up to 27 rules each",
+    "Serious or critical issues: []",
+    "Status marks without a word (of 47): []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:04.377Z",
+   "durationMs": 24658
+  },
+  {
+   "id": "UX-06",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Summary: 4 fields need attention. Nothing was saved.",
+    "Field with focus: First name (required)",
+    "Invalid mark and connected text: [true First name is required., true Last name is required., true Date of birth is required., true Contact phone is required.]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:09.824Z",
+   "durationMs": 1208
+  },
+  {
+   "id": "UX-07",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "REF-1033 after reload: Pending approval",
+    "Server stopped",
+    "Server started again with the same data file",
+    "Referral after the restart: [REF-1033, Pending approval]",
+    "Patient and referral identical: true"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:11.073Z",
+   "durationMs": 4893
+  },
+  {
+   "id": "UX-08",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Message while offline: The server cannot be reached. Nothing was saved. Check the connection and try again.",
+    "Values kept: [Offline, 202-555-0160]",
+    "Records named Offline: 1"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "UX-08-1.png",
+     "caption": "Save while the server cannot be reached"
+    }
+   ],
+   "startedAt": "2026-12-29T03:02:16.000Z",
+   "durationMs": 1718
+  },
+  {
+   "id": "UX-09",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Button during the save: Working…",
+    "Requests sent: 1",
+    "Referrals added: 1"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:17.729Z",
+   "durationMs": 3642
+  },
+  {
+   "id": "UX-10",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Dialog when leaving an unchanged form: 0",
+    "Dialog when leaving a changed form: Leave without saving?",
+    "Value after staying: Unsaved",
+    "After discarding, the referral list opens",
+    "Dialog after saving: 0"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "UX-10-1.png",
+     "caption": "Warning about unsaved changes"
+    }
+   ],
+   "startedAt": "2026-12-29T03:02:21.384Z",
+   "durationMs": 2755
+  },
+  {
+   "id": "UX-11",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Loading state: 1",
+    "Error state: Something went wrong on the server.\nTry again",
+    "Total after Try again: 28",
+    "Days without appointments: 7"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:24.162Z",
+   "durationMs": 3594
+  },
+  {
+   "id": "UX-13",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Open dialogs: Wynterset, Alaric + Cancel this appointment?",
+    "Focus: TEXTAREA",
+    "After one Escape: Wynterset, Alaric",
+    "After the second Escape: none",
+    "Focus afterwards: 10:00–11:00 EST\nWynterset, Alaric\nAssessment Room 1"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:40.280Z",
+   "durationMs": 1840
+  },
+  {
+   "id": "UX-14",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Name on the record: ZeldaLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "Pages that scroll sideways: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "UX-14-1.png",
+     "caption": "Long name at 390 pixels"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:42.133Z",
+   "durationMs": 3005
+  },
+  {
+   "id": "UX-15",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "User B saved a new phone number",
+    "Address in the form after login: 7 Kept Road",
+    "Second save: Caspian Reedley changed this record while you were editing. Your changes were not saved. Load the current record (this replaces what you typed).",
+    "Address in the form afterwards: 7 Kept Road"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "UX-15-1.png",
+     "caption": "Typed address is kept after timeout and conflict"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:45.152Z",
+   "durationMs": 9069
+  },
+  {
+   "id": "UX-16",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Log out with unsaved work: Log out without saving?",
+    "Value after staying: Unsaved",
+    "Next user starts on: Dashboard /",
+    "Log out without a connection: The server cannot be reached. You are still logged in. Try again.",
+    "Screen: Referrals",
+    "First Escape in the login dialog: Your session has ended\n\nLog in again to continue where you were. What you typed on this page is kept.\n\nYou have unsaved changes. Close once more to discard them and go to the login page.\nUsername\n\nPassword\n\nLog in",
+    "Second Escape: Log in"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "UX-16-1.png",
+     "caption": "Question before logging out with unsaved work"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:54.263Z",
+   "durationMs": 10067
+  },
+  {
+   "id": "UX-17",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Clock when the list was opened: Fictional demonstration. All records are invented.\nVersion 1.0.4 · Demonstration clock 14 Dec 2026, 23:59 ET",
+    "Proposed received date after midnight: 2026-12-15",
+    "REF-1033: received date: 2026-12-15"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:55.254Z",
+   "durationMs": 14499
+  },
+  {
+   "id": "SMK-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Intake Coordinator: Dashboard (Dashboard), Patients (Patients), Referrals (Referrals), Schedule (Schedule), Insurance (Insurance), Reports (Referral status report)",
+    "Admissions Manager: Dashboard (Dashboard), Patients (Patients), Referrals (Referrals), Approvals (Approvals), Schedule (Schedule), Insurance (Insurance), Reports (Referral status report)",
+    "Clinician: Dashboard (Dashboard), Patients (Patients), Referrals (Referrals), Schedule (Schedule)",
+    "Billing User: Dashboard (Dashboard), Patients (Patients), Referrals (Referrals), Insurance (Insurance), Reports (Referral status report)",
+    "Records Viewer: Dashboard (Dashboard), Patients (Patients), Referrals (Referrals), Schedule (Schedule), Reports (Referral status report)",
+    "System Administrator: Dashboard (Dashboard), Users (Users), Audit log (Audit log)",
+    "Script errors, failed requests and empty screens: []"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:02:27.769Z",
+   "durationMs": 72786
+  },
+  {
+   "id": "SMK-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Normal build: faulty, banner: [false, 0]",
+    "Normal build with fault settings: faulty: false",
+    "Port of the faulty build with its normal command: 4311",
+    "Faulty build: faulty, number of faults: [true, 10]",
+    "Faulty build: banner on eight screens: [1]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "SMK-02-1.png",
+     "caption": "Banner of the controlled faulty build"
+    }
+   ],
+   "startedAt": "2026-12-29T03:02:29.067Z",
+   "durationMs": 4647
+  },
+  {
+   "id": "E2E-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "REF-1033 and policy ORL1234567 saved for WF-10029",
+    "Booking for today: booked",
+    "Admission before verification: No verified insurance policy that is valid today. Ask Billing to verify a policy, or change the funding to self-pay.",
+    "Status sequence: [Pending approval, Rejected, Pending approval, Approved, Scheduled, Admitted, Discharged]",
+    "History, oldest first: [Created, Rejected, Resubmitted, Approved, Booked, Scheduled, Admitted, Discharged]",
+    "Users: [Imogen, Marguerite, Imogen, Marguerite, Imogen, Imogen, Marguerite, Marguerite]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [
+    {
+     "file": "E2E-01-1.png",
+     "caption": "Complete history from creation to discharge"
+    }
+   ],
+   "startedAt": "2026-12-29T03:01:26.050Z",
+   "durationMs": 11972
+  },
+  {
+   "id": "E2E-02",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Tasks of Billing, Intake, Manager at the start: 8, 5, 6",
+    "New policy: saved",
+    "Change of the three task counts: [1, 1, -1]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:12.426Z",
+   "durationMs": 9012
+  },
+  {
+   "id": "REG-01",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution",
+   "actual": [
+    "Start: status for five roles: [Pending approval]",
+    "Start: appointment shown to: []",
+    "After approval: status for five roles: [Approved]",
+    "After approval: appointment shown to: []",
+    "Booking: booked",
+    "After booking: status for five roles: [Scheduled]",
+    "After booking: appointment shown to: [Intake Coordinator, Admissions Manager, Clinician, Records Viewer]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:21.549Z",
+   "durationMs": 17291
+  },
+  {
+   "id": "REG-03",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated server requests",
+   "actual": [
+    "Billing User: note column, marker: [false, false]",
+    "Clinician: note column, marker: [true, true]",
+    "Admissions Manager: note column, marker: [true, true]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:16.429Z",
+   "durationMs": 1870
+  },
+  {
+   "id": "REG-04",
+   "run": "ci-webkit",
+   "build": "1.0.4",
+   "browser": "webkit-suite 27.2",
+   "status": "Passed",
+   "method": "Automated browser execution with server requests",
+   "actual": [
+    "Columns before the change: 13, with reason_for_referral and clinical_notes",
+    "Role change: 200",
+    "Protected columns on screen: []",
+    "Protected columns and marker in the export: [[], false]"
+   ],
+   "differences": [],
+   "stopped": "",
+   "evidence": [],
+   "startedAt": "2026-12-29T03:01:18.352Z",
+   "durationMs": 2016
+  }
+ ]
+}
