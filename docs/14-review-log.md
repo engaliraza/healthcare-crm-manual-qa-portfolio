@@ -26,9 +26,9 @@ Subject: requirements, 147 test cases, strategy, defect register, execution scri
 | Boundary cases that missed the boundary (DSH-03, SCH-08), wrong technique labels | Corrected |
 | "Send directly" without instructions | [Execution guide](08-execution-guide.md) written |
 
-## Review 2: product owner and technical interviewer
+## Review 2: product rules and source code
 
-Subject: product rules and source code. Build 1.0.0 candidate. Fifteen problems were reported. All were reproduced three times on that build, entered as WF-015 to WF-029 and corrected in 1.0.1. Two of them had been seen before: Review 1 had reported WF-017 as well, and exploratory session CH-02 had noted the gap behind WF-022 as a remaining risk on build 0.9.1. It should have been entered as a defect then. It was not, and so it reached the candidate. The most important ones:
+Build 1.0.0 candidate. Fifteen problems were reported. All were reproduced three times on that build, entered as WF-015 to WF-029 and corrected in 1.0.1. Two of them had been seen before: Review 1 had reported WF-017 as well, and exploratory session CH-02 had noted the gap behind WF-022 as a remaining risk on build 0.9.1. It should have been entered as a defect then. It was not, and so it reached the candidate. The most important ones:
 
 | Finding | Defect |
 |---|---|
@@ -58,7 +58,7 @@ Subject: README, seven PDF reports, evidence gallery, walkthrough. Build 1.0.1.
 | The demonstration date was not explained, release conditions differed between documents, a tile was inexact | One text for all documents |
 | `npm test` starts browsers that a reader may not have | Execution guide starts with the safe command |
 
-## Review 4: spreadsheet, privacy and technical interview
+## Review 4: spreadsheet, results and privacy
 
 Subject: workbook, results, git history, privacy. Build 1.0.1. No privacy finding and no calculation error. Seven scripts were corrected and the complete run was repeated as R7.
 
