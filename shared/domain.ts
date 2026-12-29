@@ -147,7 +147,7 @@ export function validateReferral(v: Record<string, unknown>, today: string): Fie
 
 export function validatePolicy(v: Record<string, unknown>): FieldErrors {
   const e: FieldErrors = {};
-  if (!v.payer) e.payer = 'Choose a payer.';
+  if (!PAYERS.includes(v.payer as (typeof PAYERS)[number])) e.payer = 'Choose a payer.';
   const member = memberKey(v.member_id);
   if (!member) e.member_id = 'Member identifier is required.';
   else if (!/^[A-Z0-9]{6,15}$/.test(member)) e.member_id = 'Member identifier has 6 to 15 letters and digits, without spaces or symbols.';

@@ -68,7 +68,7 @@ export function createApp() {
     const task = (label: string, value: number, link: string) => ({ label, count: value, link });
     const tasks = {
       intake: () => [task('Correct or withdraw rejected referrals', count('rejected'), '/referrals?status=rejected'), task('Book an appointment for approved referrals', count('approved'), '/referrals?status=approved')],
-      manager: () => [task('Decide referrals waiting for approval', referrals.filter((r) => r.status === 'pending' && r.created_by !== u.id).length, '/approvals?own=hide')],
+      manager: () => [task('Decide referrals waiting for approval', referrals.filter((r) => r.status === 'pending' && !isOwn(u, r)).length, '/approvals?own=hide')],
       clinician: () => [task('Write a clinical note for pending referrals without one', q.listReferrals(u, { status: 'pending', note: 'none' }).length, '/referrals?status=pending&note=none')],
       billing: () => [task('Verify pending policies', figures[0].value, '/insurance?status=pending'), task('Re-check expired policies', figures[3].value, '/insurance?status=expired')],
       viewer: () => [], admin: () => [],
@@ -177,6 +177,8 @@ export function createApp() {
     if (!d.isRealDate(b.expires_on ?? '')) e.expires_on = 'Enter an expiry date.';
     else if (!e.granted_on && b.expires_on < b.granted_on) e.expires_on = 'The expiry date cannot be before the granted date.';
     if (!d.CONSENT_METHODS.includes(b.method)) e.method = 'Choose how the consent was obtained.';
+    const active = q.listConsents(p.id).find((c) => c.state === 'Active' && c.roles.some((r: d.Role) => roles.includes(r)));
+    if (active && !e.roles) e.roles = `There is already an active consent for ${active.roles.filter((r: d.Role) => roles.includes(r)).map((r: d.Role) => d.ROLE_LABEL[r]).join(' and ')} until ${active.expires_on}. Withdraw it first.`;
     assertValid(e);
     tx(() => {
       run('INSERT INTO consents (patient_id, scope, granted_on, expires_on, method, created_by, created_at) VALUES (?,?,?,?,?,?,?)', p.id, roles.join(','), b.granted_on, b.expires_on, b.method, u.id, nowIso());
@@ -201,6 +203,7 @@ export function createApp() {
   const checkProvider = (b: Row): d.FieldErrors => {
     const e: d.FieldErrors = {};
     const p = get('SELECT * FROM providers WHERE id = ? AND active = 1', Number(b.provider_id) || 0);
+    if (b.source_type && !(b.source_type in d.SOURCE)) e.source_type = 'Choose a source type.';
     if (b.provider_id && (!p || p.kind !== b.source_type)) e.provider_id = 'Choose an active provider that matches the source type.';
     if (b.clinician_id && !get(`SELECT id FROM providers WHERE id = ? AND active = 1 AND kind = 'clinician'`, Number(b.clinician_id))) e.clinician_id = 'Choose an active clinician.';
     if (b.programme && !d.PROGRAMMES.includes(b.programme)) e.programme = 'Choose a programme.';
@@ -221,8 +224,11 @@ export function createApp() {
     audit(req.user, 'Exported', 'Referral list', `${rows.length} rows`);
     sendCsv(res, 'referrals.csv', csv(out.columns, out.rows));
   });
+  api.get('/bookable-referrals', need('schedule.edit'), (req, res) => {
+    res.json({ rows: q.listReferrals(req.user, { status: 'approved,scheduled', sort: 'patient' }).map((r) => ({ ref: r.ref, patient: r.patient, programme: r.programme })) });
+  });
   api.get('/approvals', need('referral.decide'), (req, res) => {
-    const rows = q.listReferrals(req.user, { status: 'pending' }).filter((r) => req.query.own !== 'hide' || r.created_by !== req.user.id);
+    const rows = q.listReferrals(req.user, { status: 'pending' }).map((r): Row => ({ ...r, own: isOwn(req.user, r) })).filter((r) => req.query.own !== 'hide' || !r.own);
     res.json({ rows: rows.sort((a, b) => a.received_date.localeCompare(b.received_date) || a.id - b.id) });
   });
   api.post('/referrals', need('referral.edit'), (req, res) => {
@@ -245,25 +251,31 @@ export function createApp() {
     res.status(201).json({ ref });
   });
   const insuranceState = (patientId: number): Row => {
-    const rows = all('SELECT status, end_date FROM policies WHERE patient_id = ?', patientId);
-    const verified = rows.some((i) => i.status === 'verified' && (!i.end_date || i.end_date >= today()));
-    const best = verified ? 'verified' : ['pending', 'expired', 'not_eligible'].find((s) => rows.some((i) => i.status === s));
-    return { verified, status: best ?? null, label: verified ? 'Verified' : best ? d.POLICY_STATUS[best as d.PolicyStatus] : 'No policy on record' };
+    const rows = all('SELECT status, start_date, end_date FROM policies WHERE patient_id = ?', patientId);
+    const day = today();
+    const verified = rows.some((i) => i.status === 'verified' && i.start_date <= day && (!i.end_date || i.end_date >= day));
+    const best = ['verified', 'pending', 'expired', 'not_eligible'].find((s) => rows.some((i) => i.status === s));
+    const label = verified ? 'Verified' : best === 'verified' ? 'Verified, not valid today' : best ? d.POLICY_STATUS[best as d.PolicyStatus] : 'No policy on record';
+    return { verified, status: best ?? null, label };
   };
+  /** RULE-02: created, edited or resubmitted by this user. */
+  const isOwn = (u: User, r: Row) => r.created_by === u.id || Boolean(get(`SELECT id FROM audit WHERE referral_id = ? AND user_id = ? AND entity = 'Referral' AND action IN ('Edited', 'Resubmitted')`, r.id, u.id));
+  /** Changes whenever something changes that this user can see and that matters for a decision: details, notes, bookings (FR-ADM-10). */
+  const actionKey = (u: User, r: Row) => [r.version, d.can(u.role, 'note.view') ? get('SELECT COUNT(*) n FROM notes WHERE referral_id = ?', r.id)!.n : 0, get('SELECT COALESCE(SUM(version), 0) n FROM appointments WHERE referral_id = ?', r.id)!.n].join('.');
   const allowedActions = (u: User, r: Row) => {
     const actions = (Object.keys(d.TRANSITIONS) as d.Action[]).filter((a) => {
       const t = d.TRANSITIONS[a];
       const from: string[] = faulty('CF-09') && a === 'approve' ? [...t.from, 'rejected'] : t.from;
       return from.includes(r.status) && d.can(u.role, t.permission);
     });
-    const own = r.created_by === u.id && r.status === 'pending' && d.can(u.role, 'referral.decide');
+    const own = r.status === 'pending' && d.can(u.role, 'referral.decide') && isOwn(u, r);
     return { actions: own ? actions.filter((a) => a !== 'approve' && a !== 'reject') : actions, own };
   };
   api.get('/referrals/:ref', need('referral.view'), (req, res) => {
     const u = req.user;
     const r = q.findReferral(u, String(req.params.ref));
     res.json({
-      ...r, ...allowedActions(u, r), insurance: insuranceState(r.patient_id),
+      ...r, ...allowedActions(u, r), action_key: actionKey(u, r), insurance: d.can(u.role, 'insurance.view') ? insuranceState(r.patient_id) : undefined,
       documents: d.can(u.role, 'document.view') ? all('SELECT x.*, u.name AS created_by_name FROM documents x JOIN users u ON u.id = x.created_by WHERE referral_id = ? ORDER BY x.id', r.id) : undefined,
       notes: d.can(u.role, 'note.view') ? all('SELECT x.*, u.name AS created_by_name FROM notes x JOIN users u ON u.id = x.created_by WHERE referral_id = ? ORDER BY x.id DESC', r.id) : undefined,
       appointments: d.can(u.role, 'schedule.view') ? q.listAppointments(u, { referral: r.ref }) : undefined,
@@ -304,6 +316,19 @@ export function createApp() {
     });
     res.json({ ok: true });
   });
+  api.post('/referrals/:ref/funding', need('referral.admit'), (req, res) => {
+    const u = req.user;
+    tx(() => {
+      const r = q.findReferral(u, String(req.params.ref));
+      if (!['approved', 'scheduled'].includes(r.status)) throw refuse(`The funding cannot change here because the status is "${r.status_label}".`, 'locked');
+      const to = r.funding === 'self_pay' ? 'insurance' : 'self_pay';
+      const problem = d.checkLength(req.body.reason, 'Reason', 10, 300);
+      if (problem) throw invalid({ reason: problem });
+      run('UPDATE referrals SET funding = ?, version = version + 1, updated_at = ?, updated_by = ? WHERE id = ?', to, nowIso(), u.id, r.id);
+      audit(u, 'Funding changed', 'Referral', r.ref, { patientId: r.patient_id, referralId: r.id, reason: d.cleanText(req.body.reason), changes: [{ field: 'funding', before: d.FUNDING[r.funding as 'insurance'], after: d.FUNDING[to] }] });
+    });
+    res.json({ ok: true });
+  });
   const setStatus = (u: User, r: Row, to: d.ReferralStatus, action: string, reason = '', decided = false) => {
     run(`UPDATE referrals SET status=?, status_reason=?, version=version+1, updated_at=?, updated_by=?${decided ? ', decided_by=?, decided_at=?' : ''} WHERE id=?`, to, reason, nowIso(), u.id, ...(decided ? [u.id, nowIso()] : []), r.id);
     audit(u, action, 'Referral', r.ref, { patientId: r.patient_id, referralId: r.id, reason, changes: [{ field: 'status', before: d.REFERRAL_STATUS[r.status as d.ReferralStatus], after: d.REFERRAL_STATUS[to] }] });
@@ -317,12 +342,15 @@ export function createApp() {
     tx(() => {
       const r = q.findReferral(u, String(req.params.ref));
       const { actions, own } = allowedActions(u, r);
-      if (own && ['approve', 'reject'].includes(action)) throw refuse('You created this referral, so another Admissions Manager must decide it.', 'own_referral');
+      if (own && ['approve', 'reject'].includes(action)) throw refuse('You created or edited this referral, so another Admissions Manager must decide it.', 'own_referral');
       if (!actions.includes(action)) {
         const by = r.decided_by_name && ['approve', 'reject'].includes(action) ? ` ${r.decided_by_name} already decided it.` : '';
         throw refuse(`This action is not possible while the status is "${r.status_label}".${by}`, 'wrong_status');
       }
-      if (Number(req.body.version) !== r.version) throw refuse(`${r.updated_by_name} changed this referral after you opened it. Close this dialog, read the current details and then decide.`, 'stale');
+      if (String(req.body.version) !== actionKey(u, r)) {
+        const what = String(req.body.version).split('.')[0] === String(r.version) ? 'A note or a booking was added or changed' : `${r.updated_by_name} changed this referral`;
+        throw refuse(`${what} after you opened it. Close this dialog, read the current details and then decide.`, 'stale');
+      }
       const reason = d.cleanText(req.body.reason);
       if (['reject', 'resubmit', 'withdraw'].includes(action)) {
         const problem = d.checkLength(reason, action === 'resubmit' ? 'Note' : 'Reason', 10, 500);
@@ -333,7 +361,7 @@ export function createApp() {
       if (action === 'admit') {
         const first = q.listAppointments(u, { referral: r.ref, state: 'booked' })[0];
         if (first.date > today(first.zone)) throw refuse(`The appointment is on ${first.day_label}. Admission is possible from that date.`, 'too_early');
-        if (r.funding !== 'self_pay' && !insuranceState(r.patient_id).verified) throw refuse('No verified insurance policy. Ask Billing to verify a policy, or mark the referral as self-pay.', 'no_cover');
+        if (r.funding !== 'self_pay' && !insuranceState(r.patient_id).verified) throw refuse('No verified insurance policy that is valid today. Ask Billing to verify a policy, or change the funding to self-pay.', 'no_cover');
       }
       if (action === 'withdraw') {
         for (const a of all(`SELECT * FROM appointments WHERE referral_id = ? AND state = 'booked'`, r.id)) {
@@ -414,11 +442,11 @@ export function createApp() {
     });
     res.status(201).json({ ok: true });
   });
-  const findBooked = (u: User, id: number, version: unknown) => {
+  const findBooked = (u: User, id: number, version: unknown, cancel = false) => {
     const a = q.listAppointments(u, {}).find((x) => x.id === id);
     if (!a) throw notAvailable();
     if (a.state !== 'booked') throw refuse('This appointment is already cancelled.');
-    if (a.referral_status !== 'scheduled') throw refuse('This appointment can no longer change, because the patient was admitted.');
+    if (a.referral_status !== 'scheduled' && !(cancel && a.upcoming)) throw refuse('This appointment can no longer change, because the patient was admitted.');
     if (Number(version) !== a.version) throw refuse('This appointment was changed by someone else. Reload to see the current time.', 'stale');
     return a;
   };
@@ -438,10 +466,10 @@ export function createApp() {
     const problem = d.checkLength(req.body.reason, 'Reason', 5, 300);
     if (problem) throw invalid({ reason: problem });
     tx(() => {
-      const a = findBooked(u, Number(req.params.id), req.body.version);
+      const a = findBooked(u, Number(req.params.id), req.body.version, true);
       run(`UPDATE appointments SET state='cancelled', cancel_reason=?, version=version+1 WHERE id=?`, d.cleanText(req.body.reason), a.id);
       audit(u, 'Cancelled', 'Appointment', a.ref, { patientId: a.patient_id, referralId: a.referral_id, reason: d.cleanText(req.body.reason), changes: [{ field: 'appointment', before: describe(a.start_utc, { name: a.room, zone: a.zone, facility: a.facility }), after: 'Cancelled' }] });
-      if (!get(`SELECT id FROM appointments WHERE referral_id = ? AND state = 'booked'`, a.referral_id)) setStatus(u, q.findReferral(u, a.ref), 'approved', 'Returned to scheduling');
+      if (a.referral_status === 'scheduled' && !get(`SELECT id FROM appointments WHERE referral_id = ? AND state = 'booked'`, a.referral_id)) setStatus(u, q.findReferral(u, a.ref), 'approved', 'Returned to scheduling');
     });
     res.json({ ok: true });
   });
@@ -478,7 +506,7 @@ export function createApp() {
       if (!changes.length) return;
       const back = i.status === 'verified' && changes.some((c) => c.field === 'payer' || c.field === 'member_id');
       if (back) changes.push({ field: 'verification', before: 'Verified', after: 'Pending' });
-      run('UPDATE policies SET payer=?, member_id=?, holder=?, group_no=?, start_date=?, end_date=?, status=?, version=version+1 WHERE id=?', v.payer, v.member_id, v.holder, v.group_no, v.start_date, v.end_date, back ? 'pending' : i.status, i.id);
+      run(`UPDATE policies SET payer=?, member_id=?, holder=?, group_no=?, start_date=?, end_date=?, version=version+1${back ? ", status='pending', status_by=NULL, status_at=NULL" : ''} WHERE id=?`, v.payer, v.member_id, v.holder, v.group_no, v.start_date, v.end_date, i.id);
       audit(u, 'Policy edited', 'Policy', i.mrn, { patientId: i.patient_id, changes });
     });
     res.json({ ok: true });

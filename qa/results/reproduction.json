@@ -378,6 +378,411 @@
   "date": "2026-12-28"
  },
  {
+  "id": "WF-015",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Referrals offered: 12 of 15. Chosen: Choose…",
+   "shots": [
+    {
+     "file": "WF-015-before-1.png",
+     "caption": "Opened from REF-1026, but the referral is not in the list"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Referrals offered: 15 of 15. Chosen: Winterbourne, Tabitha · REF-1026 · Residential Programme",
+   "shots": [
+    {
+     "file": "WF-015-after-1.png",
+     "caption": "REF-1026 is chosen"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-016",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Second consent: accepted. Page of the Billing User after the withdrawal: Tabitha Winterbourne",
+   "shots": [
+    {
+     "file": "WF-016-before-1.png",
+     "caption": "The Billing User still sees the record after the withdrawal"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Second consent: refused, There is already an active consent for Billing User until 2027-03-31. Withdraw it first.. Page of the Billing User after the withdrawal: Record not available",
+   "shots": [
+    {
+     "file": "WF-016-after-1.png",
+     "caption": "The withdrawal ends the access of the Billing User"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-017",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Insurance status on the page: Insurance Verified. In the data: yes",
+   "shots": [
+    {
+     "file": "WF-017-before-1.png",
+     "caption": "REF-1014 as Records Viewer with the insurance status"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Insurance status on the page: none. In the data: no",
+   "shots": [
+    {
+     "file": "WF-017-after-1.png",
+     "caption": "REF-1014 as Records Viewer without the insurance status"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-018",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Message: No verified insurance policy. Ask Billing to verify a policy, or mark the referral as self-pay. Controls on the page to change the funding: none",
+   "shots": [
+    {
+     "file": "WF-018-before-1.png",
+     "caption": "The message recommends self-pay, but there is no way to change it"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Change funding is offered and the referral is self-pay now",
+   "shots": [
+    {
+     "file": "WF-018-after-1.png",
+     "caption": "The funding was changed to self-pay with a reason"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-019",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Status: Admitted. Controls for the booking of 18 December: none",
+   "shots": [
+    {
+     "file": "WF-019-before-1.png",
+     "caption": "No control to release the future booking"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Status: Admitted. Controls for the booking of 18 December: Cancel booking",
+   "shots": [
+    {
+     "file": "WF-019-after-1.png",
+     "caption": "The future booking can be cancelled after admission"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-020",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Policy valid from 1 June 2027. Result: Admitted",
+   "shots": [
+    {
+     "file": "WF-020-before-1.png",
+     "caption": "Admitted, although the cover starts on 1 June 2027"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Policy valid from 1 June 2027. Result: No verified insurance policy that is valid today. Ask Billing to verify a policy, or change the funding to self-pay.",
+   "shots": [
+    {
+     "file": "WF-020-after-1.png",
+     "caption": "The admission is refused"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-021",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Address in the form after login: 17 Invented Lane, Sampletown",
+   "shots": [
+    {
+     "file": "WF-021-before-1.png",
+     "caption": "The typed address is gone after the login"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Address in the form after login: 7 Kept Road",
+   "shots": [
+    {
+     "file": "WF-021-after-1.png",
+     "caption": "The typed address is kept"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-022",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Approval: accepted, status Approved",
+   "shots": [
+    {
+     "file": "WF-022-before-1.png",
+     "caption": "Approved, although a note against it was added before"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Approval: A note or a booking was added or changed after you opened it. Close this dialog, read the current details and then decide.",
+   "shots": [
+    {
+     "file": "WF-022-after-1.png",
+     "caption": "The approval is refused because of the new note"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-023",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Dialog: none. Heading: Log in",
+   "shots": [
+    {
+     "file": "WF-023-before-1.png",
+     "caption": "The login page appears at once, the typed name is lost"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Dialog: Log out without saving?. Heading: New patient",
+   "shots": [
+    {
+     "file": "WF-023-after-1.png",
+     "caption": "The application asks before it discards the entry"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-024",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Proposed date after midnight: 2026-12-14",
+   "shots": [
+    {
+     "file": "WF-024-before-1.png",
+     "caption": "Received date proposed after midnight on 15 December 2026"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Proposed date after midnight: 2026-12-15",
+   "shots": [
+    {
+     "file": "WF-024-after-1.png",
+     "caption": "Received date proposed after midnight on 15 December 2026"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-025",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Approve offered to the editor: yes. Status: Approved",
+   "shots": [
+    {
+     "file": "WF-025-before-1.png",
+     "caption": "Edited and approved by the same person"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Approve offered to the editor: no. Status: Pending approval",
+   "shots": [
+    {
+     "file": "WF-025-after-1.png",
+     "caption": "After the edit another manager must decide"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-026",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Screen after Log out: Log in. After reconnecting and reloading: Dashboard",
+   "shots": [
+    {
+     "file": "WF-026-before-1.png",
+     "caption": "The login page appears although the session was not ended"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Screen after Log out: Referrals. After reconnecting and reloading: Referrals",
+   "shots": [
+    {
+     "file": "WF-026-after-1.png",
+     "caption": "The user is told that the log out failed"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-027",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Dialog after Export CSV: none",
+   "shots": [
+    {
+     "file": "WF-027-before-1.png",
+     "caption": "After the timeout nothing visible happens"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Dialog after Export CSV: Your session has ended",
+   "shots": [
+    {
+     "file": "WF-027-after-1.png",
+     "caption": "The login dialog appears"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-028",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Answer: 201 . Policies: 2",
+   "shots": [
+    {
+     "file": "WF-028-before-1.png",
+     "caption": "Two policies with the same identifier after a direct request"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Answer: 422 Choose a payer.. Policies: 1",
+   "shots": [
+    {
+     "file": "WF-028-after-1.png",
+     "caption": "The direct request was refused, one policy exists"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
+  "id": "WF-029",
+  "before": {
+   "build": "1.0.0",
+   "attempts": 3,
+   "reproduced": 3,
+   "observed": "Shown: Insurance Copperleaf Mutual Member identifier CLM778299 · 1 Jul 2025 to open · checked by Osric Penhallow Pending",
+   "shots": [
+    {
+     "file": "WF-029-before-1.png",
+     "caption": "Policy after the correction of the member identifier"
+    }
+   ]
+  },
+  "after": {
+   "build": "1.0.1",
+   "reproduced": false,
+   "observed": "Shown: Insurance Copperleaf Mutual Member identifier CLM778299 · 1 Jul 2025 to open Pending",
+   "shots": [
+    {
+     "file": "WF-029-after-1.png",
+     "caption": "Policy after the correction of the member identifier"
+    }
+   ]
+  },
+  "date": "2026-12-29"
+ },
+ {
   "id": "CTL-01",
   "before": {
    "build": "1.0.0 faulty (CF-01)",

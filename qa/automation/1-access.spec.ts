@@ -16,7 +16,7 @@ tc('AUT-01', async (app, rec) => {
     await signIn(p, USERS[who], PASS);
     await p.getByRole('heading', { name: 'Dashboard' }).waitFor();
     const person = new Person(p, p.context(), app.url, who);
-    rec.is(`${NAME[who]}: heading and role`, `${await person.h1()}, ${await p.locator('.eyebrow').innerText()}`, `Dashboard, ${NAME[who]}`);
+    rec.is(`${NAME[who]}: heading, role, user`, [await person.h1(), await p.locator('.eyebrow').innerText(), await p.locator('.who strong').innerText()], ['Dashboard', NAME[who], USERS[who].split('.').map((x) => x[0].toUpperCase() + x.slice(1)).join(' ')]);
     rec.is(`${NAME[who]}: menu`, await person.menu(), menuFor(who));
     if (who === 'intake') await rec.shot(p, 'Dashboard after login as Intake Coordinator');
     await p.getByRole('button', { name: 'Log out' }).click();
@@ -45,6 +45,15 @@ tc('AUT-03', async (app, rec) => {
   rec.has('Attempt 5', messages[4], 'Too many failed attempts');
   rec.has('Correct password directly afterwards', messages[5], 'Too many failed attempts');
   await rec.shot(p, 'Account locked after five failures');
+  const s = await app.launch({ env: { LOCKOUT_SECONDS: '3' } });
+  const t = await app.guest(s);
+  for (let i = 0; i < 5; i++) { await signIn(t, USERS.intake, 'wrong'); await t.waitForTimeout(150); }
+  await signIn(t, USERS.intake, PASS); await t.waitForTimeout(200);
+  rec.has('Test server with a lock of 3 seconds, during the lock', await alertText(t), 'Too many failed attempts');
+  await t.waitForTimeout(3200);
+  await signIn(t, USERS.intake, PASS);
+  await t.getByRole('heading', { name: 'Dashboard' }).waitFor();
+  rec.note('After the lock: correct password accepted, dashboard shown');
 });
 tc('AUT-04', async (app, rec) => {
   const p = await app.guest();
@@ -262,7 +271,7 @@ tc('RB-06', async (app, rec) => {
     for (const n of await a.page.locator('#content').getByRole('button').or(a.page.locator('#content a.btn')).allInnerTexts()) if (/^(new|edit|book|approve|reject|withdraw|assign|change|log document|save|add|correct|reschedule|cancel|restrict|record|admit|discharge)\b/i.test(n.trim())) offered.push(`${path}: ${n}`);
   }
   rec.is('Controls that change data', offered, []);
-  const requests: [string, string][] = [['POST', '/patients'], ['PUT', '/patients/WF-10001'], ['POST', '/patients/WF-10001/restriction'], ['POST', '/patients/WF-10001/consents'], ['POST', '/consents/1/withdraw'], ['POST', '/patients/WF-10001/policies'], ['PUT', '/policies/1'], ['POST', '/policies/1/status'], ['POST', '/referrals'], ['PUT', '/referrals/REF-1027'], ['POST', '/referrals/REF-1027/clinician'], ['POST', '/referrals/REF-1027/documents'], ['POST', '/referrals/REF-1027/notes'], ['POST', '/appointments'], ['POST', '/appointments/8/reschedule'], ['POST', '/appointments/8/cancel'], ['PATCH', '/users/2'], ['POST', '/admin/reset'], ...['approve', 'reject', 'resubmit', 'withdraw', 'admit', 'discharge'].map((x) => ['POST', `/referrals/REF-1027/actions/${x}`] as [string, string])];
+  const requests: [string, string][] = [['POST', '/patients'], ['PUT', '/patients/WF-10001'], ['POST', '/patients/WF-10001/restriction'], ['POST', '/patients/WF-10001/consents'], ['POST', '/consents/1/withdraw'], ['POST', '/patients/WF-10001/policies'], ['PUT', '/policies/1'], ['POST', '/policies/1/status'], ['POST', '/referrals'], ['PUT', '/referrals/REF-1027'], ['POST', '/referrals/REF-1027/clinician'], ['POST', '/referrals/REF-1027/documents'], ['POST', '/referrals/REF-1027/notes'], ['POST', '/appointments'], ['POST', '/appointments/8/reschedule'], ['POST', '/appointments/8/cancel'], ['POST', '/referrals/REF-1019/funding'], ['PATCH', '/users/2'], ['POST', '/admin/reset'], ...['approve', 'reject', 'resubmit', 'withdraw', 'admit', 'discharge'].map((x) => ['POST', `/referrals/REF-1027/actions/${x}`] as [string, string])];
   const codes = []; for (const [method, path] of requests) codes.push((await a.send(method, path, { ...PATIENT_BODY, ...REF_BODY, version: 1, reason: 'Sent directly for a test.' })).status);
   rec.is(`Answers to ${requests.length} changing requests`, [...new Set(codes)], [403]);
   rec.is('Records unchanged', (await snap()) === before, true);
@@ -305,14 +314,14 @@ tc('RB-08', async (app, rec) => {
   rec.is('Direct requests', [...new Set(codes)], [403]);
 });
 const REQUESTS: [string, string, string, string][] = [
-  ['GET', '/dashboard', 'Dashboard (role-specific)', 'V'], ['GET', '/patients', 'Patients: view', 'V'], ['GET', '/patients/WF-10001', 'Patients: view', 'V'], ['POST', '/patients', 'Patients: create and edit', 'F'], ['PUT', '/patients/WF-10001', 'Patients: create and edit', 'F'],
+  ['GET', '/dashboard', 'Dashboard (role-specific)', 'V'], ['GET', '/lookups', 'Patients: view', 'V'], ['GET', '/bookable-referrals', 'Schedule', 'F'], ['POST', '/referrals/REF-1019/funding', 'Referrals: change funding after approval', 'F'], ['GET', '/patients', 'Patients: view', 'V'], ['GET', '/patients/WF-10001', 'Patients: view', 'V'], ['POST', '/patients', 'Patients: create and edit', 'F'], ['PUT', '/patients/WF-10001', 'Patients: create and edit', 'F'],
   ['POST', '/patients/WF-10001/restriction', 'Patients: set restricted flag', 'F'], ['POST', '/patients/WF-10001/consents', 'Consent records', 'F'], ['POST', '/consents/1/withdraw', 'Consent records', 'F'],
   ['GET', '/referrals', 'Referrals: view', 'V'], ['GET', '/referrals/REF-1027', 'Referrals: view', 'V'], ['GET', '/referrals/export.csv', 'Referral list export', 'V'], ['POST', '/referrals', 'Referrals: create, edit, resubmit, withdraw', 'F'], ['PUT', '/referrals/REF-1027', 'Referrals: create, edit, resubmit, withdraw', 'F'], ['POST', '/referrals/REF-1027/clinician', 'Referrals: create, edit, resubmit, withdraw', 'F'],
   ['POST', '/referrals/REF-1027/actions/withdraw', 'Referrals: create, edit, resubmit, withdraw', 'F'], ['POST', '/referrals/REF-1011/actions/resubmit', 'Referrals: create, edit, resubmit, withdraw', 'F'], ['POST', '/referrals/REF-1011/actions/approve', 'Referrals: approve and reject', 'F'], ['POST', '/referrals/REF-1027/actions/reject', 'Referrals: approve and reject', 'F'],
   ['POST', '/referrals/REF-1014/actions/admit', 'Referrals: admit and discharge', 'F'], ['POST', '/referrals/REF-1005/actions/discharge', 'Referrals: admit and discharge', 'F'], ['POST', '/referrals/REF-1027/documents', 'Document register', 'F'], ['POST', '/referrals/REF-1027/notes', 'Clinical notes', 'F'], ['GET', '/approvals', 'Referrals: approve and reject', 'F'],
   ['GET', '/appointments', 'Schedule', 'V'], ['POST', '/appointments', 'Schedule', 'F'], ['POST', '/appointments/11/reschedule', 'Schedule', 'F'], ['POST', '/appointments/11/cancel', 'Schedule', 'F'],
   ['GET', '/insurance', 'Insurance: policy details', 'V'], ['POST', '/patients/WF-10001/policies', 'Insurance: policy details', 'F'], ['PUT', '/policies/1', 'Insurance: policy details', 'F'], ['POST', '/policies/1/status', 'Insurance: verification status', 'F'],
-  ['GET', '/reports/referrals', 'Report: referral status', 'V'], ['GET', '/reports/appointments', 'Report: appointments', 'V'], ['GET', '/reports/insurance', 'Report: insurance', 'V'],
+  ['GET', '/reports/referrals', 'Report: referral status', 'V'], ['GET', '/reports/appointments', 'Report: appointments', 'V'], ['GET', '/reports/insurance', 'Report: insurance', 'V'], ['GET', '/reports/referrals/export.csv', 'Report: referral status', 'V'], ['GET', '/reports/appointments/export.csv', 'Report: appointments', 'V'],
   ['GET', '/users', 'Users', 'F'], ['PATCH', '/users/2', 'Users', 'F'], ['GET', '/audit', 'Audit log', 'V'], ['POST', '/admin/reset', 'Reset demonstration data', 'F'],
 ];
 tc('RB-09', async (app, rec) => {
@@ -347,11 +356,15 @@ tc('CON-01', async (app, rec) => {
     rec.is(`${NAME[who]}: found in reports, exports and insurance`, HIDDEN.filter((h) => texts.includes(h)), []);
     await a.open('/');
     const count = Number(/(\d+) in total/.exec(await a.text())![1]);
-    rec.yes(`${NAME[who]}: dashboard total`, count < all, `${count} of ${all} referrals`, `less than ${all}`);
+    rec.is(`${NAME[who]}: dashboard total (Admissions Manager: ${all})`, count, who === 'billing' ? 29 : 28);
+    for (const path of ['/patients', '/referrals', ...(who === 'billing' ? ['/insurance'] : [])]) { let text = ''; await a.open(path); for (let page = 1; ; page++) { text += await a.text(); const next = a.button('Next'); if (!(await next.count()) || await next.isDisabled()) break; await next.click(); await a.page.waitForTimeout(350); } rec.is(`${NAME[who]}: found on the pages of ${path}`, HIDDEN.filter((h) => text.includes(h)), []); }
     await a.open('/patients/WF-10014'); const one = await a.h1(); if (who === 'billing') await rec.shot(a.page, 'Restricted record at its direct address');
     await a.open('/referrals/REF-1023');
     rec.is(`${NAME[who]}: direct addresses`, [one, await a.h1()], ['Record not available', 'Record not available']);
   }
+  const v = await app.as('viewer', '/schedule?week=2026-11-23'); await m.open('/schedule?week=2026-11-23');
+  rec.is('Appointment of WF-10024 in the week of 24 November: Admissions Manager, Records Viewer', [(await m.text()).includes('Stonecroft'), (await v.text()).includes('Stonecroft')], [true, false]);
+  rec.is('Appointment report of the Records Viewer contains REF-1010', (await v.send('GET', '/reports/appointments')).text.includes('REF-1010'), false);
 });
 tc('CON-02', async (app, rec) => {
   const b = await app.as('billing', '/reports?type=referrals&status=pending');
@@ -444,4 +457,21 @@ tc('CON-08', async (app, rec) => {
   }
   const p = await b.send('GET', '/patients/WF-10014'); rec.note(`Answer: ${p.status} ${p.body.message}`);
 });
-void act; void FIVE;
+tc('CON-09', async (app, rec) => {
+  const i = await app.as('intake', '/patients/WF-10009'); const d = i.dialog();
+  const record = async (role: string) => { await i.button('Record consent').click(); await d.getByLabel(role).check(); await d.getByLabel('Granted on').fill('2026-12-14'); await d.getByLabel('Expires on').fill('2027-06-30'); await d.getByLabel('How it was obtained').selectOption('Signed form'); await d.getByRole('button', { name: 'Save consent' }).click(); await i.page.waitForTimeout(500); if (!(await d.count())) return 'saved'; const e = (await d.locator('.error').allInnerTexts()).join(' '); await i.page.keyboard.press('Escape'); await d.waitFor({ state: 'detached' }); return e; };
+  rec.has('Second consent for the Billing User', await record('Billing User'), 'already an active consent for Billing User until 2027-03-31'); rec.is('Consent for the Records Viewer', await record('Records Viewer'), 'saved');
+  await i.page.locator('.rows li', { hasText: '31 Mar 2027' }).getByRole('button', { name: 'Withdraw' }).click(); await confirm(i, 'Withdraw consent', 'Patient asked to stop sharing.'); await d.waitFor({ state: 'detached' });
+  const b = await app.as('billing', '/patients/WF-10009'); rec.is('Billing User after the withdrawal', await b.h1(), 'Record not available'); await i.page.waitForTimeout(400); rec.is('New consent for the Billing User', await record('Billing User'), 'saved');
+});
+tc('RB-11', async (app, rec) => {
+  const SECTION: [string, string, 'patient' | 'referral', string][] = [['Insurance: policy details', 'policies', 'patient', 'Insurance'], ['Consent records', 'consents', 'patient', 'Consent'], ['Schedule', 'appointments', 'patient', 'Appointments'], ['Insurance: verification status', 'insurance', 'referral', ''], ['Schedule', 'appointments', 'referral', 'Appointments'], ['Document register', 'documents', 'referral', 'Document register'], ['Clinical notes', 'notes', 'referral', 'Clinical notes'], ['Reason for referral', 'reason', 'referral', '']];
+  for (const who of FIVE) {
+    const a = await app.as(who); const data = { patient: (await a.send('GET', '/patients/WF-10003')).body, referral: (await a.send('GET', '/referrals/REF-1014')).body };
+    await a.open('/patients/WF-10003'); const p = await a.page.locator('.section h2').allInnerTexts(); await a.open('/referrals/REF-1014'); const r = await a.page.locator('.section h2').allInnerTexts(); const facts = await a.page.locator('.facts').first().innerText(); const page = await a.text();
+    const contained: string[] = []; const shown: string[] = []; const allowed: string[] = [];
+    for (const [area, key, where, heading] of SECTION) { const name = `${where} ${key}`; if (level(area, who) !== '–') allowed.push(name); if (key in data[where]) contained.push(name); if (heading ? (where === 'patient' ? p : r).includes(heading) : key === 'insurance' ? /\nInsurance\n(Verified|Pending)/.test(facts) : page.includes('Reason for referral')) shown.push(name); }
+    rec.is(`${NAME[who]}: sections in the data`, contained, allowed); rec.is(`${NAME[who]}: sections on the page`, shown, allowed);
+  }
+});
+void act;

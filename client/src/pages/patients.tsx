@@ -52,7 +52,7 @@ export function DuplicateDialog({ matches, onClose, onConfirm, onUse, confirm = 
 
 export function PatientForm() {
   const { mrn } = useParams();
-  const load = useLoad(mrn ? `/patients/${mrn}` : null);
+  const load = useLoad(mrn ? `/patients/${mrn}` : null, { keepAfterLogin: true });
   if (mrn) return <Loaded load={load}>{(p) => <PatientEditor key={p.version} patient={p} reload={load.reload} />}</Loaded>;
   return <PatientEditor />;
 }

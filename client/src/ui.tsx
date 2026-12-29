@@ -1,7 +1,7 @@
 import { cloneElement, useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { Link, useBlocker, useNavigate, useSearchParams } from 'react-router';
 import { AlertTriangle, ArrowDown, ArrowUp, ChevronsUpDown, X } from 'lucide-react';
-import { ApiFailure, showStamp, type Data } from './api.ts';
+import { ApiFailure, download, showStamp, type Data } from './api.ts';
 import type { FieldErrors } from '../../shared/domain.ts';
 
 const TONE: Record<string, string> = {
@@ -120,7 +120,16 @@ export function useAfterSave() {
   useEffect(() => { if (next) void navigate(next, { replace: true }); }, [next]);
   return { saved: Boolean(next), goTo: setNext };
 }
+/** Number of forms on screen with unsaved changes. Log out and the login dialog ask before they discard them. */
+const unsaved = new Set<symbol>();
+export const hasUnsaved = () => unsaved.size > 0;
 export function LeaveGuard({ when }: { when: boolean }) {
+  useEffect(() => {
+    if (!when) return;
+    const mark = Symbol('form');
+    unsaved.add(mark);
+    return () => { unsaved.delete(mark); };
+  }, [when]);
   const blocker = useBlocker(({ currentLocation, nextLocation }) => when && currentLocation.pathname !== nextLocation.pathname);
   useEffect(() => {
     if (!when) return;
@@ -132,6 +141,11 @@ export function LeaveGuard({ when }: { when: boolean }) {
   return <Dialog title="Leave without saving?" onClose={() => blocker.reset()} footer={<><Button onClick={() => blocker.reset()}>Stay on this page</Button><Button kind="danger" onClick={() => blocker.proceed()}>Leave and discard</Button></>}>
     <p>You have unsaved changes on this page. They will be lost if you leave.</p>
   </Dialog>;
+}
+
+export function ExportLink({ href, kind, children }: { href: string; kind: 'primary' | 'secondary'; children: ReactNode }) {
+  const [error, setError] = useState('');
+  return <><a className={`btn ${kind}`} href={href} onClick={(e) => { e.preventDefault(); setError(''); download(href).catch((f: ApiFailure) => { if (f.status !== 401) setError(f.message); }); }}>{children}</a>{error && <span className="error" role="alert">{error}</span>}</>;
 }
 
 export type Column = { key: string; label: string; sort?: boolean; render?: (row: Data) => ReactNode; className?: string };

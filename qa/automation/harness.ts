@@ -1,6 +1,7 @@
 import { test as base, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { spawn, type ChildProcess } from 'node:child_process';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { TEST_CASES } from '../data/test-cases.mjs';
 
@@ -14,6 +15,24 @@ export const FAULT_FOR: Record<string, string> = { 'RB-03': 'CF-01', 'INS-05': '
 
 export type Server = { url: string; child: ChildProcess; stop: () => Promise<void>; output: () => string };
 let nextPort = 0;
+/** Content of a downloaded file. */
+export async function readDownload(file: { saveAs: (path: string) => Promise<void> }) {
+  const path = resolve(TMP, `downloads/${randomUUID()}`);
+  await file.saveAs(path);
+  return readFileSync(path, 'utf8');
+}
+/** Text of all pages of a PDF, and the number of text parts outside the printable width. */
+export async function readPdf(pdf: Uint8Array) {
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const doc = await getDocument({ data: new Uint8Array(pdf), verbosity: 0 }).promise;
+  let text = ''; let beyond = 0;
+  for (let i = 1; i <= doc.numPages; i++) {
+    const page = await doc.getPage(i);
+    const width = page.getViewport({ scale: 1 }).width;
+    for (const it of (await page.getTextContent()).items as { str: string; transform: number[]; width: number }[]) { text += `${it.str} `; if (it.str.trim() && it.transform[4] + it.width > width - 20) beyond++; }
+  }
+  return { pages: doc.numPages, text: text.replace(/\s+/g, ' ').trim(), beyond };
+}
 export async function startServer(options: { root?: string; env?: Record<string, string>; db?: string; faults?: string[]; script?: string } = {}): Promise<Server> {
   const port = Number(process.env.PORT_BASE ?? 4500) + (Number(process.env.TEST_PARALLEL_INDEX ?? 0) * 40) + (nextPort++ % 40);
   mkdirSync(resolve(TMP, 'db'), { recursive: true });
@@ -39,19 +58,22 @@ export const SIX: Who[] = ['intake', 'manager', 'clinician', 'billing', 'viewer'
 export const FIVE: Who[] = ['intake', 'manager', 'clinician', 'billing', 'viewer'];
 export const NAME: Record<string, string> = { intake: 'Intake Coordinator', intake2: 'Intake Coordinator', manager: 'Admissions Manager', manager2: 'Admissions Manager', clinician: 'Clinician', billing: 'Billing User', viewer: 'Records Viewer', admin: 'System Administrator' };
 
+/** Counts how a case worked: screens opened and requests sent without a screen. */
+export const usage = { screens: 0, requests: 0 };
 export type Answer = { status: number; body: any; text: string };
 export class Person {
   page: Page; ctx: BrowserContext; url: string; who: Who;
   constructor(page: Page, ctx: BrowserContext, url: string, who: Who) { this.page = page; this.ctx = ctx; this.url = url; this.who = who; }
   /** Sends a request directly, without the screen, with the session of this person. */
   async send(method: string, path: string, data?: unknown): Promise<Answer> {
+    usage.requests++;
     const res = await this.ctx.request.fetch(`${this.url}/api${path}`, { method, data: data as object, headers: { 'X-Wrenfield': '1' }, failOnStatusCode: false });
     const text = await res.text();
     let body: any = null;
     try { body = JSON.parse(text); } catch { /* CSV */ }
     return { status: res.status(), body, text };
   }
-  async open(path: string) { await this.page.goto(this.url + path); await this.page.locator('.skeleton').first().waitFor({ state: 'detached' }).catch(() => {}); await this.page.locator('h1').first().waitFor(); }
+  async open(path: string) { usage.screens++; await this.page.goto(this.url + path); await this.page.locator('.skeleton').first().waitFor({ state: 'detached' }).catch(() => {}); await this.page.locator('h1').first().waitFor(); }
   h1 = async () => (await this.page.locator('h1').first().innerText()).trim();
   status = async () => (await this.page.locator('.status-line .badge').innerText()).trim();
   text = async () => await this.page.locator('#content').innerText();
@@ -148,7 +170,7 @@ export function tc(id: string, body: Body, options: { timeout?: number } = {}) {
     };
     const app: App = {
       url: sut.url, browser, launch: async (o) => { const s = await startServer(o); extra.push(s); return s; },
-      guest: async (s, o) => { const c = await make(o); const p = await c.newPage(); await p.goto((s ?? sut).url); return p; },
+      guest: async (s, o) => { const c = await make(o); const p = await c.newPage(); await p.goto((s ?? sut).url); usage.screens++; return p; },
       as: async (who, path, s) => { const c = await make(); const url = (s ?? sut).url; await signIn(c, url, who); const person = new Person(await c.newPage(), c, url, who); if (path) await person.open(path); return person; },
       reset: async () => { const c = await make(); await signIn(c, sut.url, 'admin'); await c.request.post(`${sut.url}/api/admin/reset`, { headers: { 'X-Wrenfield': '1' } }); },
     };
@@ -156,6 +178,7 @@ export function tc(id: string, body: Body, options: { timeout?: number } = {}) {
     let stopped = '';
     try {
       await app.reset();
+      usage.screens = 0; usage.requests = 0;
       await body(app, rec);
     } catch (error) {
       stopped = String((error as Error).message ?? error).replace(/\u001b\[[0-9;]*m/g, '').split('\n').slice(0, 6).join(' ').slice(0, 600);
@@ -165,6 +188,7 @@ export function tc(id: string, body: Body, options: { timeout?: number } = {}) {
       mkdirSync(dir, { recursive: true });
       writeFileSync(resolve(dir, `${id}.json`), JSON.stringify({
         id, run: RUN, build: `${meta.version}${meta.faulty ? ` faulty (${Object.keys(meta.faults).length === 10 && FAULTS ? FAULT_FOR[id] : 'all'})` : ''}`, browser: `${testInfo.project.name} ${browser.version()}`, status: failed ? 'Failed' : 'Passed',
+        method: usage.screens && usage.requests ? 'Automated browser execution with server requests' : usage.screens ? 'Automated browser execution' : 'Automated server requests',
         actual: rec.actual, differences: rec.failures, stopped, evidence: rec.shots, startedAt: started.toISOString(), durationMs: Date.now() - started.getTime(),
       }, null, 1));
       for (const c of contexts) await c.close().catch(() => {});

@@ -79,7 +79,9 @@ tc('PAT-08', async (app, rec) => {
   await set('Restricted', 'yes'); rec.is('Restricted patients', await total(a), 5); await set('Open referral', 'yes'); rec.is('Restricted with an open referral', await total(a), 5);
   await set('Open referral', 'no'); rec.is('Restricted without an open referral', await total(a).catch(() => 0), 0);
   await a.button('Clear filters').click(); await a.page.waitForTimeout(300); const sort = async () => { await a.button(/Date of birth/).click(); await a.page.waitForTimeout(350); return (await a.page.locator('tbody tr').first().innerText()).split('\t')[0].trim(); };
-  rec.is('First row, oldest first', await sort(), 'Stillwater, Ambrose'); rec.is('First row, youngest first', await sort(), 'Merriweather, Calliope');
+  rec.is('First row by date of birth, both directions', [await sort(), await sort()], ['Stillwater, Ambrose', 'Merriweather, Calliope']);
+  const by = async (name: RegExp) => { const out: string[] = []; for (let k = 0; k < 2; k++) { await a.button(name).click(); await a.page.waitForTimeout(350); out.push((await a.page.locator('tbody tr').first().innerText()).split('\t').slice(0, 2).map((x) => x.replace('Restricted', '').trim()).join(' ')); } return out; };
+  rec.is('First row by patient number', await by(/Patient number/), ['Larkspur, Odette WF-10001', 'Harrowgate, Quentin WF-10028']); rec.is('First row by name', await by(/^Name/), ['Applegarth, Rufus WF-10010', 'Wynterset, Alaric WF-10026']); rec.is('First row by last update', await by(/Last update/), ['Harrowgate, Quentin WF-10028', 'Millbrook, Seraphina WF-10027']);
   await a.button('Next').click(); await a.page.waitForTimeout(200); await a.button('Next').click(); await a.page.waitForTimeout(300); rec.has('Page', await a.page.locator('.pager > span').first().innerText(), 'page 3 of 3');
   await set('Restricted', 'yes'); rec.is('Rows after setting a filter on page 3', await a.page.locator('tbody tr').count(), 5);
 });
@@ -153,7 +155,7 @@ tc('INT-07', async (app, rec) => {
   const a = await app.as('intake'); await start(a, 'calliope'); const p = a.page.getByLabel('Referring provider'); const list = async () => (await p.locator('option').allInnerTexts()).slice(1).sort();
   await fillReferral(a.page, { source: 'External provider' }); rec.is('External list', await list(), ['Old Quarry Hospital, Social Work', 'Provider Alpha (fictional)', 'Saltmarsh Community Clinic', 'Thistle Lane Counselling']);
   await p.selectOption('Provider Alpha (fictional)'); await fillReferral(a.page, { source: 'Internal department' }); rec.is('Provider after changing the source', await p.inputValue(), ''); rec.is('Internal list', await list(), ['Community Outreach Desk', 'Night Helpline', 'Outpatient Assessment Team']);
-  const x = await a.send('POST', '/referrals', { ...REF_BODY, source_type: 'internal', provider_id: 1 }); const y = await a.send('POST', '/referrals', { ...REF_BODY, provider_id: 5 }); rec.is('Direct requests: wrong type, inactive provider', [x.status, y.status], [422, 422]);
+  const x = await a.send('POST', '/referrals', { ...REF_BODY, source_type: 'internal', provider_id: 1 }); const y = await a.send('POST', '/referrals', { ...REF_BODY, provider_id: 5 }); const z = await a.send('POST', '/referrals', { ...REF_BODY, source_type: 'clinician', provider_id: 9 }); rec.is('Direct requests: wrong type, inactive provider, unknown source type', [x.status, y.status, z.status], [422, 422, 422]);
 });
 tc('INT-08', async (app, rec) => {
   const a = await app.as('intake'); const programmes = ['Partial Day Programme', 'Intensive Outpatient'];
@@ -165,7 +167,8 @@ tc('INT-09', async (app, rec) => {
 });
 tc('INT-10', async (app, rec) => {
   const a = await app.as('intake'); await start(a, 'larkspur'); await fillReferral(a.page, REFERRAL); await a.button('Save referral').click(); rec.has('Second referral, same programme', await alertText(a.page), 'REF-1027'); await rec.shot(a.page, 'Second open referral for the same programme is refused');
-  await fillReferral(a.page, { programme: 'Intensive Outpatient' }); rec.note(`Other programme: saved as ${await saveReferral(a)}`); await act(a, 'REF-1027', 'Withdraw', 'Entered twice by mistake.'); await start(a, 'larkspur'); await fillReferral(a.page, REFERRAL); rec.note(`Same programme after withdrawal: saved as ${await saveReferral(a)}`); rec.is('Status', await a.status(), 'Pending approval');
+  await fillReferral(a.page, { programme: 'Intensive Outpatient' }); const other = await saveReferral(a); rec.note(`Other programme: saved as ${other}`); await a.open(`/referrals/${other}/edit`); await fillReferral(a.page, { programme: 'Residential Programme' }); await a.button('Save changes').click(); rec.has('Edit to the same programme', await alertText(a.page), 'REF-1027'); await act(a, 'REF-1027', 'Withdraw', 'Entered twice by mistake.'); await start(a, 'larkspur'); await fillReferral(a.page, REFERRAL); rec.note(`Same programme after withdrawal: saved as ${await saveReferral(a)}`); rec.is('Status', await a.status(), 'Pending approval');
+  await start(a, 'fernsby'); await fillReferral(a.page, REFERRAL); const newer = await saveReferral(a); rec.note(`WF-10006: new referral saved as ${newer}`); await a.open('/referrals/REF-1032'); await a.button('Resubmit').click(); await confirm(a, 'Resubmit', 'Patient has agreed by now.'); rec.has('Resubmission of REF-1032', await alertText(a.dialog()), newer);
 });
 tc('INT-11', async (app, rec) => {
   const a = await app.as('intake', '/referrals/REF-1027/edit'); await fillReferral(a.page, { priority: 'Urgent' }); await a.button('Save changes').click(); await landed(a.page, /REF-1027$/); await a.page.getByText('Edited').first().waitFor(); rec.has('History of REF-1027', (await a.page.locator('.history li').first().innerText()).replace(/\s+/g, ' '), 'Priority');
@@ -194,6 +197,7 @@ tc('INT-15', async (app, rec) => {
 });
 tc('INT-16', async (app, rec) => {
   const a = await app.as('intake', '/referrals'); for (const term of ['REF-1014', 'quill', 'WF-10003']) { await a.page.getByRole('searchbox').fill(term); await a.button('Search').click(); await a.page.waitForTimeout(350); rec.is(`"${term}"`, await refs(a), ['REF-1014']); }
+  await a.button('Clear filters').click(); await a.page.waitForTimeout(250); await a.page.getByLabel('Source').selectOption('internal'); await a.page.waitForTimeout(350); rec.is('Referring providers with source Internal department', [...new Set(await a.page.locator('tbody tr td:nth-child(6)').allInnerTexts())].sort(), ['Community Outreach Desk', 'Night Helpline', 'Outpatient Assessment Team']);
   await a.button('Clear filters').click(); await a.page.waitForTimeout(250); await a.page.getByLabel('Status').selectOption('pending'); await a.page.waitForTimeout(250); await a.page.getByLabel('Priority').selectOption('urgent'); await a.page.waitForTimeout(250); await a.button(/Received/).click(); await a.page.waitForTimeout(350); const before = await refs(a); rec.is('Pending and urgent, by date', before, ['REF-1025', 'REF-1031']);
   await a.page.reload(); await a.page.locator('tbody tr').first().waitFor(); rec.is('After reload', await refs(a), before); await a.link('REF-1025').click(); await a.page.locator('.status-line').waitFor(); await a.page.goBack(); await a.page.locator('tbody tr').first().waitFor(); await a.page.waitForTimeout(300); rec.is('After Back', await refs(a), before); rec.is('Filters after Back', [await a.page.getByLabel('Status').inputValue(), await a.page.getByLabel('Priority').inputValue()], ['pending', 'urgent']);
 });

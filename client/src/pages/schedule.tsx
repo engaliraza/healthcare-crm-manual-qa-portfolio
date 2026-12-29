@@ -45,8 +45,9 @@ export function SchedulePage() {
 export function AppointmentActions({ a, onDone }: { a: Data; onDone: (message: string) => void }) {
   const { user } = useUser();
   const [ask, setAsk] = useState<'move' | 'cancel' | null>(null);
-  if (a.state !== 'booked' || a.referral_status !== 'scheduled' || !can(user.role, 'schedule.edit')) return null;
-  return <span className="inline-actions"><Button onClick={() => setAsk('move')}>Reschedule</Button><Button onClick={() => setAsk('cancel')}>Cancel booking</Button>
+  const open = a.referral_status === 'scheduled';
+  if (a.state !== 'booked' || !(open || a.upcoming) || !can(user.role, 'schedule.edit')) return null;
+  return <span className="inline-actions">{open && <Button onClick={() => setAsk('move')}>Reschedule</Button>}<Button onClick={() => setAsk('cancel')}>Cancel booking</Button>
     {ask === 'cancel' && <ReasonDialog title="Cancel this appointment?" intro={<>{a.patient}, {a.day_label}, {a.start} {a.zone_label}. The room becomes free.</>} label="Reason" confirm="Cancel appointment" danger onClose={() => setAsk(null)} onConfirm={async (reason) => { await api(`/appointments/${a.id}/cancel`, 'POST', { reason, version: a.version }); setAsk(null); onDone('Appointment cancelled.'); }} />}
     {ask === 'move' && <MoveDialog a={a} onClose={() => setAsk(null)} onDone={() => { setAsk(null); onDone('Appointment rescheduled.'); }} />}</span>;
 }
@@ -87,7 +88,7 @@ export function BookPage() {
   const lookups = useLoad('/lookups');
   const f = useForm<Data>({ referral: params.get('referral') ?? '', facility_id: '', room_id: '', date: '', time: '', duration: 60 });
   const { saved, goTo } = useAfterSave();
-  const options = useLoad('/referrals?status=approved,scheduled&sort=patient');
+  const options = useLoad('/bookable-referrals');
   const referral = useLoad(f.values.referral ? `/referrals/${f.values.referral}` : null);
   useEffect(() => {
     const wanted = referral.data?.facility_id;

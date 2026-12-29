@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Download, Printer } from 'lucide-react';
 import { api, showDate, showStamp, toQuery, useLoad, type Data } from '../api.ts';
-import { Button, DateFilter, Dialog, Empty, Field, FormProblems, Loaded, Notice, Page, Section, Select, Table, useForm } from '../ui.tsx';
+import { Button, DateFilter, Dialog, Empty, ExportLink, Field, FormProblems, Loaded, Notice, Page, Section, Select, Table, useForm } from '../ui.tsx';
 import { useUser } from '../shell.tsx';
 import { can, PAYERS, POLICY_STATUS, REFERRAL_STATUS } from '../../../shared/domain.ts';
 
@@ -26,7 +26,7 @@ export function ReportsPage() {
   const date = (k: string, label: string) => <DateFilter label={label} value={filters[k]} onChange={(v) => put(k, v)} />;
   const name = (k: string, v: string) => ({ status: { ...REFERRAL_STATUS, ...(type === 'insurance' ? POLICY_STATUS : {}) }, facility: FACILITIES }[k] as Record<string, string> | undefined)?.[v] ?? (k === 'from' || k === 'to' ? showDate(v) : heading(v));
   const used = KEYS.filter((k) => filters[k]).map((k) => `${{ from: 'From', to: 'To', status: 'Status', facility: 'Facility', state: 'State', payer: 'Payer' }[k]}: ${name(k, filters[k])}`);
-  return <Page title={load.data?.title ?? 'Reports'} actions={<><Button onClick={() => window.print()}><Printer size={15} aria-hidden /> Print</Button><Button onClick={() => setSaving(true)}>Save filters</Button><a className="btn primary" href={`/api/reports/${type}/export.csv${query}`} download><Download size={15} aria-hidden /> Export CSV</a></>}>
+  return <Page title={load.data?.title ?? 'Reports'} actions={<><Button onClick={() => window.print()}><Printer size={15} aria-hidden /> Print</Button><Button onClick={() => setSaving(true)}>Save filters</Button><ExportLink kind="primary" href={`/api/reports/${type}/export.csv${query}`}><Download size={15} aria-hidden /> Export CSV</ExportLink></>}>
     <div className="tabs no-print" role="group" aria-label="Report type">{types.map(([k, label]) => <button key={k} type="button" aria-pressed={k === type} onClick={() => setParams({ type: k })}>{label}</button>)}</div>
     <div className="filters no-print">
       {type !== 'insurance' && <>{date('from', type === 'referrals' ? 'Received from' : 'From')}{date('to', type === 'referrals' ? 'Received to' : 'To')}</>}
@@ -40,7 +40,7 @@ export function ReportsPage() {
       <ul className="counts" aria-label="Counts">{x.counts.map((c: Data) => <li key={c.label}><strong>{c.count}</strong> {c.label}</li>)}<li className="total"><strong>{x.total}</strong> Total</li></ul>
       <Table label={x.title} rows={x.rows.map((r: Data, i: number) => ({ ...r, id: i }))} empty={<Empty title="No record matches these filters." />} columns={x.columns.map((c: Data) => ({ key: c.key, label: heading(c.label), className: c.key === 'reason' || c.key === 'clinical_notes' ? 'long' : ['ref', 'mrn', 'member_id'].includes(c.key) || c.key.endsWith('date') ? 'nowrap' : undefined, render: (r: Data) => (c.key.endsWith('date') ? showDate(r[c.key]) : r[c.key]) }))} />
     </>}</Loaded>}
-    <div className="no-print"><Section title="Your saved reports">{saved.data?.rows.length ? <ul className="rows">{saved.data.rows.map((s: Data) => <li key={s.id}><div><button type="button" className="link" onClick={() => setParams({ type: s.type, ...s.filters, saved: String(s.id) })}>{s.name}</button><span className="muted">{TYPES.find((t) => t[0] === s.type)?.[1]}. Opens with current data and your current access.</span></div><Button onClick={async () => { await api(`/saved-reports/${s.id}`, 'DELETE'); say(`Saved report “${s.name}” deleted.`); void saved.reload(); }}>Delete</Button></li>)}</ul> : <Empty title="No saved reports. Use “Save filters” to keep the current filters under a name." />}</Section></div>
+    <div className="no-print"><Section title="Your saved reports">{saved.data?.rows.length ? <ul className="rows">{saved.data.rows.map((s: Data) => <li key={s.id}><div><button type="button" className="link" onClick={() => setParams({ type: s.type, ...s.filters, saved: String(s.id) })}>{s.name}</button><span className="muted">{TYPES.find((t) => t[0] === s.type)?.[1]}. Opens with current data and your current access.</span></div><Button onClick={async () => { await api(`/saved-reports/${s.id}`, 'DELETE'); say(`Saved report “${s.name}” deleted.`); if (params.get('saved') === String(s.id)) setParams((p) => { p.delete('saved'); return p; }); void saved.reload(); }}>Delete</Button></li>)}</ul> : <Empty title="No saved reports. Use “Save filters” to keep the current filters under a name." />}</Section></div>
     {saving && <SaveDialog type={type} filters={filters} onClose={() => setSaving(false)} onDone={(n) => { setSaving(false); say(`Report “${n}” saved.`); void saved.reload(); }} />}
   </Page>;
 }

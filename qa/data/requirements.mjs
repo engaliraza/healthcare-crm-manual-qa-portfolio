@@ -50,7 +50,7 @@ export const REQUIREMENTS = [
   R('FR-AUT-01', 'BR-03', 'High', 'Log in with username and password', 'A user logs in with a username and password. A failed attempt shows one general message that does not say which of the two was wrong.'),
   R('FR-AUT-02', 'BR-03', 'Medium', 'Temporary lock after repeated failures', 'Five consecutive failed attempts lock the account for 5 minutes, also for the correct password. A successful login before the fifth failure resets the count.'),
   R('FR-AUT-03', 'BR-03', 'High', 'Logout ends the session', 'Logging out ends the session on the server. The Back button or a direct address then leads to the login page and shows no record data.'),
-  R('FR-AUT-04', 'BR-08', 'High', 'Idle timeout keeps typed work', 'A session ends after 30 minutes without activity. The next action asks the user to log in again on the same screen, and values typed in an open form are kept.'),
+  R('FR-AUT-04', 'BR-08', 'High', 'Idle timeout keeps typed work', 'A session ends after 30 minutes without activity. The next action, including an export, asks the user to log in again on the same screen. Values typed in an open form are kept, also if a colleague changed the same record in the meantime.'),
   R('FR-AUT-05', 'BR-03', 'High', 'Deactivated accounts lose access', 'A deactivated account cannot log in, and any open session it has stops working on its next request.'),
   R('FR-AUT-06', 'BR-03', 'High', 'Role-specific navigation', 'The navigation shows only the screens the role may open. Opening the address of any other screen shows a "You do not have access" page and no data.'),
   R('FR-AUT-07', 'BR-03', 'Critical', 'Permissions are enforced on the server', 'A request outside the role is refused by the server even when it is sent directly, without the screen. Nothing changes and nothing is disclosed.'),
@@ -58,7 +58,7 @@ export const REQUIREMENTS = [
   // Dashboard
   R('FR-DSH-01', 'BR-05', 'High', 'Summary figures match their lists', 'Each summary figure on the dashboard equals the number of records in the list it links to, for the logged-in role.'),
   R('FR-DSH-02', 'BR-01', 'Medium', 'Pending approvals panel', 'The Admissions Manager sees referrals awaiting a decision, oldest first, with the number of days waiting.'),
-  R('FR-DSH-03', 'BR-04', 'Medium', 'Upcoming appointments panel', 'Roles with schedule access see booked appointments for the next 7 days in facility time, earliest first. Cancelled appointments are not listed.'),
+  R('FR-DSH-03', 'BR-04', 'Medium', 'Upcoming appointments panel', 'Roles with schedule access see booked appointments that start within the next 7 times 24 hours, in facility time, earliest first. Cancelled appointments are not listed.'),
   R('FR-DSH-04', 'BR-05', 'Medium', 'Referral status chart', 'The chart shows the number of referrals in every status. The bars add up to all referrals the role can see.'),
   R('FR-DSH-05', 'BR-01', 'Medium', 'Actionable task list', 'The task list names work the role can act on, with a count and a link to the matching filtered list. A task with nothing to do is not shown.'),
 
@@ -66,7 +66,7 @@ export const REQUIREMENTS = [
   R('FR-PAT-01', 'BR-01', 'High', 'Create a patient with required fields', 'First name, last name, date of birth and contact phone are required. A refused save marks every missing field with its own message and creates nothing.'),
   R('FR-PAT-02', 'BR-01', 'Medium', 'Date of birth limits', 'The date of birth must be a real calendar date, not in the future and not more than 120 years ago. Today\'s date and exactly 120 years ago are accepted.'),
   R('FR-PAT-03', 'BR-01', 'Medium', 'Contact details format', 'The phone number must have 10 digits after spaces, dots, hyphens, brackets and a leading +1 are ignored. Email is optional; if entered it must have a valid form.'),
-  R('FR-PAT-04', 'BR-01', 'High', 'Duplicate patient warning', 'If a patient with the same first name, last name and date of birth exists, ignoring case and extra spaces, the save stops with a warning that links to the existing record. A second record is created only after explicit confirmation with a reason.'),
+  R('FR-PAT-04', 'BR-01', 'High', 'Duplicate patient warning', 'If a patient with the same first name, last name and date of birth exists, ignoring case and extra spaces, the save stops with a warning that links to the existing record. This applies to new patients and to edits that change the name or date of birth. A second record is saved only after explicit confirmation with a reason of 10 to 300 characters.'),
   R('FR-PAT-05', 'BR-06', 'High', 'Edit a patient record', 'The Intake Coordinator and the Admissions Manager can edit patient details. The same validation applies as on creation and each changed field appears in the history.'),
   R('FR-PAT-06', 'BR-01', 'Medium', 'Search patients', 'Search matches any part of the first name, last name, full name, patient number or phone digits, ignoring case and surrounding spaces. No match shows an empty state with a way to clear the search.'),
   R('FR-PAT-07', 'BR-01', 'Low', 'Filter and sort patients', 'The list can be filtered by open referral and by restricted flag, and sorted by name, patient number, date of birth and last update in both directions.'),
@@ -75,40 +75,40 @@ export const REQUIREMENTS = [
 
   // Referrals
   R('FR-REF-01', 'BR-01', 'High', 'Create a referral', 'An Intake Coordinator or Admissions Manager creates a referral for an existing or a new patient. It is saved as "Pending approval" with creator, date and time, and appears in the approvals queue.'),
-  R('FR-REF-02', 'BR-01', 'High', 'Referral required fields', 'Patient, source type, referring provider, programme, facility, received date and reason for referral are required. The received date is not in the future and not more than 365 days ago. The reason has 10 to 1,000 characters.'),
+  R('FR-REF-02', 'BR-01', 'High', 'Referral required fields', 'Patient, source type, referring provider, programme, facility, received date and reason for referral are required. The received date is not in the future and not more than 365 days ago. Today is the current date in Eastern Time, also when the application stays open past midnight. The reason has 10 to 1,000 characters.'),
   R('FR-REF-03', 'BR-01', 'Medium', 'Source type controls the provider list', 'An external source offers external providers only and an internal source offers internal departments only. Changing the source type clears a provider that no longer fits. Inactive providers are not offered.'),
   R('FR-REF-04', 'BR-01', 'Medium', 'Assign a clinician', 'A clinician from the active internal list can be assigned or changed until the patient is admitted.'),
-  R('FR-REF-05', 'BR-02', 'High', 'Details are locked after approval', 'Referral details can be edited only while the referral is "Pending approval" or "Rejected". After approval only the assigned clinician can change.'),
-  R('FR-REF-06', 'BR-01', 'Low', 'Document register', 'Received documents are listed with type, title, received date and who logged them. This release records the entry only; the screen says that files are not uploaded.'),
-  R('FR-REF-07', 'BR-03', 'Critical', 'Clinical information is limited to clinical and decision roles', 'Clinical notes are written by Clinicians and visible only to Clinicians and Admissions Managers. The reason for referral and all free-text reasons (decisions, withdrawals, cancellations) are visible to those roles and to Intake Coordinators. Billing Users and Records Viewers receive none of these on any surface.'),
+  R('FR-REF-05', 'BR-02', 'High', 'Details are locked after approval', 'Referral details can be edited only while the referral is "Pending approval" or "Rejected". After approval only the assigned clinician can change and, by an Admissions Manager with a reason, the funding.'),
+  R('FR-REF-06', 'BR-01', 'Low', 'Document register', 'Received documents are listed with type, title (3 to 120 characters), received date (not in the future) and who logged them. This release records the entry only; the screen says that files are not uploaded.'),
+  R('FR-REF-07', 'BR-03', 'Critical', 'Clinical information is limited to clinical and decision roles', 'Clinical notes of 10 to 4,000 characters are written by Clinicians and visible only to Clinicians and Admissions Managers. The reason for referral and all free-text reasons (decisions, withdrawals, cancellations) are visible to those roles and to Intake Coordinators. Billing Users and Records Viewers receive none of these on any surface.'),
   R('FR-REF-08', 'BR-01', 'High', 'Referral status model', 'A referral changes status only along the allowed transitions of the status model. Any other change is refused and the record stays as it was.'),
   R('FR-REF-09', 'BR-06', 'Medium', 'Referral history', 'Each status change is listed on the referral with user, date, time and, where one was given, the reason.'),
-  R('FR-REF-10', 'BR-01', 'Medium', 'Find referrals', 'The list can be searched by referral number, patient name and patient number, filtered by status, source, priority and facility, and sorted. The filters stay after a reload and when returning with the Back button.'),
-  R('FR-REF-11', 'BR-01', 'Medium', 'One open referral per programme', 'A patient cannot have two open referrals (Pending approval, Approved, Scheduled or Admitted) for the same programme.'),
+  R('FR-REF-10', 'BR-01', 'Medium', 'Find referrals', 'The list can be searched by referral number, patient name and patient number, filtered by status, source, priority and facility, and sorted by number, patient, programme, facility, priority, received date and status. The filters stay after a reload and when returning with the Back button.'),
+  R('FR-REF-11', 'BR-01', 'Medium', 'One open referral per programme', 'A patient cannot have two open referrals (Pending approval, Approved, Scheduled or Admitted) for the same programme. The rule applies when a referral is created, edited or resubmitted.'),
 
   // Admissions decisions
   R('FR-ADM-01', 'BR-01', 'High', 'Approvals queue', 'The queue lists every referral in "Pending approval", oldest received first, for the Admissions Manager only.'),
   R('FR-ADM-02', 'BR-06', 'High', 'Approve a referral', 'Approval sets the status to "Approved", records approver, date and time, and removes the referral from the queue.'),
   R('FR-ADM-03', 'BR-06', 'High', 'Reject with a reason', 'Rejection requires a reason of 10 to 500 characters. The Intake Coordinator can read the reason on the referral.'),
-  R('FR-ADM-04', 'BR-02', 'High', 'No decision on own referrals', 'An Admissions Manager cannot approve or reject a referral that they created. The screen says why and another manager must decide.'),
+  R('FR-ADM-04', 'BR-02', 'High', 'No decision on own referrals', 'An Admissions Manager cannot approve or reject a referral that they created, edited or resubmitted. The screen says why and another manager must decide.'),
   R('FR-ADM-05', 'BR-06', 'High', 'A decision is made once', 'If a referral was already decided in another session, a second decision is refused and the first decision, its user and its time are kept.'),
   R('FR-ADM-06', 'BR-01', 'Medium', 'Correct and resubmit', 'A rejected referral can be corrected and resubmitted with a note of 10 to 500 characters. It returns to "Pending approval" and the earlier rejection stays in the history.'),
-  R('FR-ADM-07', 'BR-01', 'High', 'Admit a patient', 'A referral can be set to "Admitted" only from "Scheduled", only on or after the appointment date in facility time, and only if the patient has a policy with status "Verified" or the referral is marked as self-pay.'),
+  R('FR-ADM-07', 'BR-01', 'High', 'Admit a patient', 'A referral can be set to "Admitted" only from "Scheduled", only on or after the appointment date in facility time, and only if the patient has a policy with status "Verified" that is valid on that day, or the referral is marked as self-pay.'),
   R('FR-ADM-08', 'BR-01', 'Medium', 'Discharge a patient', 'Only an admitted referral can be discharged. A discharge outcome must be chosen.'),
-  R('FR-ADM-09', 'BR-01', 'Medium', 'Withdraw a referral', 'A referral that is not admitted can be withdrawn with a reason. Booked appointments of that referral are cancelled in the same step.'),
+  R('FR-ADM-09', 'BR-01', 'Medium', 'Withdraw a referral', 'A referral that is not admitted can be withdrawn with a reason of 10 to 500 characters. Booked appointments of that referral are cancelled in the same step.'),
 
-  R('FR-ADM-10', 'BR-06', 'High', 'Decide on current details', 'A status change is refused if the referral was changed after the page was opened. The message says who changed it and asks the user to read the current details. (Added after exploratory testing, defect WF-008.)'),
+  R('FR-ADM-10', 'BR-06', 'High', 'Decide on current details', 'A status change is refused if the details, clinical notes or bookings of the referral changed after the page was opened, as far as the role may see them. The message says what changed and asks the user to read the current details. (Added after exploratory testing, defect WF-008, and extended after review, WF-022.)'),
 
   // Scheduling
-  R('FR-SCH-01', 'BR-04', 'High', 'Book an appointment', 'An approved referral can be booked with facility, room, date, start time and duration. The appointment appears on the schedule, the referral and the patient record, and the referral status becomes "Scheduled".'),
+  R('FR-SCH-01', 'BR-04', 'High', 'Book an appointment', 'An approved referral can be booked with facility, room, date, start time and duration. The appointment appears on the schedule, the referral and the patient record, and the referral status becomes "Scheduled". The form offers every referral that can be booked and proposes its facility.'),
   R('FR-SCH-02', 'BR-02', 'High', 'No booking before approval', 'Booking is refused, from any path, unless the referral is "Approved" or "Scheduled".'),
   R('FR-SCH-03', 'BR-04', 'High', 'No overlapping room bookings', 'Two booked appointments cannot overlap in the same room. An appointment may start at the minute the previous one ends. Cancelled appointments do not block a room.'),
   R('FR-SCH-04', 'BR-04', 'High', 'No overlapping patient bookings', 'One patient cannot have two overlapping appointments, in any room or facility.'),
-  R('FR-SCH-05', 'BR-04', 'Medium', 'Booking window and duration', 'The start must be in the future and at most 180 days ahead, on a quarter hour. The duration is 30, 60, 90 or 120 minutes.'),
+  R('FR-SCH-05', 'BR-04', 'Medium', 'Booking window and duration', 'The start must be in the future and at most 180 calendar days ahead (facility date), on a quarter hour. The duration is 30, 60, 90 or 120 minutes.'),
   R('FR-SCH-06', 'BR-04', 'High', 'Facility time everywhere', 'Appointment times are entered and shown in the local time of the facility with its zone abbreviation, on every screen, report, print and export, whatever the time zone of the browser. If clocks change during an appointment, both ends show their own abbreviation.'),
   R('FR-SCH-07', 'BR-04', 'Medium', 'Clock changes', 'A local time that does not exist because clocks go forward is refused with an explanation. A local time that occurs twice because clocks go back is booked as the first occurrence.'),
-  R('FR-SCH-08', 'BR-06', 'Medium', 'Reschedule', 'Rescheduling releases the old slot, follows the same rules as booking and keeps the old and new time in the history.'),
-  R('FR-SCH-09', 'BR-01', 'Medium', 'Cancel', 'Cancelling requires a reason of 5 to 300 characters and releases the slot. If no booked appointment remains, the referral returns to "Approved" and to the scheduling task list.'),
+  R('FR-SCH-08', 'BR-06', 'Medium', 'Reschedule', 'Rescheduling releases the old slot, follows the same rules as booking and keeps the old and new time in the history. It is refused from a page that shows an outdated time.'),
+  R('FR-SCH-09', 'BR-01', 'Medium', 'Cancel', 'Cancelling requires a reason of 5 to 300 characters and releases the slot. If no booked appointment remains, the referral returns to "Approved" and to the scheduling task list. A future booking can also be cancelled after admission; the referral status then stays as it is.'),
   R('FR-SCH-10', 'BR-04', 'High', 'Simultaneous booking', 'If two users save the same free slot at almost the same time, exactly one appointment exists afterwards and the other user sees a conflict message.'),
 
   // Insurance
@@ -116,18 +116,18 @@ export const REQUIREMENTS = [
   R('FR-INS-02', 'BR-05', 'High', 'Member identifier format', 'Spaces before and after the member identifier are removed and letters are stored in capitals. It then has 6 to 15 letters and digits. Anything else is refused with a clear message.'),
   R('FR-INS-03', 'BR-05', 'High', 'No duplicate policy', 'A patient cannot have two policies with the same payer and the same member identifier, compared after the clean-up in FR-INS-02. The message names the existing policy.'),
   R('FR-INS-04', 'BR-01', 'High', 'Verification status model', 'Allowed changes: Pending to Verified or Not eligible; Verified to Expired; Not eligible to Pending; Expired to Pending. All others are refused.'),
-  R('FR-INS-05', 'BR-02', 'High', 'Entering and verifying are separate', 'Only Billing Users change the verification status. Only Intake Coordinators and Admissions Managers add or correct policy details. Correcting the payer or member identifier of a verified policy returns it to "Pending".'),
+  R('FR-INS-05', 'BR-02', 'High', 'Entering and verifying are separate', 'Only Billing Users change the verification status. Only Intake Coordinators and Admissions Managers add or correct policy details. Correcting the payer or member identifier of a verified policy returns it to "Pending" and removes the name of the person who verified it.'),
   R('FR-INS-06', 'BR-01', 'Medium', 'Policy dates', 'The end date is on or after the start date. A policy whose end date has passed cannot be set to "Verified".'),
   R('FR-INS-07', 'BR-01', 'Low', 'Insurance worklist', 'Billing Users see all policies they may access, filterable by verification status and payer, with pending policies one click away.'),
-  R('FR-INS-08', 'BR-01', 'Medium', 'Status visible where it matters', 'The current verification status is shown on the referral and on the booking form.'),
+  R('FR-INS-08', 'BR-01', 'Medium', 'Status visible where it matters', 'Roles with access to insurance see the current verification status on the referral and on the booking form. A verified policy that is not valid today is named as such.'),
 
   // Consent
-  R('FR-CON-01', 'BR-07', 'High', 'Restrict a record', 'An Admissions Manager can mark a patient as restricted, or remove the mark, with a reason.'),
+  R('FR-CON-01', 'BR-07', 'High', 'Restrict a record', 'An Admissions Manager can mark a patient as restricted, or remove the mark, with a reason of 10 to 300 characters.'),
   R('FR-CON-02', 'BR-07', 'Critical', 'Who sees a restricted record', 'Intake Coordinators, Admissions Managers and Clinicians always see restricted records. Billing Users and Records Viewers see one only while an active consent names their role.'),
   R('FR-CON-03', 'BR-07', 'Critical', 'Same rule on every surface', 'The restriction applies equally to lists, search, dashboard figures, reports, exports, saved reports and direct addresses. A direct address shows the same "Record not available" page as an identifier that does not exist.'),
-  R('FR-CON-04', 'BR-07', 'High', 'Record a consent', 'A consent names at least one role, a granted date that is not in the future, an expiry date on or after it, and how it was obtained.'),
+  R('FR-CON-04', 'BR-07', 'High', 'Record a consent', 'A consent names at least one role, a granted date that is not in the future, an expiry date on or after it, and how it was obtained. A role can have only one active consent, so that a withdrawal really ends the access.'),
   R('FR-CON-05', 'BR-07', 'High', 'Consent expiry', 'A consent is active up to and including its expiry date (Eastern Time) and shows as "Expired" from the next day, without anyone changing it.'),
-  R('FR-CON-06', 'BR-07', 'Critical', 'Consent withdrawal', 'Withdrawing a consent requires a reason and removes access immediately, including in sessions that are already open and in reports saved earlier.'),
+  R('FR-CON-06', 'BR-07', 'Critical', 'Consent withdrawal', 'Withdrawing a consent requires a reason of 5 to 300 characters and removes access immediately, including in sessions that are already open and in reports saved earlier.'),
   R('FR-CON-07', 'BR-07', 'Medium', 'Ended consents stay ended', 'A withdrawn or expired consent cannot be made active again. A new consent must be recorded.'),
 
   // Reporting
@@ -138,7 +138,7 @@ export const REQUIREMENTS = [
   R('FR-REP-05', 'BR-05', 'Medium', 'Safe CSV content', 'Commas, quotation marks, line breaks and accented letters survive the export. A value that a spreadsheet could run as a formula is exported as plain text.'),
   R('FR-REP-06', 'BR-04', 'Medium', 'Appointment report', 'The report lists appointments by date range, facility and state. The date range uses the facility date.'),
   R('FR-REP-07', 'BR-05', 'Low', 'Printable reports', 'The print layout leaves out navigation and buttons and shows the title, filters, date produced and the role that produced it.'),
-  R('FR-REP-08', 'BR-05', 'Medium', 'Saved reports', 'A user can save report filters under a name. Opening a saved report uses current data and the user\'s current permissions. Saved reports are private to their owner.'),
+  R('FR-REP-08', 'BR-05', 'Medium', 'Saved reports', 'A user can save report filters under a name of 3 to 60 characters, used only once per user. Opening a saved report uses current data and the user\'s current permissions. Saved reports are private to their owner.'),
   R('FR-REP-09', 'BR-05', 'Low', 'Date range check', 'A start date later than the end date is refused with a message, and no misleading empty report is shown.'),
   R('FR-REP-10', 'BR-05', 'Medium', 'Insurance report', 'Billing Users and Admissions Managers can report on policies by verification status and payer.'),
 
@@ -159,15 +159,16 @@ export const REQUIREMENTS = [
   R('NFR-03', 'BR-08', 'High', 'Keyboard operation', 'Every control can be reached and used with the keyboard, focus is visible, and dialogs keep focus inside, close with Escape and return focus to the control that opened them.'),
   R('NFR-04', 'BR-08', 'Medium', 'Accessible labels and contrast', 'Fields have labels, errors are linked to their field, status is never shown by colour alone, and an automated axe-core scan reports no serious or critical issue on the main screens.'),
   R('NFR-05', 'BR-05', 'High', 'Data persistence', 'Saved data is still present after a page reload, a new login and a server restart.'),
-  R('NFR-06', 'BR-08', 'High', 'Failure and double submit', 'If a save fails because the server cannot be reached, a message appears, typed values are kept and the user can try again. Pressing Save twice quickly creates one record.'),
-  R('NFR-07', 'BR-08', 'Medium', 'Unsaved changes warning', 'Leaving a form with unsaved changes asks for confirmation. Leaving an unchanged form does not.'),
+  R('NFR-06', 'BR-08', 'High', 'Failure and double submit', 'A screen shows that it is loading, and a failed load can be repeated. If a save fails because the server cannot be reached, a message appears, typed values are kept and the user can try again. Pressing Save twice quickly creates one record.'),
+  R('NFR-07', 'BR-08', 'Medium', 'Unsaved changes warning', 'Leaving a form with unsaved changes asks for confirmation. Logging out and closing the login dialog after a timeout count as leaving. Leaving an unchanged form does not ask.'),
+  R('NFR-08', 'BR-05', 'High', 'Controlled faults are separate', 'The normal application contains no active controlled fault, and no setting, address or screen can switch one on. The faulty build is started separately, uses its own port and data file, and shows a banner on every screen.'),
 ];
 
 // Business rules: decision logic that several requirements rely on.
 export const RULES = [
   { id: 'RULE-01', title: 'Allowed referral transitions', refs: ['FR-REF-08', 'FR-ADM-02', 'FR-ADM-03', 'FR-ADM-06', 'FR-ADM-07', 'FR-ADM-08', 'FR-ADM-09', 'FR-SCH-01', 'FR-SCH-09'], text: 'Pending approval → Approved, Rejected, Withdrawn. Rejected → Pending approval, Withdrawn. Approved → Scheduled (by booking), Withdrawn. Scheduled → Approved (last booking cancelled), Admitted, Withdrawn. Admitted → Discharged. Discharged and Withdrawn are final.' },
-  { id: 'RULE-02', title: 'Own-referral rule', refs: ['FR-ADM-04'], text: 'Decision allowed = role is Admissions Manager AND user is not the creator of the referral.' },
-  { id: 'RULE-03', title: 'Admission gate', refs: ['FR-ADM-07'], text: 'Admission allowed = status is Scheduled AND facility date ≥ appointment date AND (a policy is Verified OR funding is Self-pay).' },
+  { id: 'RULE-02', title: 'Own-referral rule', refs: ['FR-ADM-04'], text: 'Decision allowed = role is Admissions Manager AND the user has not created, edited or resubmitted the referral.' },
+  { id: 'RULE-03', title: 'Admission gate', refs: ['FR-ADM-07'], text: 'Admission allowed = status is Scheduled AND facility date ≥ appointment date AND (a policy is Verified and today lies between its start and end date OR funding is Self-pay).' },
   { id: 'RULE-04', title: 'Overlap test', refs: ['FR-SCH-03', 'FR-SCH-04'], text: 'Two booked appointments overlap when each starts before the other ends. Touching end and start is not an overlap.' },
   { id: 'RULE-05', title: 'Restricted visibility', refs: ['FR-CON-02', 'FR-CON-03', 'FR-CON-05'], text: 'Visible = record is not restricted OR role is Intake Coordinator, Admissions Manager or Clinician OR an unwithdrawn consent names the role and granted date ≤ today ≤ expiry date.' },
   { id: 'RULE-06', title: 'Policy identity', refs: ['FR-INS-02', 'FR-INS-03'], text: 'Policy key = patient + payer + member identifier after trimming and capitalising.' },
@@ -187,6 +188,7 @@ export const MATRIX = [
   ['Reason for referral', 'F', 'F', 'V', '–', '–', '–', 'RULE-08'],
   ['Referrals: approve and reject', '–', 'F', '–', '–', '–', '–', 'Not own referrals, RULE-02'],
   ['Referrals: admit and discharge', '–', 'F', '–', '–', '–', '–', ''],
+  ['Referrals: change funding after approval', '–', 'F', '–', '–', '–', '–', ''],
   ['Document register', 'F', 'F', 'F', '–', 'V', '–', ''],
   ['Clinical notes', '–', 'V', 'F', '–', '–', '–', 'RULE-08'],
   ['Schedule', 'F', 'F', 'V', '–', 'V', '–', ''],
@@ -271,6 +273,6 @@ export const OPEN_QUESTIONS = [
 export const RESOLVED_QUESTIONS = [
   { q: 'May a Billing User edit insurance details or only view them?', a: 'View details, change verification status only (FR-INS-05).' },
   { q: 'May an Intake Coordinator export clinical notes?', a: 'No. Clinical notes are limited to Clinicians and Admissions Managers (FR-REF-07).' },
-  { q: 'May an Admissions Manager approve a referral they created themselves?', a: 'No (FR-ADM-04).' },
+  { q: 'May an Admissions Manager approve a referral they created themselves?', a: 'No, and not one they edited either (FR-ADM-04).' },
   { q: 'Is a date of birth of today accepted?', a: 'Yes (FR-PAT-02, ASM-05).' },
 ];

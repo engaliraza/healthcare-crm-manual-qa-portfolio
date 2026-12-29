@@ -25,8 +25,19 @@ export async function api<T = Data>(path: string, method = 'GET', body?: unknown
   throw new ApiFailure(res.status, data);
 }
 
+/** Downloads a CSV file. A session that has ended leads to the login dialog, as everywhere else. */
+export async function download(path: string) {
+  const res = await fetch(path).catch(() => { throw new ApiFailure(0, { message: 'The server cannot be reached. No file was exported.' }); });
+  if (!res.ok) { const body = await res.json().catch(() => ({})); if (res.status === 401) signal('session-ended'); throw new ApiFailure(res.status, body); }
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(await res.blob());
+  link.download = /filename="(.+?)"/.exec(res.headers.get('content-disposition') ?? '')?.[1] ?? 'export.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+}
+
 /** Loads data for a screen and exposes loading, error and reload. */
-export function useLoad<T = Data>(path: string | null) {
+export function useLoad<T = Data>(path: string | null, options: { keepAfterLogin?: boolean } = {}) {
   const [state, setState] = useState<{ data?: T; error?: ApiFailure; loading: boolean }>({ loading: Boolean(path) });
   const latest = useRef(0);
   const reload = useCallback(async () => {
@@ -41,10 +52,12 @@ export function useLoad<T = Data>(path: string | null) {
     }
   }, [path]);
   useEffect(() => { void reload(); }, [reload]);
+  const keep = options.keepAfterLogin && Boolean(state.data);
   useEffect(() => {
+    if (keep) return;
     window.addEventListener('session-restored', reload);
     return () => window.removeEventListener('session-restored', reload);
-  }, [reload]);
+  }, [reload, keep]);
   return { ...state, reload };
 }
 

@@ -1,5 +1,5 @@
 import { all, get, type Row } from './db.ts';
-import { local, today } from './clock.ts';
+import { local, nowIso, today } from './clock.ts';
 import { faulty } from './faults.ts';
 import { notAvailable, type User } from './http.ts';
 import { ALWAYS_SEES_RESTRICTED, CONSENT_ROLES, POLICY_STATUS, PRIORITY, REFERRAL_STATUS, SOURCE, can, clean, formatPhone, hiddenFields, nameKey, phoneDigits, type Permission } from '../shared/domain.ts';
@@ -93,7 +93,7 @@ export function shapeAppointment(a: Row): Row {
   const [from, to] = [start.toFormat('ZZZZ'), end.toFormat('ZZZZ')];
   // When clocks change during the appointment, both ends show their own abbreviation.
   const time_label = from === to ? `${start.toFormat('HH:mm')}–${end.toFormat('HH:mm')} ${from}` : `${start.toFormat('HH:mm')} ${from}–${end.toFormat('HH:mm')} ${to}`;
-  return { ...a, time_label, zone_range: from === to ? from : `${from}/${to}`, patient: `${a.last_name}, ${a.first_name}`, date: start.toISODate(), start: start.toFormat('HH:mm'), end: end.toFormat('HH:mm'), end_date: end.toISODate(), zone_label: start.toFormat('ZZZZ'), day_label: start.setLocale('en-US').toFormat('ccc d LLL yyyy'), state_label: a.state === 'booked' ? 'Booked' : 'Cancelled' };
+  return { ...a, upcoming: a.start_utc > nowIso(), time_label, zone_range: from === to ? from : `${from}/${to}`, patient: `${a.last_name}, ${a.first_name}`, date: start.toISODate(), start: start.toFormat('HH:mm'), end: end.toFormat('HH:mm'), end_date: end.toISODate(), zone_label: start.toFormat('ZZZZ'), day_label: start.setLocale('en-US').toFormat('ccc d LLL yyyy'), state_label: a.state === 'booked' ? 'Booked' : 'Cancelled' };
 }
 export const APPOINTMENT_SQL = `SELECT a.*, r.ref, r.status AS referral_status, p.id AS patient_id, p.mrn, p.first_name, p.last_name, p.restricted, ro.name AS room, f.id AS facility_id, f.name AS facility, f.zone
   FROM appointments a JOIN referrals r ON r.id = a.referral_id JOIN patients p ON p.id = r.patient_id JOIN rooms ro ON ro.id = a.room_id JOIN facilities f ON f.id = ro.facility_id`;

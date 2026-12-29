@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Download } from 'lucide-react';
 import { api, showDate, showStamp, useLoad, type Data } from '../api.ts';
-import { Badge, Button, Empty, Facts, Field, Filters, FormProblems, History, LeaveGuard, Loaded, Notice, Page, Pager, ReasonDialog, Restricted, Section, Select, Table, useAfterSave, useForm, type Column } from '../ui.tsx';
+import { Badge, Button, Empty, ExportLink, Facts, Field, Filters, FormProblems, History, LeaveGuard, Loaded, Notice, Page, Pager, ReasonDialog, Restricted, Section, Select, Table, useAfterSave, useForm, type Column } from '../ui.tsx';
 import { useUser } from '../shell.tsx';
 import { DuplicateDialog, EMPTY_PATIENT, PatientFields, patientQuery } from './patients.tsx';
 import { AppointmentActions } from './schedule.tsx';
@@ -19,7 +19,7 @@ export function ReferralList() {
   const { user } = useUser();
   const [params] = useSearchParams();
   const load = useLoad(`/referrals?${params}`);
-  return <Page title="Referrals" actions={<><a className="btn secondary" href={`/api/referrals/export.csv?${params}`} download><Download size={15} aria-hidden /> Export CSV</a>{can(user.role, 'referral.edit') && <Link className="btn primary" to="/referrals/new">New referral</Link>}</>}>
+  return <Page title="Referrals" actions={<><ExportLink href={`/api/referrals/export.csv?${params}`} kind="secondary"><Download size={15} aria-hidden /> Export CSV</ExportLink>{can(user.role, 'referral.edit') && <Link className="btn primary" to="/referrals/new">New referral</Link>}</>}>
     <Filters search="Referral number, patient or patient number" filters={[{ key: 'status', label: 'Status', options: REFERRAL_STATUS }, { key: 'source', label: 'Source', options: SOURCE }, { key: 'priority', label: 'Priority', options: PRIORITY }, { key: 'facility', label: 'Facility', options: { 1: 'Riverside', 2: 'Mesa' } }]} />
     {params.get('note') === 'none' && <Notice>Showing referrals without a clinical note.</Notice>}
     <Loaded load={load} rows={10}>{(x) => <><Table label="Referrals" columns={COLUMNS} rows={x.rows} empty={<Empty title="No referral matches."><p>Change the search or clear the filters.</p></Empty>} /><Pager {...x as { page: number; pages: number; total: number }} noun="referral" /></>}</Loaded>
@@ -31,9 +31,9 @@ export function Approvals() {
   const { user, meta } = useUser();
   return <Page title="Approvals">
     <p className="lead">Referrals waiting for a decision, oldest received first.</p>
-    <label className="check"><input type="checkbox" checked={params.get('own') === 'hide'} onChange={(e) => setParams(e.target.checked ? { own: 'hide' } : {})} /> Hide referrals that I created</label>
+    <label className="check"><input type="checkbox" checked={params.get('own') === 'hide'} onChange={(e) => setParams(e.target.checked ? { own: 'hide' } : {})} /> Hide referrals that I created or edited</label>
     <Loaded load={load}>{(x) => <><Table label="Referrals waiting for approval" rows={x.rows} empty={<Empty title="No referral is waiting for a decision." />} columns={[...COLUMNS.slice(0, 7).map((c) => ({ ...c, sort: false })), { key: 'received_date', label: 'Received', render: (r) => showDate(r.received_date) },
-      { key: 'wait', label: 'Waiting', render: (r) => { const n = Math.round((Date.parse(meta.today) - Date.parse(r.received_date)) / 864e5); return n === 0 ? 'Today' : `${n} ${n === 1 ? 'day' : 'days'}`; } }, { key: 'by', label: 'Created by', render: (r) => (r.created_by === user.id ? 'You (another manager decides)' : r.created_by_name) }]} />
+      { key: 'wait', label: 'Waiting', render: (r) => { const n = Math.round((Date.parse(meta.today) - Date.parse(r.received_date)) / 864e5); return n === 0 ? 'Today' : `${n} ${n === 1 ? 'day' : 'days'}`; } }, { key: 'by', label: 'Created by', render: (r) => `${r.created_by === user.id ? 'You' : r.created_by_name}${r.own ? ' (another manager decides)' : ''}` }]} />
       <div className="pager"><span>{x.rows.length} waiting</span></div></>}</Loaded>
   </Page>;
 }
@@ -41,7 +41,7 @@ export function Approvals() {
 export function ReferralForm() {
   const { ref } = useParams();
   const lookups = useLoad('/lookups');
-  const load = useLoad(ref ? `/referrals/${ref}` : null);
+  const load = useLoad(ref ? `/referrals/${ref}` : null, { keepAfterLogin: true });
   return <Loaded load={lookups}>{(l) => ref ? <Loaded load={load}>{(r) => ['pending', 'rejected'].includes(r.status) ? <Editor key={r.version} lookups={l} referral={r} reload={load.reload} /> : <Page title={`Edit ${ref}`}><Notice tone="warn">Referral details are locked because the status is “{r.status_label}”.</Notice><Link to={`/referrals/${ref}`}>Back to the referral</Link></Page>}</Loaded> : <Editor lookups={l} />}</Loaded>;
 }
 function Editor({ lookups, referral, reload }: { lookups: Data; referral?: Data; reload?: () => void }) {
@@ -103,7 +103,7 @@ function PatientPicker({ value, error, onPick }: { value: string; error?: string
   useEffect(() => { if (value && !before.current) change.current?.focus(); before.current = value; }, [value]);
   if (value) return <div className="chosen"><div>{chosen.data ? <><strong>{chosen.data.last_name}, {chosen.data.first_name}</strong><span className="muted">{value} · born {showDate(chosen.data.dob)}</span></> : chosen.error ? <span className="error">Patient {value} is not available.</span> : 'Loading…'}</div><Button ref={change} onClick={() => onPick('')}>Change patient</Button></div>;
   return <><Field label="Find patient" required error={error} hint="Type at least two characters of the name, patient number or phone."><input type="search" value={term} onChange={(e) => setTerm(e.target.value)} autoComplete="off" onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} /></Field>
-    {found.data && (found.data.rows.length ? <ul className="rows pick" aria-label="Matching patients">{found.data.rows.map((p: Data) => <li key={p.mrn}><div><strong>{p.name}</strong><span className="muted">{p.mrn} · born {showDate(p.dob)}</span></div><Button onClick={() => onPick(p.mrn)} aria-label={`Select ${p.name}`}>Select</Button></li>)}</ul> : <Empty title="No patient matches. Choose “New patient” to register one." />)}</>;
+    {found.data && (found.data.rows.length ? <ul className="rows pick" aria-label="Matching patients">{found.data.rows.map((p: Data) => <li key={p.mrn}><div><strong>{p.name}</strong><span className="muted">{p.mrn} · born {showDate(p.dob)}</span></div><Button onClick={() => onPick(p.mrn)} aria-label={`Select ${p.name}`}>Select</Button></li>)}{found.data.total > found.data.rows.length && <li><span className="hint">{found.data.rows.length} of {found.data.total} patients. Type more to narrow the list.</span></li>}</ul> : <Empty title="No patient matches. Choose “New patient” to register one." />)}</>;
 }
 
 const STAGES = ['pending', 'approved', 'scheduled', 'admitted', 'discharged'] as const;
@@ -130,10 +130,10 @@ export function ReferralDetail() {
       {(r.actions as Action[]).filter((a) => a !== 'withdraw' && a !== 'reject').map((a) => <Button key={a} kind="primary" onClick={() => setAsk(a)}>{TRANSITIONS[a].label}</Button>)}</>}>
       <div className="status-line"><Badge>{r.status_label}</Badge>
         {at >= 0 ? <ol className="stages" aria-label="Progress">{STAGES.map((s, i) => <li key={s} className={i < at ? 'done' : i === at ? 'now' : ''} aria-current={i === at ? 'step' : undefined}>{REFERRAL_STATUS[s]}</li>)}</ol> : r.status_reason && <span>“{r.status_reason}”</span>}</div>
-      {r.own && <Notice>You created this referral, so another Admissions Manager must decide it.</Notice>}
+      {r.own && <Notice>You created or edited this referral, so another Admissions Manager must decide it.</Notice>}
       <div className="cols">
         <div>
-          <Section title="Referral details"><Facts items={[['Source', `${r.source}: ${r.provider}`], ['Programme', r.programme], ['Facility', r.facility], ['Received', showDate(r.received_date)], ['Priority', <Badge>{PRIORITY[r.priority as 'urgent']}</Badge>], ['Funding', FUNDING[r.funding as 'insurance']], ['Insurance', <Badge>{r.insurance.label}</Badge>], ['Created', `${showStamp(r.created_at)}, ${r.created_by_name}`],
+          <Section title="Referral details"><Facts items={[['Source', `${r.source}: ${r.provider}`], ['Programme', r.programme], ['Facility', r.facility], ['Received', showDate(r.received_date)], ['Priority', <Badge>{PRIORITY[r.priority as 'urgent']}</Badge>], ['Funding', <Funding r={r} onDone={done} />], ...(r.insurance ? [['Insurance', <Badge>{r.insurance.label}</Badge>] as [string, React.ReactNode]] : []), ['Created', `${showStamp(r.created_at)}, ${r.created_by_name}`],
             ...(r.decided_at ? [['Decided', `${showStamp(r.decided_at)}, ${r.decided_by_name}`] as [string, string]] : []), ['Assigned clinician', <Clinician r={r} onDone={() => done('Clinician assigned.')} />]]} />
             {'reason' in r && <div className="prose"><h3>Reason for referral</h3><p>{r.reason}</p></div>}</Section>
           {r.notes && <Section title="Clinical notes">{can(user.role, 'note.add') && <NoteForm refNo={r.ref} onDone={() => done('Clinical note saved.')} />}{r.notes.length ? <ul className="notes">{r.notes.map((n: Data) => <li key={n.id}><p>{n.body}</p><span className="muted">{n.created_by_name}, {showStamp(n.created_at)}</span></li>)}</ul> : <Empty title="No clinical notes yet." />}</Section>}
@@ -144,9 +144,18 @@ export function ReferralDetail() {
         </div>
         <div><Section title="History"><History rows={r.history} /></Section></div>
       </div>
-      {ask && <ReasonDialog {...ASK[ask]} confirm={TRANSITIONS[ask].label} onClose={() => { setAsk(null); void load.reload(); }} onConfirm={async (reason) => { await api(`/referrals/${r.ref}/actions/${ask}`, 'POST', { reason, version: r.version }); done(`${r.ref} is now “${REFERRAL_STATUS[TRANSITIONS[ask].to]}”.`); }} />}
+      {ask && <ReasonDialog {...ASK[ask]} confirm={TRANSITIONS[ask].label} onClose={() => { setAsk(null); void load.reload(); }} onConfirm={async (reason) => { await api(`/referrals/${r.ref}/actions/${ask}`, 'POST', { reason, version: r.action_key }); done(`${r.ref} is now “${REFERRAL_STATUS[TRANSITIONS[ask].to]}”.`); }} />}
     </Page>;
   }}</Loaded>;
+}
+function Funding({ r, onDone }: { r: Data; onDone: (m: string) => void }) {
+  const { user } = useUser();
+  const [open, setOpen] = useState(false);
+  const now = FUNDING[r.funding as 'insurance'];
+  const other = r.funding === 'self_pay' ? FUNDING.insurance : FUNDING.self_pay;
+  if (!can(user.role, 'referral.admit') || !['approved', 'scheduled'].includes(r.status)) return <>{now}</>;
+  return <span className="inline-actions">{now} <button type="button" className="link" onClick={() => setOpen(true)}>Change funding</button>
+    {open && <ReasonDialog title={`Change funding to ${other.toLowerCase()}?`} intro={`The funding changes from “${now}” to “${other}”. The change is recorded in the history.`} label="Reason" confirm="Change funding" onClose={() => setOpen(false)} onConfirm={async (reason) => { await api(`/referrals/${r.ref}/funding`, 'POST', { reason }); setOpen(false); onDone('Funding changed.'); }} />}</span>;
 }
 function Clinician({ r, onDone }: { r: Data; onDone: () => void }) {
   const { user } = useUser();
@@ -170,6 +179,7 @@ function DocumentForm({ refNo, onDone }: { refNo: string; onDone: () => void }) 
   const { meta } = useUser();
   const f = useForm<Data>({ type: '', title: '', received_date: meta.today });
   return <form ref={f.form} className="mini" noValidate onSubmit={(e) => { e.preventDefault(); void f.submit(() => ({}), async () => { await api(`/referrals/${refNo}/documents`, 'POST', f.values); f.setValues({ type: '', title: '', received_date: meta.today }); onDone(); }); }}>
+    <LeaveGuard when={f.values.title.trim() !== ''} />
     <FormProblems errors={f.errors} failure={f.failure} />
     <div className="grid three"><Field label="Document type" error={f.errors.type}><Select options={DOCUMENT_TYPES} empty="Choose…" {...f.bind('type')} /></Field><Field label="Title" error={f.errors.title}><input {...f.bind('title')} /></Field><Field label="Received" error={f.errors.received_date}><input type="date" {...f.bind('received_date')} /></Field></div><Button type="submit" busy={f.busy}>Log document</Button></form>;
 }

@@ -1,9 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router';
 import { CalendarDays, ClipboardCheck, FileBarChart, FileText, LayoutDashboard, LogOut, Menu, ScrollText, ShieldCheck, UserCog, Users } from 'lucide-react';
 import { api, ApiFailure, showStamp, useLoad, type Data } from './api.ts';
-import { Button, Dialog, Field, Loading, Notice } from './ui.tsx';
-import { can, ROLE_LABEL, type Permission, type Role } from '../../shared/domain.ts';
+import { Button, Dialog, Field, hasUnsaved, Loading, Notice } from './ui.tsx';
+import { can, ORG_ZONE, ROLE_LABEL, type Permission, type Role } from '../../shared/domain.ts';
 
 type User = { id: number; username: string; name: string; role: Role };
 type Meta = { version: string; faulty: boolean; now: string; today: string };
@@ -51,6 +51,8 @@ export function Shell({ children }: { children: ReactNode }) {
   const [message, setMessage] = useState('');
   const [open, setOpen] = useState(false);
   const [goHome, setGoHome] = useState(false);
+  const [ask, setAsk] = useState(false);
+  const [discard, setDiscard] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -65,6 +67,9 @@ export function Shell({ children }: { children: ReactNode }) {
     return () => { window.removeEventListener('session-ended', ended); window.removeEventListener('access-changed', refresh); };
   }, [refresh]);
   useEffect(() => { setOpen(false); if (user) void refresh(); }, [location.pathname]);
+  // The date can change while the application stays open. It is worked out from the server time and the time that has passed since.
+  const loadedAt = useRef(Date.now());
+  useEffect(() => { loadedAt.current = Date.now(); }, [meta.data]);
   useEffect(() => { if (!message) return; const t = setTimeout(() => setMessage(''), 6000); return () => clearTimeout(t); }, [message]);
 
   useEffect(() => { if (goHome) { void navigate('/', { replace: true }); setGoHome(false); } }, [goHome]);
@@ -79,9 +84,15 @@ export function Shell({ children }: { children: ReactNode }) {
       <p className="fiction">Fictional demonstration. All people, organisations and records are invented. The accounts are listed in the project README.</p>
     </main></>;
 
-  const logout = async () => { await api('/logout', 'POST').catch(() => {}); setUser(null); navigate('/', { replace: true }); };
+  const logout = async () => {
+    setAsk(false);
+    try { await api('/logout', 'POST'); } catch { return setMessage('The server cannot be reached. You are still logged in. Try again.'); }
+    setUser(null); setGoHome(true);
+  };
+  const time = new Date(Date.parse(meta.data.now) + Date.now() - loadedAt.current);
+  const now: Meta = { ...meta.data, now: time.toISOString(), today: new Intl.DateTimeFormat('en-CA', { timeZone: ORG_ZONE }).format(time) };
   const items = NAV.filter((n) => !n.need || n.need.some((p) => can(user.role, p)));
-  return <Ctx.Provider value={{ user, meta: meta.data, say: setMessage }}>
+  return <Ctx.Provider value={{ user, meta: now, say: setMessage }}>
     <a className="skip" href="#content">Skip to content</a>
     {meta.data.faulty && <FaultBanner />}
     <div className="layout">
@@ -89,18 +100,20 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="brand"><Mark /><div><strong>Wrenfield</strong><span>Admissions</span></div>
           <button type="button" className="icon-btn menu" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><Menu size={20} /></button></div>
         <nav aria-label="Main">{items.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'}><n.icon size={17} aria-hidden />{n.label}</NavLink>)}</nav>
-        <div className="who"><div><strong>{user.name}</strong><span>{ROLE_LABEL[user.role]}</span></div><button type="button" className="btn quiet" onClick={logout}><LogOut size={15} aria-hidden /> Log out</button></div>
+        <div className="who"><div><strong>{user.name}</strong><span>{ROLE_LABEL[user.role]}</span></div><button type="button" className="btn quiet" onClick={() => (hasUnsaved() ? setAsk(true) : void logout())}><LogOut size={15} aria-hidden /> Log out</button></div>
       </div></aside>
       <div className="main">
         <main id="content" key={`${user.id}-${user.role}`}>{goHome ? null : children}</main>
-        <footer className="foot"><span>Fictional demonstration. All records are invented.</span><span>Version {meta.data.version}{meta.data.faulty ? ' faulty' : ''} · Demonstration clock, loaded {showStamp(meta.data.now)}</span></footer>
+        <footer className="foot"><span>Fictional demonstration. All records are invented.</span><span>Version {meta.data.version}{meta.data.faulty ? ' faulty' : ''} · Demonstration clock {showStamp(now.now)}</span></footer>
       </div>
     </div>
     <div className="toast" role="status" aria-live="polite">{message && <div>{message}</div>}</div>
-    {expired && <Dialog title="Your session has ended" onClose={() => { setExpired(false); setUser(null); }}>
+    {ask && <Dialog title="Log out without saving?" onClose={() => setAsk(false)} footer={<><Button onClick={() => setAsk(false)}>Stay logged in</Button><Button kind="danger" onClick={logout}>Log out and discard</Button></>}><p>You have unsaved changes on this page. They will be lost if you log out.</p></Dialog>}
+    {expired && <Dialog title="Your session has ended" onClose={() => { if (hasUnsaved() && !discard) return setDiscard(true); setDiscard(false); setExpired(false); setUser(null); setGoHome(true); }}>
       <p>Log in again to continue where you were. What you typed on this page is kept.</p>
+      {discard && <Notice tone="warn">You have unsaved changes. Close once more to discard them and go to the login page.</Notice>}
       <LoginForm fixedUser={user.username} onDone={(u) => {
-        setExpired(false);
+        setExpired(false); setDiscard(false);
         if (u.id !== user.id) { setUser(u); setGoHome(true); } else window.dispatchEvent(new Event('session-restored'));
       }} />
     </Dialog>}

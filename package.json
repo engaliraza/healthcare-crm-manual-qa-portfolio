@@ -1,6 +1,6 @@
 {
   "name": "wrenfield-admissions-demo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Fictional healthcare admissions CRM used as the system under test in a manual QA portfolio. All data is invented.",
   "type": "module",
