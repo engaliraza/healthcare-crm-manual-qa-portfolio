@@ -256,7 +256,7 @@ The pictures were taken from the running fictional application. The two pictures
 
 ## Execution of the final build
 
-Run R7-release. The complete record of every case, including those without a picture, is in [the result file](../qa/results/R7-release.json).
+Run R10-release. The complete record of every case, including those without a picture, is in [the result file](../qa/results/R10-release.json).
 
 | Picture | Test case |
 |---|---|
@@ -336,15 +336,16 @@ Run R7-release. The complete record of every case, including those without a pic
 | <a href="execution/EV-156_UX-16_question-before-logging-out-with-unsaved-work.png"><img src="execution/EV-156_UX-16_question-before-logging-out-with-unsaved-work.png" width="400" alt="Question before logging out with unsaved work"></a><br>EV-156: Question before logging out with unsaved work | UX-16 Log out with unsaved work or without a connection |
 | <a href="execution/EV-157_CMP-01_schedule-in-chrome.png"><img src="execution/EV-157_CMP-01_schedule-in-chrome.png" width="400" alt="Schedule in Chrome"></a><br>EV-157: Schedule in Chrome | CMP-01 Main workflow in Google Chrome |
 | <a href="execution/EV-158_CMP-02_schedule-in-edge.png"><img src="execution/EV-158_CMP-02_schedule-in-edge.png" width="400" alt="Schedule in Edge"></a><br>EV-158: Schedule in Edge | CMP-02 Main workflow in Microsoft Edge |
-| <a href="execution/EV-159_CMP-04_schedule-in-webkit.png"><img src="execution/EV-159_CMP-04_schedule-in-webkit.png" width="400" alt="Schedule in WebKit"></a><br>EV-159: Schedule in WebKit | CMP-04 Main workflow in the WebKit engine |
-| <a href="execution/EV-160_SMK-02_banner-of-the-controlled-faulty-build.png"><img src="execution/EV-160_SMK-02_banner-of-the-controlled-faulty-build.png" width="400" alt="Banner of the controlled faulty build"></a><br>EV-160: Banner of the controlled faulty build | SMK-02 Controlled faults are absent from the normal build |
-| <a href="execution/EV-161_E2E-01_complete-history-from-creation-to-discharge.png"><img src="execution/EV-161_E2E-01_complete-history-from-creation-to-discharge.png" width="400" alt="Complete history from creation to discharge"></a><br>EV-161: Complete history from creation to discharge | E2E-01 Full life of a referral with a rejection on the way |
+| <a href="execution/EV-159_CMP-03_schedule-in-firefox.png"><img src="execution/EV-159_CMP-03_schedule-in-firefox.png" width="400" alt="Schedule in Firefox"></a><br>EV-159: Schedule in Firefox | CMP-03 Main workflow in Firefox |
+| <a href="execution/EV-160_CMP-04_schedule-in-webkit.png"><img src="execution/EV-160_CMP-04_schedule-in-webkit.png" width="400" alt="Schedule in WebKit"></a><br>EV-160: Schedule in WebKit | CMP-04 Main workflow in the WebKit engine |
+| <a href="execution/EV-161_SMK-02_banner-of-the-controlled-faulty-build.png"><img src="execution/EV-161_SMK-02_banner-of-the-controlled-faulty-build.png" width="400" alt="Banner of the controlled faulty build"></a><br>EV-161: Banner of the controlled faulty build | SMK-02 Controlled faults are absent from the normal build |
+| <a href="execution/EV-162_E2E-01_complete-history-from-creation-to-discharge.png"><img src="execution/EV-162_E2E-01_complete-history-from-creation-to-discharge.png" width="400" alt="Complete history from creation to discharge"></a><br>EV-162: Complete history from creation to discharge | E2E-01 Full life of a referral with a rejection on the way |
 
 ## Exported files
 
 | Evidence | File | Defect |
 |---|---|---|
-| EV-162 | [exports/CTL-01-after-referrals.csv](exports/CTL-01-after-referrals.csv) | CTL-01, exported file from the normal application |
-| EV-163 | [exports/CTL-01-before-referrals.csv](exports/CTL-01-before-referrals.csv) | CTL-01, exported file with the fault |
-| EV-164 | [exports/CTL-04-after-appointments.csv](exports/CTL-04-after-appointments.csv) | CTL-04, exported file from the normal application |
-| EV-165 | [exports/CTL-04-before-appointments.csv](exports/CTL-04-before-appointments.csv) | CTL-04, exported file with the fault |
+| EV-163 | [exports/CTL-01-after-referrals.csv](exports/CTL-01-after-referrals.csv) | CTL-01, exported file from the normal application |
+| EV-164 | [exports/CTL-01-before-referrals.csv](exports/CTL-01-before-referrals.csv) | CTL-01, exported file with the fault |
+| EV-165 | [exports/CTL-04-after-appointments.csv](exports/CTL-04-after-appointments.csv) | CTL-04, exported file from the normal application |
+| EV-166 | [exports/CTL-04-before-appointments.csv](exports/CTL-04-before-appointments.csv) | CTL-04, exported file with the fault |

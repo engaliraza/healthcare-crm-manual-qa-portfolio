@@ -22,21 +22,21 @@ Test design, execution, defect reports, retest and a release recommendation for 
 
 A Records Viewer may see that an appointment was cancelled, but not why, because the reason can contain health information. The history hides it correctly. The appointment section of the same page did not. ([WF-011](docs/09-defects.md), Critical, found in an exploratory session after all scripted cases had passed)
 
-| Before, build 0.9.1 | After, build 1.0.1 |
+| Before, build 0.9.1 | After, build 1.0.2 |
 |---|---|
 | ![The appointment section shows the reason: Patient was taken to hospital](evidence/defects/EV-021_WF-011_ref-1018-as-records-viewer.png) | ![The appointment section shows only the cancelled appointment](evidence/defects/EV-022_WF-011_ref-1018-as-records-viewer.png) |
 
-## Results on build 1.0.1
+## Results on build 1.0.2
 
 | Test cases | Executed | Passed | Failed | Blocked | Not executed |
 |---|---|---|---|---|---|
-| 156 | 150 (96.2%) | 150 | 0 | 1 | 5 |
+| 156 | 151 (96.8%) | 151 | 0 | 0 | 5 |
 
 - **92 requirements**, each linked to at least one test case, 82 of them fully verified ([traceability](docs/13-traceability.md)).
 - **30 genuine defects.** Nobody planned them: 6 found by the first execution, 8 by exploratory testing, 15 by a separate AI review of the code, 1 while the suite was prepared for WebKit. Each was reproduced before it was accepted. All are corrected and retested.
 - **10 controlled defects.** They were built into a separate faulty build on purpose, to test the test suite. It detected all of them.
-- **7 runs, 755 recorded executions.** The first run on the untouched build: 90 passed, 44 failed. Eleven more runs were repeated after a correction of the scripts or a new version. They are kept with their failures and the reasons, but not counted ([history](docs/11-results-and-regression.md#execution-history)).
-- **Recommendation: ready for user acceptance testing, not ready for release.** Still needed: three acceptance cases, a check in Firefox and Safari, a screen reader check, and decisions on [six open questions](docs/02-requirements.md#open-questions).
+- **10 runs, 1,194 recorded executions.** The first run on the untouched build: 90 passed, 44 failed. Eleven more runs were replaced after a correction of the scripts or a new version. They are kept with their failures and the reasons, but not counted ([history](docs/11-results-and-regression.md#execution-history)).
+- **Recommendation: ready for user acceptance testing, not ready for release.** Still needed: three acceptance cases, a check in Safari, a screen reader check, and decisions on [six open questions](docs/02-requirements.md#open-questions).
 
 The history is worth more than the pass rate. On build 0.9.1 no scripted case failed, yet AI-assisted exploratory sessions still found seven defects. On the candidate 1.0.0 nearly everything passed, yet a code review still found 15. And on 1.0.1, where everything had passed, another browser engine showed one more.
 
@@ -46,7 +46,7 @@ The history is worth more than the pass rate. On build 0.9.1 no scripted case fa
 |---|---|---|
 | Goal, scope and quality rules | A first draft with 29 cases | Ali Raza |
 | Test design: requirements, scenarios, step-by-step cases | 92 requirements, 156 cases | AI assistant, under these rules |
-| Automated execution | 755 records in 7 runs | Playwright scripts in real browsers, [locally and in GitHub Actions](docs/11-results-and-regression.md#execution-history) |
+| Automated execution | 1,194 records in 10 runs | Playwright scripts in real browsers, [locally and in GitHub Actions](docs/11-results-and-regression.md#execution-history) |
 | Exploratory testing | 8 charters, 8 defects | AI assistant that operated the application step by step ([sessions](docs/10-exploratory-testing.md)) |
 | Code and document reviews | 4 reviews, 15 defects | AI reviewers in a separate context ([review log](docs/14-review-log.md)) |
 | Execution by a person | **None** | |
@@ -83,7 +83,7 @@ The genuine defects are in earlier builds. The scripts repeated each of them thr
 |---|---|
 | [deliverables](deliverables/) | Workbook, [seven PDF reports](deliverables/reports/), [CSV files](deliverables/csv/) for import |
 | [docs](docs/) | [Requirements](docs/02-requirements.md), [user stories](docs/03-user-stories.md), [roles](docs/04-roles-and-permissions.md), [workflows](docs/05-workflows.md), [data dictionary](docs/06-data-dictionary.md), [test strategy](docs/07-test-strategy.md), [exploratory testing](docs/10-exploratory-testing.md), [architecture](docs/12-architecture.md), [review log](docs/14-review-log.md), [from draft to suite](docs/15-from-draft-to-suite.md) |
-| [evidence](evidence/) | Gallery with 165 numbered items, exported files, video |
+| [evidence](evidence/) | Gallery with 166 numbered items, exported files, video |
 | `qa` | Requirements, cases and defects as data, scripts, raw results of every run, including the replaced ones |
 | `client`, `server`, `shared` | The application |
 | `tools` | Programs that build documents, workbook and PDFs from the recorded results |
@@ -92,7 +92,7 @@ The genuine defects are in earlier builds. The scripts repeated each of them thr
 
 - **Fictional.** Names, identifiers, providers and payers are invented. The requirements are invented as well and say nothing about healthcare law, privacy regulation or clinical practice.
 - **AI assistance.** An AI assistant built the application, scripts and documents and carried out the recorded executions and reviews. The method "Human manual execution" exists in the workbook but no result has it.
-- **Not executed:** three acceptance cases, the screen reader case and Safari on Apple devices (CMP-05). **Blocked:** Firefox, whose local test build does not start.
+- **Not executed:** three acceptance cases, the screen reader case and Safari on Apple devices (CMP-05). In the WebKit engine, typing a date could not be tested (REP-10 is blocked there), because that test build ignores typed digits in every date field.
 - **Demonstration time.** The clock of the application starts at Monday 14 December 2026, 09:00 Eastern Time. "Today" in the test cases means that date.
 - **Language.** Application and documents use British English.
 - **One origin.** Requirements, application and tests come from the same project. Independent requirements would find other gaps.

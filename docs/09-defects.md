@@ -5,7 +5,7 @@
 - **30 genuine defects** were found by testing and by a separate AI code review: 6 by the first execution, 8 by exploratory sessions, 15 by the review and 1 while the suite was prepared for another browser engine. Nobody planned them.
 - **10 controlled defects** were built on purpose into a separate faulty build to demonstrate detection. The normal application never contained them.
 
-Every defect was reproduced three times on the build named here and repeated once with the same steps on build 1.0.1. Pictures are in the [evidence gallery](../evidence/README.md#defects-before-and-after), laid-out reports in [Bug Reports (PDF)](../deliverables/reports/Healthcare-CRM-Bug-Reports.pdf).
+Every defect was reproduced three times on the build named here and repeated once with the same steps on build 1.0.2. Pictures are in the [evidence gallery](../evidence/README.md#defects-before-and-after), laid-out reports in [Bug Reports (PDF)](../deliverables/reports/Healthcare-CRM-Bug-Reports.pdf).
 
 ## Genuine defects
 
