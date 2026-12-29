@@ -35,7 +35,7 @@ A Records Viewer may see that an appointment was cancelled, but not why, because
 - **92 requirements**, each linked to at least one test case, 82 of them fully verified ([traceability](docs/13-traceability.md)).
 - **30 genuine defects.** Nobody planned them: 6 found by the first execution, 8 by exploratory testing, 15 by a separate AI review of the code, 1 while the suite was prepared for WebKit. Each was reproduced before it was accepted. All are corrected and retested.
 - **10 controlled defects.** They were built into a separate faulty build on purpose, to test the test suite. It detected all of them.
-- **7 runs, 755 recorded executions.** The first run on the untouched build: 90 passed, 44 failed. Two more runs were replaced and are not counted; one of them had six failures that came from the scripts ([history](docs/11-results-and-regression.md#execution-history)).
+- **7 runs, 755 recorded executions.** The first run on the untouched build: 90 passed, 44 failed. Eleven more runs were repeated after a correction of the scripts or a new version. They are kept with their failures and the reasons, but not counted ([history](docs/11-results-and-regression.md#execution-history)).
 - **Recommendation: ready for user acceptance testing, not ready for release.** Still needed: three acceptance cases, a check in Firefox and Safari, a screen reader check, and decisions on [six open questions](docs/02-requirements.md#open-questions).
 
 The history is worth more than the pass rate. On build 0.9.1 no scripted case failed, yet AI-assisted exploratory sessions still found seven defects. On the candidate 1.0.0 nearly everything passed, yet a code review still found 15. And on 1.0.1, where everything had passed, another browser engine showed one more.
@@ -44,7 +44,7 @@ The history is worth more than the pass rate. On build 0.9.1 no scripted case fa
 
 | Activity | Extent | Done by |
 |---|---|---|
-| Goal, scope, quality rules, draft of 29 cases | | Ali Raza |
+| Goal, scope and quality rules | A first draft with 29 cases | Ali Raza |
 | Test design: requirements, scenarios, step-by-step cases | 92 requirements, 156 cases | AI assistant, under these rules |
 | Automated execution | 755 records in 7 runs | Playwright scripts in real browsers, [locally and in GitHub Actions](docs/11-results-and-regression.md#execution-history) |
 | Exploratory testing | 8 charters, 8 defects | AI assistant that operated the application step by step ([sessions](docs/10-exploratory-testing.md)) |

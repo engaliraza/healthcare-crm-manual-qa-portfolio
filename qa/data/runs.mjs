@@ -18,4 +18,7 @@ export const SUPERSEDED = [
   { id: 'CI-2-chromium', build: '1.0.2', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'All cases passed. Repeated together with the WebKit suite.' },
   { id: 'CI-2-firefox', build: '1.0.2', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'All cases passed. Repeated together with the WebKit suite.' },
   { id: 'CI-2-webkit', build: '1.0.2', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'REP-10 failed, because this browser build ignores typed digits in every date field. An experiment with a plain date field outside the application showed the same. UX-03 failed, because the mark of the browser inside the date field cannot be read from the styles. REP-10 is now blocked there, UX-03 compares pictures.' },
+  { id: 'CI-3-chromium', build: '1.0.2', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'SCH-01 failed, because the script read the booking form before the list of referrals had arrived. Afterwards the whole suite ran with random delays in every answer of the server, to find such places in advance.' },
+  { id: 'CI-3-firefox', build: '1.0.2', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'All cases passed. Repeated together with the Chromium suite.' },
+  { id: 'CI-3-webkit', build: '1.0.2', platform: 'Ubuntu 26.04, GitHub Actions', reading: 'No failure, REP-10 blocked. Repeated together with the Chromium suite.' },
 ];

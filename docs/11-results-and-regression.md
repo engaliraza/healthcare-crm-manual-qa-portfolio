@@ -61,7 +61,7 @@ No result was produced by a person. 78 of the 150 passed cases have a text recor
 | [R6-final](../qa/results/R6-final.json) | 1.0.1 | 151 | 150 | 0 | 1 | No failure. A first attempt had six failures and PAT-01 was repeated once, all because of the timing of the scripts. A review then questioned seven checks or labels, so R7 followed. |
 | [R7-release](../qa/results/R7-release.json) | 1.0.1 | 151 | 150 | 0 | 1 | No failure. The application is the same as in R6, only checks and labels of the scripts were corrected. Last run on Windows. |
 
-The 7 runs contain 755 records. Two more runs were replaced by a later one. They are kept, but no figure in this portfolio counts them:
+The 7 runs contain 755 records. 11 more runs were replaced by a later one, because a script was corrected or a new version was released. They are kept with their failures, but no figure in this portfolio counts them:
 
 | Replaced run | Build | Records | Passed | Failed | Blocked | Reading |
 |---|---|---|---|---|---|---|
@@ -73,6 +73,9 @@ The 7 runs contain 755 records. Two more runs were replaced by a later one. They
 | [CI-2-chromium](../qa/results/superseded/CI-2-chromium.json) | 1.0.2 | 151 | 151 | 0 | 0 | All cases passed. Repeated together with the WebKit suite. |
 | [CI-2-firefox](../qa/results/superseded/CI-2-firefox.json) | 1.0.2 | 144 | 144 | 0 | 0 | All cases passed. Repeated together with the WebKit suite. |
 | [CI-2-webkit](../qa/results/superseded/CI-2-webkit.json) | 1.0.2 | 144 | 142 | 2 | 0 | REP-10 failed, because this browser build ignores typed digits in every date field. An experiment with a plain date field outside the application showed the same. UX-03 failed, because the mark of the browser inside the date field cannot be read from the styles. REP-10 is now blocked there, UX-03 compares pictures. |
+| [CI-3-chromium](../qa/results/superseded/CI-3-chromium.json) | 1.0.2 | 151 | 150 | 1 | 0 | SCH-01 failed, because the script read the booking form before the list of referrals had arrived. Afterwards the whole suite ran with random delays in every answer of the server, to find such places in advance. |
+| [CI-3-firefox](../qa/results/superseded/CI-3-firefox.json) | 1.0.2 | 144 | 144 | 0 | 0 | All cases passed. Repeated together with the Chromium suite. |
+| [CI-3-webkit](../qa/results/superseded/CI-3-webkit.json) | 1.0.2 | 144 | 143 | 0 | 1 | No failure, REP-10 blocked. Repeated together with the Chromium suite. |
 
 Single cases that were repeated within a run: PAT-01 in R6-final. Repeated. First attempt: Failed (Form: observed Patients, required New patient). The script read the heading before the page had changed, while the computer was fully loaded. The reading was corrected and the case was repeated.
 

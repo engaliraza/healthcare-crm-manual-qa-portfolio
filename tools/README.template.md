@@ -35,7 +35,7 @@ A Records Viewer may see that an appointment was cancelled, but not why, because
 - **{{requirements}} requirements**, each linked to at least one test case, {{verified}} of them fully verified ([traceability](docs/13-traceability.md)).
 - **{{natural}} genuine defects.** Nobody planned them: {{byfirst}} found by the first execution, {{byexplore}} by exploratory testing, {{byreview}} by a separate AI review of the code, {{byengine}} while the suite was prepared for WebKit. Each was reproduced before it was accepted. All are corrected and retested.
 - **{{controlled}} controlled defects.** They were built into a separate faulty build on purpose, to test the test suite. It detected all of them.
-- **{{runs}} runs, {{executions}} recorded executions.** The first run on the untouched build: {{firstpassed}} passed, {{firstfailed}} failed. Two more runs were replaced and are not counted; one of them had six failures that came from the scripts ([history](docs/11-results-and-regression.md#execution-history)).
+- **{{runs}} runs, {{executions}} recorded executions.** The first run on the untouched build: {{firstpassed}} passed, {{firstfailed}} failed. {{replaced}} more runs were repeated after a correction of the scripts or a new version. They are kept with their failures and the reasons, but not counted ([history](docs/11-results-and-regression.md#execution-history)).
 - **Recommendation: ready for user acceptance testing, not ready for release.** Still needed: three acceptance cases, a check in {{browsersleft}}, a screen reader check, and decisions on [six open questions](docs/02-requirements.md#open-questions).
 
 The history is worth more than the pass rate. On build 0.9.1 no scripted case failed, yet AI-assisted exploratory sessions still found seven defects. On the candidate 1.0.0 nearly everything passed, yet a code review still found {{byreview}}. And on 1.0.1, where everything had passed, another browser engine showed one more.
@@ -44,7 +44,7 @@ The history is worth more than the pass rate. On build 0.9.1 no scripted case fa
 
 | Activity | Extent | Done by |
 |---|---|---|
-| Goal, scope, quality rules, draft of 29 cases | | Ali Raza |
+| Goal, scope and quality rules | A first draft with 29 cases | Ali Raza |
 | Test design: requirements, scenarios, step-by-step cases | {{requirements}} requirements, {{cases}} cases | AI assistant, under these rules |
 | Automated execution | {{executions}} records in {{runs}} runs | Playwright scripts in real browsers, [locally and in GitHub Actions](docs/11-results-and-regression.md#execution-history) |
 | Exploratory testing | 8 charters, {{byexplore}} defects | AI assistant that operated the application step by step ([sessions](docs/10-exploratory-testing.md)) |

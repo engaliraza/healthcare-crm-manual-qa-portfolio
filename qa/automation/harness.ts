@@ -9,6 +9,8 @@ const ROOT = resolve(process.env.SUT_DIR ?? resolve(import.meta.dirname, '../..'
 const TMP = resolve(import.meta.dirname, '../../.qa-tmp');
 export const RUN = process.env.RUN_ID ?? 'local';
 const FAULTS = process.env.SUT_FAULTS ?? '';
+/** Random delay of every answer of the server in milliseconds. Shows scripts that read a page too early: JITTER=300 node qa/automation/execute.mjs dry-jitter */
+const JITTER = Number(process.env.JITTER ?? 0);
 const PASSWORD = process.env.DEMO_PASSWORD ?? 'Wrenfield-Demo-1';
 /** Controlled fault that each case is meant to detect, used only for the faulty build. */
 export const FAULT_FOR: Record<string, string> = { 'RB-03': 'CF-01', 'INS-05': 'CF-02', 'SCH-06': 'CF-03', 'SCH-05': 'CF-04', 'PAT-02': 'CF-05', 'DSH-01': 'CF-06', 'INS-03': 'CF-07', 'RB-05': 'CF-08', 'ADM-12': 'CF-09', 'CON-02': 'CF-10' };
@@ -179,7 +181,7 @@ export function tc(id: string, body: Body, options: { timeout?: number } = {}) {
     const contexts: BrowserContext[] = [];
     let sut = server;
     if (FAULTS) { sut = await startServer({ faults: [FAULT_FOR[id]] }); extra.push(sut); }
-    const make = async (o: object = {}) => { const c = await browser.newContext({ ...contextOptions, viewport: { width: 1280, height: 860 }, timezoneId: 'Asia/Karachi', locale: 'en-US', ...o }); c.setDefaultTimeout(15_000); c.setDefaultNavigationTimeout(30_000); contexts.push(c); return c; };
+    const make = async (o: object = {}) => { const c = await browser.newContext({ ...contextOptions, viewport: { width: 1280, height: 860 }, timezoneId: 'Asia/Karachi', locale: 'en-US', ...o }); c.setDefaultTimeout(15_000); c.setDefaultNavigationTimeout(30_000); contexts.push(c); if (JITTER) await c.route('**/api/**', async (route) => { await new Promise((ok) => setTimeout(ok, Math.random() * JITTER)); await route.continue().catch(() => {}); }); return c; };
     const signIn = async (ctx: BrowserContext, url: string, who: Who) => {
       const r = await ctx.request.post(`${url}/api/login`, { data: { username: USERS[who], password: PASSWORD }, headers: { 'X-Wrenfield': '1' } });
       if (!r.ok()) throw new Error(`Login of ${who} failed: ${r.status()}`);
