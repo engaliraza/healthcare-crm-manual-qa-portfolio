@@ -376,11 +376,13 @@ SCH-16,An appointment across midnight blocks the next morning,Scheduling,TS-19 B
 3. Book 00:30.","1. The hint names the booking that ends at 00:30.
 2. Refused.
 3. Accepted.",
-SCH-17,Booking form shows approval and insurance status,Scheduling,TS-18 Book appointments,FR-INS-08 FR-SCH-01,Medium,Positive,Use case,Intake Coordinator,Check that missing cover is visible before a booking is made.,"REF-1019 has a verified policy, REF-1021 a policy that is not eligible, REF-1022 is self-pay.",These three referrals.,"1. Choose each referral in the booking form.
+SCH-17,Booking form shows approval and insurance status,Scheduling,TS-18 Book appointments,FR-INS-08 FR-SCH-01 NFR-06,Medium,Positive,Use case,Intake Coordinator,Check that missing cover is visible before a booking is made.,"REF-1019 has a verified policy, REF-1021 a policy that is not eligible, REF-1022 is self-pay.",These three referrals.,"1. Choose each referral in the booking form.
 2. Compare with the insurance status on the referral page.
-3. Change the referral in the form from REF-1019 (Riverside) to REF-1022 (Mesa).","1. Verified, Not eligible and Self-pay are shown.
+3. Change the referral in the form from REF-1019 (Riverside) to REF-1022 (Mesa).
+4. Choose a room, a time and a date. Press the mouse button on Save before the note about the room appears, and release it afterwards. (The answer is slowed down for this step.)","1. Verified, Not eligible and Self-pay are shown.
 2. The referral page shows the same insurance status for the first two.
-3. The facility changes to Mesa.",
+3. The facility changes to Mesa.
+4. The button does not move and the appointment is booked.",
 SCH-18,Appointment during a clock change shows both abbreviations,Scheduling,TS-21 Time zones and clock changes,FR-SCH-06 FR-SCH-07,Low,Boundary,Boundary value analysis,Intake Coordinator,Check that the end time is not misread.,"REF-1019 is ""Approved"". Clocks go forward at 02:00 on 14 March 2027.","Riverside, 14 March 2027: 01:30 for 30 minutes and 04:00 for 30 minutes.","1. Book both times.
 2. Read them on the referral and in the appointment report.","1. Both are booked.
 2. 01:30 EST to 03:00 EDT for the first and 04:00 to 04:30 EDT for the second. The report shows EST/EDT and EDT.","New, from defect WF-010"

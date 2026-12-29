@@ -48,7 +48,7 @@ Every requirement has at least one test case. The workbook shows the same links 
 | FR-ADM-08 | Discharge a patient | ADM-10, E2E-01 | Verified |  |
 | FR-ADM-09 | Withdraw a referral | ADM-11 | Verified |  |
 | FR-ADM-10 | Decide on current details | ADM-13 | Verified | WF-008, WF-022 |
-| FR-SCH-01 | Book an appointment | SCH-01, SCH-15, SCH-17, SCH-19, E2E-01, REG-01 | Verified | WF-001, WF-015 |
+| FR-SCH-01 | Book an appointment | SCH-01, SCH-15, SCH-17, SCH-19, E2E-01, REG-01 | Verified | WF-001, WF-015, WF-031 |
 | FR-SCH-02 | No booking before approval | SCH-02 | Verified |  |
 | FR-SCH-03 | No overlapping room bookings | ADM-11, SCH-03, SCH-06, SCH-13, SCH-16, SCH-20 | Verified | WF-004, CTL-03 |
 | FR-SCH-04 | No overlapping patient bookings | SCH-07 | Verified |  |
@@ -95,6 +95,6 @@ Every requirement has at least one test case. The workbook shows the same links 
 | NFR-03 | Keyboard operation | REP-10, UX-03, UX-04, UX-12, UX-13 | Partly verified | WF-005, WF-009, WF-013 |
 | NFR-04 | Accessible labels and contrast | UX-05, UX-06, UX-12 | Partly verified | WF-003 |
 | NFR-05 | Data persistence | INT-05, UX-07 | Verified |  |
-| NFR-06 | Failure and double submit | UX-08, UX-09, UX-11 | Verified |  |
+| NFR-06 | Failure and double submit | SCH-17, UX-08, UX-09, UX-11 | Verified | WF-031 |
 | NFR-07 | Unsaved changes warning | UX-10, UX-16 | Verified | WF-001, WF-023 |
 | NFR-08 | Controlled faults are separate | SMK-02 | Verified |  |

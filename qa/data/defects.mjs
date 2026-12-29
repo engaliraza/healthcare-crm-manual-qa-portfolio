@@ -191,6 +191,12 @@ export const NATURAL = [
     expected: 'No message while typing. The report is filtered when the date is complete.', actual: 'The report disappears after the first key and "Enter a real calendar date." is shown until the date is complete.',
     impact: 'It looks as if the entry were wrong.',
     rootCause: 'The filter compared the text with "1900-01-01" to recognise a complete date. "2" is greater than that, so unfinished dates were passed on. Browsers with a calendar field report only complete dates, so it did not show there.', fix: 'Only a text in the form year-month-day is passed on.', fixedIn: '1.0.2', regression: ["REP-01","REP-08","AUD-03","INS-03"] }),
+  D({ id: 'WF-031', title: 'Save button of the booking form moves away while the note about the room is loading', module: 'Scheduling', reqs: ["FR-SCH-01","NFR-06"], cases: ["SCH-17"], foundBy: 'Sixth run in GitHub Actions, SCH-04 in the WebKit engine', build: '1.0.2', severity: 'Low', priority: 'P3',
+    why: 'Nothing is lost and a second click works. It needs a click within a fraction of a second, or a slow connection.',
+    preconditions: 'REF-1019 is approved. The answer about other bookings in the room takes 1.5 seconds (slowed down for this test).', data: 'Admission Suite B, 21 December 2026, 10:00.', steps: ["Open Book appointment for REF-1019 and choose room, time and date.","Press the mouse button on Save appointment before the note below the fields appears.","Release it after the note has appeared."],
+    expected: 'The appointment is booked.', actual: 'The note pushes the button down. The click does not arrive, the form stays open and there is no message.',
+    impact: 'Staff believe that the appointment is booked, or that the application hangs.',
+    rootCause: 'The note was inserted between the fields and the button only when the answer had arrived.', fix: 'The line for the note is always there. It says what to choose, then that the room is being checked, then the result.', fixedIn: '1.0.3', regression: ["SCH-01","SCH-04","SCH-16","SCH-19"] }),
 ];
 
 const steps = { login: (r) => `Log in to the faulty build as ${r}.` };

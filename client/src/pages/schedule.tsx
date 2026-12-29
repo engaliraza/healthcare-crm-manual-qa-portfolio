@@ -70,7 +70,8 @@ function SlotFields({ f, lookups, except }: { f: ReturnType<typeof useForm<Data>
     <Field label="Start time" required error={f.errors.time} hint={facility ? `Local time in ${facility.name} (${facility.zone === 'America/Phoenix' ? 'Arizona time' : 'Eastern Time'}).` : undefined}><Select options={TIMES} empty="Choose…" {...f.bind('time')} /></Field>
     <Field label="Duration" required error={f.errors.duration}><Select options={DURATIONS.map((n) => ({ value: n, label: `${n} minutes` }))} {...f.bind('duration')} /></Field>
   </div>
-  {v.room_id && day.data && <p className="hint">{busy.length ? `Already booked in this room on this date: ${busy.map((a: Data) => `${a.start}–${a.end}${a.date === v.date ? '' : ' (starts the evening before)'}`).join(', ')}.` : 'This room has no other booking on this date.'}</p>}</>;
+  {/* The line is always there. If it appeared only with the answer, it would push the Save button away under the mouse. */}
+  <p className="hint">{!v.room_id || !isRealDate(v.date) ? 'Choose a room and a date to see other bookings in the room.' : day.error ? 'Other bookings in this room could not be loaded.' : day.loading || !day.data ? 'Checking other bookings in this room…' : busy.length ? `Already booked in this room on this date: ${busy.map((a: Data) => `${a.start}–${a.end}${a.date === v.date ? '' : ' (starts the evening before)'}`).join(', ')}.` : 'This room has no other booking on this date.'}</p></>;
 }
 function MoveDialog({ a, onClose, onDone }: { a: Data; onClose: () => void; onDone: () => void }) {
   const lookups = useLoad('/lookups');
@@ -106,7 +107,7 @@ export function BookPage() {
     <form ref={f.form} className="panel" noValidate onSubmit={(e) => { e.preventDefault(); void save(); }}>
       <FormProblems errors={f.errors} failure={f.failure} />
       <div className="grid"><Field label="Referral" required wide error={f.errors.referral} hint="Approved and scheduled referrals only."><Select options={(options.data?.rows ?? []).map((x: Data) => ({ value: x.ref, label: `${x.patient} · ${x.ref} · ${x.programme}` }))} empty="Choose…" {...f.bind('referral')} /></Field></div>
-      {r && !blocked && <p className="hint">Status <Badge>{r.status_label}</Badge> Insurance <Badge>{r.funding === 'self_pay' ? 'Self-pay' : r.insurance.label}</Badge> Preferred facility: {r.facility}</p>}
+      {!blocked && <p className="hint">{r ? <>Status <Badge>{r.status_label}</Badge> Insurance <Badge>{r.funding === 'self_pay' ? 'Self-pay' : r.insurance.label}</Badge> Preferred facility: {r.facility}</> : f.values.referral ? 'Loading the referral…' : 'Choose a referral to see its status and insurance.'}</p>}
       <Loaded load={lookups} rows={3}>{(l) => <SlotFields f={f} lookups={l} />}</Loaded>
       <div className="form-foot"><Button kind="primary" type="submit" busy={f.busy} disabled={blocked}>Save appointment</Button><Button onClick={() => navigate(-1)}>Cancel</Button></div>
     </form>

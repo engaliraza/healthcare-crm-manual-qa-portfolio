@@ -130,7 +130,7 @@ As a **Intake Coordinator** I want to keep what I typed when something goes wron
 - Given my session ended while I was typing, when I save and log in again on the same screen, then my values are still there.
 - Given the server cannot be reached, when I save, then I see a message and can try again without retyping.
 
-Requirements: FR-AUT-04, FR-PAT-08, NFR-06, NFR-07. Test cases: AUT-06, AUT-07, AUT-08, REP-11, UX-15, PAT-09, UX-08, UX-09, UX-11, UX-10, UX-16.
+Requirements: FR-AUT-04, FR-PAT-08, NFR-06, NFR-07. Test cases: AUT-06, AUT-07, AUT-08, REP-11, UX-15, PAT-09, SCH-17, UX-08, UX-09, UX-11, UX-10, UX-16.
 
 ## US-16
 

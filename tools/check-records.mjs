@@ -25,7 +25,7 @@ for (const s of STORIES) must(s.reqs.every((r) => reqs.has(r)), `${s.id}: unknow
 // Runs
 const human = TEST_CASES.filter((c) => c.plan === 'Human').map((c) => c.id); const last = json(`qa/results/${RUNS.at(-1).id}.json`).records;
 for (const run of [...RUNS.map((r) => ({ ...r, file: `qa/results/${r.id}.json` })), ...SUPERSEDED.map((r) => ({ ...r, file: `qa/results/superseded/${r.id}.json` }))]) {
-  const { records } = json(run.file); unique(records.map((r) => r.id), run.id);
+  const { records } = json(run.file); unique(records.map((r) => (run.id.startsWith('CI-') ? `${r.id} ${r.browser.split(' ')[0]}` : r.id)), run.id);
   for (const r of records) {
     must(ids.has(r.id), `${run.id}: unknown case ${r.id}`); must(['Passed', 'Failed', 'Blocked'].includes(r.status), `${run.id} ${r.id}: status ${r.status}`); must(r.actual.length > 0 || r.stopped, `${run.id} ${r.id}: nothing was observed`);
     must(r.status !== 'Passed' || (!r.differences.length && !r.stopped), `${run.id} ${r.id}: passed with a difference`); must(r.status !== 'Failed' || r.differences.length || r.stopped, `${run.id} ${r.id}: failed without a difference`);

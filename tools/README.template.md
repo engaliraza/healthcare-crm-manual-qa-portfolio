@@ -33,12 +33,12 @@ A Records Viewer may see that an appointment was cancelled, but not why, because
 | {{cases}} | {{executed}} ({{execrate}}) | {{passed}} | {{failed}} | {{blocked}} | {{notexecuted}} |
 
 - **{{requirements}} requirements**, each linked to at least one test case, {{verified}} of them fully verified ([traceability](docs/13-traceability.md)).
-- **{{natural}} genuine defects.** Nobody planned them: {{byfirst}} found by the first execution, {{byexplore}} by exploratory testing, {{byreview}} by a separate AI review of the code, {{byengine}} while the suite was prepared for WebKit. Each was reproduced before it was accepted. All are corrected and retested.
+- **{{natural}} genuine defects.** Nobody planned them: {{byfirst}} found by the first execution, {{byexplore}} by exploratory testing, {{byreview}} by a separate AI review of the code, {{byengine}} by running the suite in GitHub Actions. Each was reproduced before it was accepted. All are corrected and retested.
 - **{{controlled}} controlled defects.** They were built into a separate faulty build on purpose, to test the test suite. It detected all of them.
 - **{{runs}} runs, {{executions}} recorded executions.** The first run on the untouched build: {{firstpassed}} passed, {{firstfailed}} failed. {{replaced}} more runs were replaced after a correction of the scripts or a new version. They are kept with their failures and the reasons, but not counted ([history](docs/11-results-and-regression.md#execution-history)).
 - **Recommendation: ready for user acceptance testing, not ready for release.** Still needed: three acceptance cases, a check in {{browsersleft}}, a screen reader check, and decisions on [six open questions](docs/02-requirements.md#open-questions).
 
-The history is worth more than the pass rate. On build 0.9.1 no scripted case failed, yet AI-assisted exploratory sessions still found seven defects. On the candidate 1.0.0 nearly everything passed, yet a code review still found {{byreview}}. And on 1.0.1, where everything had passed, another browser engine showed one more.
+The history is worth more than the pass rate. On build 0.9.1 no scripted case failed, yet AI-assisted exploratory sessions still found seven defects. On the candidate 1.0.0 nearly everything passed, yet a code review still found {{byreview}}. And when everything had passed on Windows, the runs in GitHub Actions showed two more, one of them through a single lost click ([WF-031](docs/09-defects.md)).
 
 ## Who did what
 
