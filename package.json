@@ -13,7 +13,11 @@
     "build": "vite build",
     "seed": "node server/seed-cli.ts",
     "typecheck": "tsc --noEmit",
-    "test": "playwright test --config qa/automation/playwright.config.ts"
+    "test": "playwright test --config qa/automation/playwright.config.ts",
+    "test:faults": "node qa/automation/execute.mjs dry-faults --faulty --parts 2 --cap 600 --only RB-03,INS-05,SCH-06,SCH-05,PAT-02,DSH-01,INS-03,RB-05,ADM-12,CON-02",
+    "check:records": "node tools/check-records.mjs",
+    "check:workbook": "node tools/check-workbook.mjs",
+    "check:links": "node tools/check-links.mjs"
   },
   "dependencies": {
     "@fontsource-variable/public-sans": "^6.0.1",

@@ -9,7 +9,7 @@ import { REQUIREMENTS } from '../qa/data/requirements.mjs';
 import { DEFECTS } from '../qa/data/defects.mjs';
 import { RUNS } from '../qa/data/runs.mjs';
 const ROOT = resolve(import.meta.dirname, '..'); const file = process.argv[2] ?? resolve(ROOT, 'deliverables/Healthcare-CRM-QA-Portfolio.xlsx');
-const wb = new ExcelJS.Workbook(); await wb.xlsx.readFile(file); const layout = JSON.parse(readFileSync(resolve(ROOT, '.qa-tmp/xlsx/layout.json'), 'utf8'));
+const wb = new ExcelJS.Workbook(); await wb.xlsx.readFile(file); const layout = JSON.parse(readFileSync(resolve(ROOT, 'tools/workbook-layout.json'), 'utf8'));
 const rec = Object.fromEntries(RUNS.map((r) => [r.id, JSON.parse(readFileSync(resolve(ROOT, `qa/results/${r.id}.json`), 'utf8')).records])); const last = rec[RUNS.at(-1).id];
 const status = (c) => last.find((r) => r.id === c.id)?.status ?? 'Not executed'; const n = (f) => TEST_CASES.filter(f).length;
 // ExcelJS does not return calculated zeros, so calculated values are read directly from the file.

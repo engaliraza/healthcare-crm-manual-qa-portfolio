@@ -1,8 +1,10 @@
 # Healthcare CRM: QA portfolio
 
+[![CI](https://github.com/engaliraza/healthcare-crm-manual-qa-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/engaliraza/healthcare-crm-manual-qa-portfolio/actions/workflows/ci.yml)
+
 Test design, execution, defect reports, retest and a release recommendation for a workflow-heavy web application. The subject is **Wrenfield Admissions**, a working admissions CRM with six roles, two facilities and two time zones.
 
-> **Fictional demonstration.** The application and everything in it are invented and were developed with AI assistance. This is not client work and not evidence of earlier commercial healthcare CRM projects. Results come from scripts in a real browser and from AI-assisted sessions. No person has executed the cases yet. [All disclosures](#disclosures-and-limits)
+> **Fictional demonstration.** The application and everything in it are invented and were developed with AI assistance. This is not client work and not evidence of earlier commercial healthcare CRM projects. The test cases are written step by step, as for a manual tester, but scripts and AI-assisted sessions executed them. **No person has executed them.** [Who did what](#who-did-what)
 
 ## Start here
 
@@ -12,6 +14,8 @@ Test design, execution, defect reports, retest and a release recommendation for 
 | How a defect is reported | [Bug Reports (PDF)](deliverables/reports/Healthcare-CRM-Bug-Reports.pdf) or the [defect register](docs/09-defects.md) |
 | All test cases with results | [Excel workbook](deliverables/Healthcare-CRM-QA-Portfolio.xlsx), 16 linked sheets with a live dashboard |
 | A result for management | [Executive QA Report (PDF)](deliverables/reports/Healthcare-CRM-Executive-QA-Report.pdf), two pages |
+| Requirement to test case to defect | [Traceability matrix](docs/13-traceability.md) |
+| Tests running in public | [GitHub Actions](https://github.com/engaliraza/healthcare-crm-manual-qa-portfolio/actions/workflows/ci.yml): Chromium, Firefox, WebKit, planted faults |
 | One investigation as a video | [Silent walkthrough](evidence/walkthrough/), under a minute |
 
 ## One defect in two pictures
@@ -35,6 +39,19 @@ A Records Viewer may see that an appointment was cancelled, but not why, because
 - **Recommendation: ready for user acceptance testing, not ready for release.** Still needed: three acceptance cases, a check in Firefox and Safari, a screen reader check, and decisions on [six open questions](docs/02-requirements.md#open-questions).
 
 Two lessons are worth more than the pass rate. On build 0.9.1 no scripted case failed, yet AI-assisted exploratory sessions still found seven defects. On the candidate 1.0.0 nearly everything passed, yet a code review still found 15.
+
+## Who did what
+
+| Activity | Extent | Done by |
+|---|---|---|
+| Goal, scope, quality rules, draft of 29 cases | | Ali Raza |
+| Test design: requirements, scenarios, step-by-step cases | 92 requirements, 156 cases | AI assistant, under these rules |
+| Automated execution | 755 records in 7 runs | Playwright scripts in real browsers, [locally and in GitHub Actions](docs/11-results-and-regression.md#execution-history) |
+| Exploratory testing | 8 charters, 8 defects | AI assistant that operated the application step by step ([sessions](docs/10-exploratory-testing.md)) |
+| Code and document reviews | 4 reviews, 15 defects | AI reviewers in a separate context ([review log](docs/14-review-log.md)) |
+| Execution by a person | **None** | |
+
+Every result in the workbook names its method.
 
 ## Why these workflows
 
@@ -74,8 +91,7 @@ The genuine defects are in earlier builds. The scripts repeated each of them thr
 ## Disclosures and limits
 
 - **Fictional.** Names, identifiers, providers and payers are invented. The requirements are invented as well and say nothing about healthcare law, privacy regulation or clinical practice.
-- **Who did what.** Ali Raza set the goal, the scope and the rules for this project. The application, scripts, documents, recorded executions and reviews were produced with an AI assistant under these rules.
-- **Method.** Every result names how it was obtained. No person has executed the cases yet, so the method "Human manual execution" is prepared but not used.
+- **AI assistance.** An AI assistant built the application, scripts and documents and carried out the recorded executions and reviews. The method "Human manual execution" exists in the workbook but no result has it.
 - **Not executed:** three acceptance cases, the screen reader case and Safari. **Blocked:** Firefox, whose local test build does not start.
 - **Demonstration time.** The clock of the application starts at Monday 14 December 2026, 09:00 Eastern Time. "Today" in the test cases means that date.
 - **Language.** Application and documents use British English.

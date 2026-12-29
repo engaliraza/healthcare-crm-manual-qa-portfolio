@@ -1,0 +1,145 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The workflow only reads the repository. It uses no secrets.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  consistency:
+    name: Types, build, figures and links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Requirements, cases, defects, evidence and published figures agree
+        run: npm run check:records
+      - name: Workbook figures agree with the raw records
+        run: npm run check:workbook
+      - run: npm run check:links
+
+  # Every test case with a script runs here exactly once. The cases CMP-01 to CMP-04 run in their own browser.
+  cases:
+    name: Cases (${{ matrix.name }})
+    needs: consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      # One failing part must not hide the results of the others.
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Chromium 1 of 4, install: chromium, projects: --project=chromium --shard=1/4 }
+          - { name: Chromium 2 of 4, install: chromium, projects: --project=chromium --shard=2/4 }
+          - { name: Chromium 3 of 4, install: chromium, projects: --project=chromium --shard=3/4 }
+          - { name: Chromium 4 of 4, install: chromium, projects: --project=chromium --shard=4/4 }
+          - { name: Chrome and Edge, install: chromium, projects: --project=chrome --project=edge }
+          - { name: Firefox and WebKit, install: firefox webkit, projects: --project=firefox --project=webkit }
+    env:
+      RUN_ID: ci
+      WORKERS: 2
+    steps:
+      - *checkout
+      - *node
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.install }}
+      - run: npm run build
+      - run: npm test -- ${{ matrix.projects }}
+      - name: Keep the records and pictures
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: records-cases-${{ strategy.job-index }}
+          path: .qa-tmp/runs/ci
+          include-hidden-files: true
+          retention-days: 90
+
+  # The same cases again in the two other engines. Cases about printing to PDF exist in Chromium only.
+  engines:
+    name: Suite in ${{ matrix.engine }} (${{ matrix.part }} of 4)
+    needs: consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+        part: [1, 2, 3, 4]
+    env:
+      RUN_ID: ci-${{ matrix.engine }}
+      ENGINE: ${{ matrix.engine }}
+      WORKERS: 2
+    steps:
+      - *checkout
+      - *node
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npm run build
+      - run: npm test -- --project=${{ matrix.engine }}-suite --shard=${{ matrix.part }}/4
+      - name: Keep the records
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: records-${{ matrix.engine }}-${{ matrix.part }}
+          path: .qa-tmp/runs/ci-${{ matrix.engine }}
+          include-hidden-files: true
+          retention-days: 90
+
+  planted-faults:
+    name: Ten planted faults are detected
+    needs: consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - *node
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      # Each case runs against a copy with one planted fault. The step passes only if every case fails.
+      - run: npm run test:faults
+
+  summary:
+    name: Combined result
+    needs: [cases, engines, planted-faults]
+    if: ${{ !cancelled() && needs.cases.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *node
+      - run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { path: .qa-tmp/runs/ci, pattern: records-cases-*, merge-multiple: true }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { path: .qa-tmp/runs/ci-firefox, pattern: records-firefox-*, merge-multiple: true }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { path: .qa-tmp/runs/ci-webkit, pattern: records-webkit-*, merge-multiple: true }
+      - name: Combine the records of all parts
+        run: node tools/ci-summary.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: combined-records
+          path: ci-results
+          retention-days: 90

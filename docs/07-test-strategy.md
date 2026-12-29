@@ -77,7 +77,7 @@ The cases are written for a person: numbered steps, data and expected results. F
 | Automated server requests | The script only sent requests, for example for a complete permission matrix |
 | AI-assisted browser session | An AI assistant explored the application interactively in a browser, without a script |
 | Result of member cases | The case is a set, and its result follows from its members |
-| Human manual execution | A person performed the steps. **No result in this portfolio has this method yet** |
+| Human manual execution | A person performed the steps. **No result in this portfolio has this method** |
 | Not executed | No result is claimed |
 
 Since run R5 the execution script sets the label itself. It counts screens and requests while the case runs. The records of R1 to R4 were made before that, so they carry the label of the same case in the final run. Unless a case tests the login itself, the script logs in with a request instead of the login page.
