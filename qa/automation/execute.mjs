@@ -8,8 +8,8 @@ import { TEST_CASES } from '../data/test-cases.mjs';
 const here = import.meta.dirname; const root = resolve(here, '../..');
 const args = process.argv.slice(2); const run = args[0];
 const opt = (n) => { const i = args.indexOf(`--${n}`); return i < 0 ? undefined : args[i + 1]; };
-const only = opt('only')?.split(','); const faulty = args.includes('--faulty');
-const dir = resolve(root, `.qa-tmp/runs/${run}`); rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
+const only = opt('only')?.split(','); const merge = opt('merge'); const faulty = args.includes('--faulty');
+const dir = resolve(root, `.qa-tmp/runs/${run}`); if (!args.includes('--merge')) rmSync(dir, { recursive: true, force: true }); else for (const id of only) rmSync(resolve(dir, `${id}.json`), { force: true }); mkdirSync(dir, { recursive: true }); const kept = new Set(args.includes('--merge') ? readdirSync(dir) : []);
 const parts = Math.min(4, only ? Math.ceil(only.length / 3) : 4); const started = Date.now();
 const part = (i) => new Promise((done) => {
   const cli = resolve(root, 'node_modules/@playwright/test/cli.js');
@@ -18,7 +18,7 @@ const part = (i) => new Promise((done) => {
   let text = ''; c.stdout.on('data', (d) => { text += d; }); c.stderr.on('data', (d) => { text += d; }); const cap = setTimeout(() => { text += '\nPART STOPPED AT THE TIME LIMIT'; c.kill(); }, Number(opt('cap') ?? 270) * 1000); c.on('exit', () => { clearTimeout(cap); done(text); });
 });
 const outputs = await Promise.all(Array.from({ length: parts }, (_, i) => part(i)));
-const records = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(resolve(dir, f), 'utf8')));
+const records = readdirSync(dir).filter((f) => f.endsWith('.json') && !kept.has(f)).map((f) => JSON.parse(readFileSync(resolve(dir, f), 'utf8')));
 // A browser that cannot be started blocks its case. It is neither passed nor failed.
 const wanted = only ?? TEST_CASES.filter((c) => c.plan !== 'Human' && c.id !== 'REG-02').map((c) => c.id);
 for (const id of wanted.filter((x) => !records.some((r) => r.id === x))) {
@@ -31,6 +31,12 @@ const set = TEST_CASES.find((c) => c.id === 'REG-02').set;
 if (set.every((id) => records.some((r) => r.id === id))) {
   const m = records.filter((r) => set.includes(r.id)); const bad = m.filter((r) => r.status !== 'Passed').map((r) => r.id);
   records.push({ id: 'REG-02', run, build: m[0].build, browser: m[0].browser, status: bad.length ? 'Failed' : 'Passed', actual: [`Members executed in this run: ${m.length}`, `Passed: ${m.filter((r) => r.status === 'Passed').map((r) => r.id).join(', ') || 'none'}`, `Failed: ${bad.join(', ') || 'none'}`], differences: bad.length ? [`Failed members: ${bad.join(', ')}`] : [], stopped: '', evidence: [], startedAt: m.map((r) => r.startedAt).sort()[0], durationMs: 0 });
+}
+// --merge "reason": repeats single cases of an existing run. The earlier attempt stays in the record.
+if (merge) {
+  const old = JSON.parse(readFileSync(resolve(root, `qa/results/${run}.json`), 'utf8')).records;
+  for (const r of records) { const before = old.find((x) => x.id === r.id); if (before) r.earlierAttempt = { status: before.status, differences: before.differences, stopped: before.stopped, startedAt: before.startedAt, reason: merge }; }
+  records.push(...old.filter((x) => !records.some((r) => r.id === x.id)));
 }
 records.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 const out = resolve(root, 'qa/results'); if (!existsSync(out)) mkdirSync(out);

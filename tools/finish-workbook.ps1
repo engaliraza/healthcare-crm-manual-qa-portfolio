@@ -15,9 +15,9 @@ try {
     foreach ($s in $series) {
       $n = $c.SeriesCollection().NewSeries(); $n.Name = $s.name; $n.Values = $ws.Range($s.ref); $n.XValues = $ws.Range($cats)
       $n.Format.Fill.ForeColor.RGB = (Rgb $s.color); $n.Format.Line.Visible = -1; $n.Format.Line.ForeColor.RGB = (Rgb 'FFFFFF'); $n.Format.Line.Weight = 1
-      $n.HasDataLabels = $true; $n.DataLabels().NumberFormat = '0;;;'; $n.DataLabels().Font.Size = 9; $n.DataLabels().Font.Bold = $true; $n.DataLabels().Font.Color = (Rgb $s.label)
+      if ($s.label) { $n.HasDataLabels = $true; $d = $n.DataLabels(); $d.NumberFormat = '0;;;'; $t = $d.Format.TextFrame2.TextRange.Font; $t.Size = 9; $t.Bold = -1; $t.Fill.Visible = -1; $t.Fill.Solid(); $t.Fill.ForeColor.RGB = (Rgb $s.label) }
     }
-    $c.HasTitle = $true; $c.ChartTitle.Text = $title; $c.ChartTitle.Font.Size = 11; $c.ChartTitle.Font.Bold = $true; $c.ChartTitle.Font.Color = (Rgb '17252F')
+    $c.HasTitle = $true; $c.ChartTitle.Text = $title; $t = $c.ChartTitle.Format.TextFrame2.TextRange.Font; $t.Size = 11; $t.Bold = -1; $t.Fill.ForeColor.RGB = (Rgb '17252F')
     $c.HasLegend = $true; $c.Legend.Position = -4107; $c.Legend.Font.Size = 9; $c.ChartGroups(1).GapWidth = $showGap; $c.ChartArea.Font.Name = 'Arial'
     $c.ChartArea.Format.Line.ForeColor.RGB = (Rgb 'D8E0E5'); $v = $c.Axes(2); $v.MajorGridlines.Format.Line.ForeColor.RGB = (Rgb 'E9EDF0'); $v.TickLabels.Font.Size = 8; $c.Axes(1).TickLabels.Font.Size = 9
     return $c
@@ -28,7 +28,7 @@ try {
   $c1.Axes(1).ReversePlotOrder = $true; $c1.Axes(2).TickLabelPosition = -4142
   $h1 = $l.histFirst; $h2 = $l.histLast
   $c2 = Add-Chart 52 "J$r" "O$($r + 18)" 'Execution history (number of records)' 'Stacked columns: passed, failed and blocked records per run' "A${h1}:A$h2" @(
-    @{ name = 'Passed'; ref = "D${h1}:D$h2"; color = $ok; label = 'FFFFFF' }, @{ name = 'Failed'; ref = "E${h1}:E$h2"; color = $bad; label = 'FFFFFF' }, @{ name = 'Blocked'; ref = "F${h1}:F$h2"; color = $stop; label = '17252F' }) 60
+    @{ name = 'Passed'; ref = "D${h1}:D$h2"; color = $ok; label = 'FFFFFF' }, @{ name = 'Failed'; ref = "E${h1}:E$h2"; color = $bad; label = 'FFFFFF' }, @{ name = 'Blocked (one in R1, R2, R4 and R6)'; ref = "F${h1}:F$h2"; color = $stop }) 60
   $c3 = Add-Chart 57 "J$($r + 20)" "O$($r + 37)" 'Defects by severity (all are closed)' 'Bars: natural and controlled defects per severity' "J$($l.sevFirst):J$($l.sevLast)" @(
     @{ name = 'Natural'; ref = "K$($l.sevFirst):K$($l.sevLast)"; color = '1B5E7B'; label = '17252F' }, @{ name = 'Controlled'; ref = "L$($l.sevFirst):L$($l.sevLast)"; color = '9A8CD0'; label = '17252F' }) 60
   $c3.Axes(1).ReversePlotOrder = $true; $c3.Axes(2).TickLabelPosition = -4142

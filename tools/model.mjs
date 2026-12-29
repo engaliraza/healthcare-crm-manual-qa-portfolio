@@ -32,7 +32,7 @@ let n = 0;
 export const executions = runs.flatMap((run) => run.records.map((r) => {
   const c = TEST_CASES.find((x) => x.id === r.id);
   const defects = DEFECTS.filter((d) => d.failedIn.some((f) => f.run === run.id && f.cases.includes(r.id)));
-  return { no: `EX-${String(++n).padStart(4, '0')}`, run: run.id, phase: run.phase, case: r.id, module: c.module, build: r.build, browser: r.browser, method: methodOf(c, r), status: r.status, actual: actualText(r), difference: r.differences.join('\n') || r.stopped, date: r.startedAt.slice(0, 10), time: r.startedAt.slice(11, 16), seconds: Math.round(r.durationMs / 100) / 10, defects: defects.map((d) => d.id), evidence: evidenceFor(r.id, run.id).map((e) => e.id) };
+  return { no: `EX-${String(++n).padStart(4, '0')}`, run: run.id, phase: run.phase, case: r.id, module: c.module, build: r.build, browser: r.browser, method: methodOf(c, r), status: r.status, actual: actualText(r), difference: r.differences.join('\n') || r.stopped, date: r.startedAt.slice(0, 10), time: r.startedAt.slice(11, 16), seconds: Math.round(r.durationMs / 100) / 10, repeated: r.earlierAttempt ? `Repeated. First attempt: ${r.earlierAttempt.status} (${[...r.earlierAttempt.differences, r.earlierAttempt.stopped].filter(Boolean).join('; ')}). ${r.earlierAttempt.reason}` : '', defects: defects.map((d) => d.id), evidence: evidenceFor(r.id, run.id).map((e) => e.id) };
 }));
 export const cases = TEST_CASES.map((c) => {
   const last = executions.filter((e) => e.case === c.id && e.run === FINAL).at(-1);

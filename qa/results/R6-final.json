@@ -33,8 +33,8 @@
      "caption": "Dashboard after login as Intake Coordinator"
     }
    ],
-   "startedAt": "2026-12-29T00:08:58.949Z",
-   "durationMs": 7991
+   "startedAt": "2026-12-29T00:29:15.070Z",
+   "durationMs": 5369
   },
   {
    "id": "AUT-02",
@@ -57,26 +57,24 @@
      "caption": "Message after a wrong password"
     }
    ],
-   "startedAt": "2026-12-29T00:09:07.113Z",
-   "durationMs": 1819
+   "startedAt": "2026-12-29T00:29:20.522Z",
+   "durationMs": 1550
   },
   {
    "id": "AUT-03",
    "run": "R6-final",
    "build": "1.0.1",
    "browser": "chromium 161.0.8219.4",
-   "status": "Failed",
+   "status": "Passed",
    "method": "Automated browser execution",
    "actual": [
     "Attempts 1 to 4: The username or password is not correct.",
     "Attempt 5: Too many failed attempts. Try again in a few minutes.",
     "Correct password directly afterwards: Too many failed attempts. Try again in a few minutes.",
-    "Test server with a lock of 3 seconds, during the lock: Enter your username and password.",
+    "Test server with a lock of 3 seconds, during the lock: Too many failed attempts. Try again in a few minutes.",
     "After the lock: correct password accepted, dashboard shown"
    ],
-   "differences": [
-    "Test server with a lock of 3 seconds, during the lock: observed Enter your username and password., required text containing Too many failed attempts"
-   ],
+   "differences": [],
    "stopped": "",
    "evidence": [
     {
@@ -84,8 +82,8 @@
      "caption": "Account locked after five failures"
     }
    ],
-   "startedAt": "2026-12-29T00:09:08.968Z",
-   "durationMs": 14491
+   "startedAt": "2026-12-29T00:29:22.090Z",
+   "durationMs": 12149
   },
   {
    "id": "AUT-04",
@@ -103,8 +101,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:34.627Z",
-   "durationMs": 7127
+   "startedAt": "2026-12-29T00:29:34.348Z",
+   "durationMs": 5849
   },
   {
    "id": "AUT-05",
@@ -123,8 +121,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:41.948Z",
-   "durationMs": 3595
+   "startedAt": "2026-12-29T00:29:40.246Z",
+   "durationMs": 2392
   },
   {
    "id": "AUT-06",
@@ -147,8 +145,8 @@
      "caption": "Login dialog above the form after a timeout"
     }
    ],
-   "startedAt": "2026-12-29T00:09:45.646Z",
-   "durationMs": 9824
+   "startedAt": "2026-12-29T00:29:42.696Z",
+   "durationMs": 8252
   },
   {
    "id": "AUT-07",
@@ -164,8 +162,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:58.043Z",
-   "durationMs": 13746
+   "startedAt": "2026-12-29T00:29:51.006Z",
+   "durationMs": 11311
   },
   {
    "id": "AUT-08",
@@ -189,8 +187,8 @@
      "caption": "Screen after a different user logged in"
     }
    ],
-   "startedAt": "2026-12-29T00:10:12.039Z",
-   "durationMs": 17328
+   "startedAt": "2026-12-29T00:30:02.403Z",
+   "durationMs": 13677
   },
   {
    "id": "AUT-09",
@@ -209,8 +207,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:29.667Z",
-   "durationMs": 8889
+   "startedAt": "2026-12-29T00:30:16.155Z",
+   "durationMs": 4848
   },
   {
    "id": "DSH-01",
@@ -235,8 +233,8 @@
      "caption": "Dashboard of the Admissions Manager"
     }
    ],
-   "startedAt": "2026-12-29T00:09:03.698Z",
-   "durationMs": 9319
+   "startedAt": "2026-12-29T00:29:18.723Z",
+   "durationMs": 14230
   },
   {
    "id": "DSH-02",
@@ -253,8 +251,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:13.190Z",
-   "durationMs": 4198
+   "startedAt": "2026-12-29T00:29:33.063Z",
+   "durationMs": 1440
   },
   {
    "id": "DSH-03",
@@ -272,8 +270,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:17.604Z",
-   "durationMs": 5104
+   "startedAt": "2026-12-29T00:29:34.543Z",
+   "durationMs": 3595
   },
   {
    "id": "DSH-04",
@@ -289,8 +287,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:22.768Z",
-   "durationMs": 2524
+   "startedAt": "2026-12-29T00:29:38.217Z",
+   "durationMs": 2819
   },
   {
    "id": "DSH-05",
@@ -308,8 +306,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:25.344Z",
-   "durationMs": 5253
+   "startedAt": "2026-12-29T00:29:41.069Z",
+   "durationMs": 5694
   },
   {
    "id": "PAT-01",
@@ -333,8 +331,17 @@
      "caption": "New patient record"
     }
    ],
-   "startedAt": "2026-12-29T00:13:24.562Z",
-   "durationMs": 2037
+   "startedAt": "2026-12-29T00:39:17.862Z",
+   "durationMs": 5035,
+   "earlierAttempt": {
+    "status": "Failed",
+    "differences": [
+     "Form: observed Patients, required New patient"
+    ],
+    "stopped": "",
+    "startedAt": "2026-12-29T00:32:28.949Z",
+    "reason": "The script read the heading before the page had changed, while the computer was fully loaded. The reading was corrected and the case was repeated."
+   }
   },
   {
    "id": "PAT-02",
@@ -364,8 +371,8 @@
      "caption": "Validation messages on the empty patient form"
     }
    ],
-   "startedAt": "2026-12-29T00:13:26.668Z",
-   "durationMs": 5496
+   "startedAt": "2026-12-29T00:32:33.521Z",
+   "durationMs": 6383
   },
   {
    "id": "PAT-03",
@@ -386,8 +393,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:13:32.210Z",
-   "durationMs": 6424
+   "startedAt": "2026-12-29T00:32:39.938Z",
+   "durationMs": 5823
   },
   {
    "id": "PAT-04",
@@ -412,8 +419,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:13:38.713Z",
-   "durationMs": 7863
+   "startedAt": "2026-12-29T00:32:45.784Z",
+   "durationMs": 10187
   },
   {
    "id": "PAT-05",
@@ -438,8 +445,8 @@
      "caption": "History with old and new values"
     }
    ],
-   "startedAt": "2026-12-29T00:13:46.647Z",
-   "durationMs": 2742
+   "startedAt": "2026-12-29T00:32:56.198Z",
+   "durationMs": 9092
   },
   {
    "id": "PAT-06",
@@ -458,8 +465,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:13:49.433Z",
-   "durationMs": 3243
+   "startedAt": "2026-12-29T00:33:05.592Z",
+   "durationMs": 7041
   },
   {
    "id": "PAT-07",
@@ -486,8 +493,8 @@
      "caption": "Empty state of the patient search"
     }
    ],
-   "startedAt": "2026-12-29T00:13:52.853Z",
-   "durationMs": 6294
+   "startedAt": "2026-12-29T00:33:13.227Z",
+   "durationMs": 18919
   },
   {
    "id": "PAT-08",
@@ -510,8 +517,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:13:59.213Z",
-   "durationMs": 10340
+   "startedAt": "2026-12-29T00:33:32.622Z",
+   "durationMs": 17652
   },
   {
    "id": "PAT-09",
@@ -535,8 +542,8 @@
      "caption": "Conflict message for the second user"
     }
    ],
-   "startedAt": "2026-12-29T00:08:58.949Z",
-   "durationMs": 3864
+   "startedAt": "2026-12-29T00:29:15.070Z",
+   "durationMs": 3919
   },
   {
    "id": "PAT-10",
@@ -558,8 +565,8 @@
      "caption": "Markup shown as plain text"
     }
    ],
-   "startedAt": "2026-12-29T00:09:02.909Z",
-   "durationMs": 1781
+   "startedAt": "2026-12-29T00:29:19.078Z",
+   "durationMs": 1730
   },
   {
    "id": "PAT-11",
@@ -584,8 +591,8 @@
      "caption": "Editing WF-10001 into the name and date of birth of WF-10002"
     }
    ],
-   "startedAt": "2026-12-29T00:09:04.769Z",
-   "durationMs": 4039
+   "startedAt": "2026-12-29T00:29:20.832Z",
+   "durationMs": 4009
   },
   {
    "id": "INT-01",
@@ -614,8 +621,8 @@
      "caption": "Saved referral, pending approval"
     }
    ],
-   "startedAt": "2026-12-29T00:09:08.843Z",
-   "durationMs": 2433
+   "startedAt": "2026-12-29T00:29:24.881Z",
+   "durationMs": 4528
   },
   {
    "id": "INT-02",
@@ -645,8 +652,8 @@
      "caption": "Referral refused because of a missing phone number"
     }
    ],
-   "startedAt": "2026-12-29T00:09:11.378Z",
-   "durationMs": 17809
+   "startedAt": "2026-12-29T00:29:29.479Z",
+   "durationMs": 12909
   },
   {
    "id": "INT-03",
@@ -671,8 +678,8 @@
      "caption": "Date of birth in the future"
     }
    ],
-   "startedAt": "2026-12-29T00:09:29.255Z",
-   "durationMs": 8967
+   "startedAt": "2026-12-29T00:29:42.432Z",
+   "durationMs": 9301
   },
   {
    "id": "INT-04",
@@ -696,8 +703,8 @@
      "caption": "Duplicate patient warning"
     }
    ],
-   "startedAt": "2026-12-29T00:09:38.351Z",
-   "durationMs": 4289
+   "startedAt": "2026-12-29T00:29:51.784Z",
+   "durationMs": 2549
   },
   {
    "id": "INT-05",
@@ -714,8 +721,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:42.744Z",
-   "durationMs": 4667
+   "startedAt": "2026-12-29T00:29:54.374Z",
+   "durationMs": 3121
   },
   {
    "id": "INT-06",
@@ -733,8 +740,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:47.612Z",
-   "durationMs": 3593
+   "startedAt": "2026-12-29T00:29:57.544Z",
+   "durationMs": 2789
   },
   {
    "id": "INT-07",
@@ -752,8 +759,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:51.326Z",
-   "durationMs": 2661
+   "startedAt": "2026-12-29T00:30:00.363Z",
+   "durationMs": 1882
   },
   {
    "id": "INT-08",
@@ -771,8 +778,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:54.056Z",
-   "durationMs": 7313
+   "startedAt": "2026-12-29T00:30:02.280Z",
+   "durationMs": 7147
   },
   {
    "id": "INT-09",
@@ -791,8 +798,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:01.409Z",
-   "durationMs": 9811
+   "startedAt": "2026-12-29T00:30:09.449Z",
+   "durationMs": 8971
   },
   {
    "id": "INT-10",
@@ -818,8 +825,8 @@
      "caption": "Second open referral for the same programme is refused"
     }
    ],
-   "startedAt": "2026-12-29T00:10:11.401Z",
-   "durationMs": 8257
+   "startedAt": "2026-12-29T00:30:18.456Z",
+   "durationMs": 7745
   },
   {
    "id": "INT-11",
@@ -843,8 +850,8 @@
      "caption": "Locked referral details"
     }
    ],
-   "startedAt": "2026-12-29T00:10:19.912Z",
-   "durationMs": 3521
+   "startedAt": "2026-12-29T00:30:26.245Z",
+   "durationMs": 2817
   },
   {
    "id": "INT-12",
@@ -863,8 +870,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:23.514Z",
-   "durationMs": 3399
+   "startedAt": "2026-12-29T00:30:29.094Z",
+   "durationMs": 1654
   },
   {
    "id": "INT-13",
@@ -884,8 +891,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:27.072Z",
-   "durationMs": 4874
+   "startedAt": "2026-12-29T00:30:30.773Z",
+   "durationMs": 2970
   },
   {
    "id": "INT-14",
@@ -904,8 +911,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:31.987Z",
-   "durationMs": 5582
+   "startedAt": "2026-12-29T00:30:33.791Z",
+   "durationMs": 3944
   },
   {
    "id": "INT-15",
@@ -930,8 +937,8 @@
      "caption": "Clinical note as Clinician"
     }
    ],
-   "startedAt": "2026-12-29T00:10:37.689Z",
-   "durationMs": 11592
+   "startedAt": "2026-12-29T00:30:37.898Z",
+   "durationMs": 6713
   },
   {
    "id": "INT-16",
@@ -953,27 +960,25 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:49.495Z",
-   "durationMs": 7635
+   "startedAt": "2026-12-29T00:30:45.077Z",
+   "durationMs": 7848
   },
   {
    "id": "ADM-01",
    "run": "R6-final",
    "build": "1.0.1",
    "browser": "chromium 161.0.8219.4",
-   "status": "Failed",
+   "status": "Passed",
    "method": "Automated browser execution",
    "actual": [
     "REF-1027 in the queue: true",
-    "Status: Pending approval",
+    "Status: Approved",
     "Decided: 14 Dec 2026, 09:00 ET, Marguerite Ashdown",
     "Decided on: 14 Dec 2026, 09:00 ET, Marguerite Ashdown",
     "REF-1027 in the queue after approval: false",
     "Status for the Intake Coordinator: Approved"
    ],
-   "differences": [
-    "Status: observed Pending approval, required Approved"
-   ],
+   "differences": [],
    "stopped": "",
    "evidence": [
     {
@@ -985,8 +990,8 @@
      "caption": "Approved referral with approver and time"
     }
    ],
-   "startedAt": "2026-12-29T00:10:57.555Z",
-   "durationMs": 7623
+   "startedAt": "2026-12-29T00:30:53.111Z",
+   "durationMs": 5099
   },
   {
    "id": "ADM-02",
@@ -1009,8 +1014,8 @@
      "caption": "REF-1027 as Intake Coordinator: no decision controls"
     }
    ],
-   "startedAt": "2026-12-29T00:11:53.159Z",
-   "durationMs": 6751
+   "startedAt": "2026-12-29T00:30:58.259Z",
+   "durationMs": 2776
   },
   {
    "id": "ADM-03",
@@ -1033,8 +1038,8 @@
      "caption": "Second decision is refused"
     }
    ],
-   "startedAt": "2026-12-29T00:12:00.146Z",
-   "durationMs": 5377
+   "startedAt": "2026-12-29T00:31:01.118Z",
+   "durationMs": 3612
   },
   {
    "id": "ADM-04",
@@ -1056,15 +1061,15 @@
      "caption": "Rejection without a reason is refused"
     }
    ],
-   "startedAt": "2026-12-29T00:12:15.949Z",
-   "durationMs": 5621
+   "startedAt": "2026-12-29T00:31:13.063Z",
+   "durationMs": 3329
   },
   {
    "id": "ADM-05",
    "run": "R6-final",
    "build": "1.0.1",
    "browser": "chromium 161.0.8219.4",
-   "status": "Failed",
+   "status": "Passed",
    "method": "Automated browser execution with server requests",
    "actual": [
     "Approve and Reject controls: [0, 0]",
@@ -1074,11 +1079,9 @@
     "Decision by Tobias Wexcombe: Approved",
     "Tobias after editing REF-1027: Approve offered: 0",
     "Tobias, direct approval: own_referral",
-    "Approval by Marguerite Ashdown: Pending approval"
+    "Approval by Marguerite Ashdown: Approved"
    ],
-   "differences": [
-    "Approval by Marguerite Ashdown: observed Pending approval, required Approved"
-   ],
+   "differences": [],
    "stopped": "",
    "evidence": [
     {
@@ -1086,8 +1089,8 @@
      "caption": "Own referral: decision not offered"
     }
    ],
-   "startedAt": "2026-12-29T00:12:21.767Z",
-   "durationMs": 8190
+   "startedAt": "2026-12-29T00:31:16.447Z",
+   "durationMs": 5058
   },
   {
    "id": "ADM-06",
@@ -1104,8 +1107,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:12:41.391Z",
-   "durationMs": 2713
+   "startedAt": "2026-12-29T00:31:21.572Z",
+   "durationMs": 2765
   },
   {
    "id": "ADM-07",
@@ -1132,8 +1135,8 @@
      "caption": "Resubmitted referral with preserved history"
     }
    ],
-   "startedAt": "2026-12-29T00:12:44.152Z",
-   "durationMs": 4224
+   "startedAt": "2026-12-29T00:31:24.368Z",
+   "durationMs": 5847
   },
   {
    "id": "ADM-08",
@@ -1151,8 +1154,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:12:48.446Z",
-   "durationMs": 4718
+   "startedAt": "2026-12-29T00:31:30.257Z",
+   "durationMs": 6527
   },
   {
    "id": "ADM-09",
@@ -1181,8 +1184,8 @@
      "caption": "Admission refused without a verified policy"
     }
    ],
-   "startedAt": "2026-12-29T00:12:53.217Z",
-   "durationMs": 13520
+   "startedAt": "2026-12-29T00:31:36.920Z",
+   "durationMs": 14292
   },
   {
    "id": "ADM-10",
@@ -1200,15 +1203,15 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:13:06.897Z",
-   "durationMs": 2564
+   "startedAt": "2026-12-29T00:31:51.252Z",
+   "durationMs": 1957
   },
   {
    "id": "ADM-11",
    "run": "R6-final",
    "build": "1.0.1",
    "browser": "chromium 161.0.8219.4",
-   "status": "Failed",
+   "status": "Passed",
    "method": "Automated browser execution",
    "actual": [
     "Without a reason: Reason is required.",
@@ -1216,15 +1219,13 @@
     "Wynterset in the week view: false",
     "REF-1019 in the same slot: booked",
     "REF-1020 (approved): Withdrawn",
-    "REF-1024 (rejected): Rejected"
+    "REF-1024 (rejected): Withdrawn"
    ],
-   "differences": [
-    "REF-1024 (rejected): observed Rejected, required Withdrawn"
-   ],
+   "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:13:09.545Z",
-   "durationMs": 6007
+   "startedAt": "2026-12-29T00:31:53.227Z",
+   "durationMs": 6086
   },
   {
    "id": "ADM-12",
@@ -1258,8 +1259,8 @@
      "caption": "Actions offered for a rejected referral"
     }
    ],
-   "startedAt": "2026-12-29T00:13:43.763Z",
-   "durationMs": 68609
+   "startedAt": "2026-12-29T00:32:05.344Z",
+   "durationMs": 5517
   },
   {
    "id": "ADM-13",
@@ -1285,28 +1286,26 @@
      "caption": "Approval of a referral that changed in the meantime"
     }
    ],
-   "startedAt": "2026-12-29T00:12:05.644Z",
-   "durationMs": 10100
+   "startedAt": "2026-12-29T00:31:04.796Z",
+   "durationMs": 8155
   },
   {
    "id": "ADM-14",
    "run": "R6-final",
    "build": "1.0.1",
    "browser": "chromium 161.0.8219.4",
-   "status": "Failed",
+   "status": "Passed",
    "method": "Automated browser execution with server requests",
    "actual": [
     "Admission before the change: No verified insurance policy that is valid today. Ask Billing to verify a policy, or change the funding to self-pay.",
     "Without a reason: Reason is required.",
-    "Funding: Insurance\nChange funding",
+    "Funding: Self-pay\nChange funding",
     "History: 14 Dec 2026, 09:00 ET Funding changed REF-1013, by Marguerite Ashdown Funding: Insurance → Self-pay “Patient pays privately until cover is confirmed.”",
     "Admission after the change: Admitted",
     "Control for the Intake Coordinator: 0",
     "Direct requests: Intake Coordinator on REF-1019, manager on the pending REF-1027: [403, 409]"
    ],
-   "differences": [
-    "Funding: observed Insurance\nChange funding, required text containing Self-pay"
-   ],
+   "differences": [],
    "stopped": "",
    "evidence": [
     {
@@ -1314,8 +1313,8 @@
      "caption": "Funding changed after approval"
     }
    ],
-   "startedAt": "2026-12-29T00:13:25.919Z",
-   "durationMs": 6888
+   "startedAt": "2026-12-29T00:31:59.358Z",
+   "durationMs": 5946
   },
   {
    "id": "SCH-01",
@@ -1344,8 +1343,8 @@
      "caption": "Week view with the new appointment"
     }
    ],
-   "startedAt": "2026-12-29T00:14:52.457Z",
-   "durationMs": 5550
+   "startedAt": "2026-12-29T00:32:10.896Z",
+   "durationMs": 3054
   },
   {
    "id": "SCH-02",
@@ -1369,8 +1368,8 @@
      "caption": "Booking blocked before approval"
     }
    ],
-   "startedAt": "2026-12-29T00:14:58.435Z",
-   "durationMs": 3753
+   "startedAt": "2026-12-29T00:32:13.973Z",
+   "durationMs": 2002
   },
   {
    "id": "SCH-03",
@@ -1393,8 +1392,8 @@
      "caption": "Conflict message for the second user"
     }
    ],
-   "startedAt": "2026-12-29T00:15:02.280Z",
-   "durationMs": 13872
+   "startedAt": "2026-12-29T00:32:16.000Z",
+   "durationMs": 2823
   },
   {
    "id": "SCH-04",
@@ -1419,8 +1418,8 @@
      "caption": "History of a rescheduled and cancelled appointment"
     }
    ],
-   "startedAt": "2026-12-29T00:15:16.246Z",
-   "durationMs": 5586
+   "startedAt": "2026-12-29T00:32:18.912Z",
+   "durationMs": 4585
   },
   {
    "id": "SCH-05",
@@ -1448,8 +1447,8 @@
      "caption": "Appointment report for 16 December 2026"
     }
    ],
-   "startedAt": "2026-12-29T00:15:21.866Z",
-   "durationMs": 8463
+   "startedAt": "2026-12-29T00:32:23.533Z",
+   "durationMs": 5287
   },
   {
    "id": "SCH-06",
@@ -1474,8 +1473,8 @@
      "caption": "Booking at 11:30 in a room that is occupied from 11:00 to 13:00"
     }
    ],
-   "startedAt": "2026-12-29T00:08:59.051Z",
-   "durationMs": 8093
+   "startedAt": "2026-12-29T00:29:15.180Z",
+   "durationMs": 8760
   },
   {
    "id": "SCH-07",
@@ -1491,8 +1490,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:07.227Z",
-   "durationMs": 2602
+   "startedAt": "2026-12-29T00:29:23.975Z",
+   "durationMs": 3790
   },
   {
    "id": "SCH-08",
@@ -1510,8 +1509,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:09.875Z",
-   "durationMs": 13270
+   "startedAt": "2026-12-29T00:29:27.806Z",
+   "durationMs": 6441
   },
   {
    "id": "SCH-09",
@@ -1535,8 +1534,8 @@
      "caption": "Local time that does not exist"
     }
    ],
-   "startedAt": "2026-12-29T00:09:23.235Z",
-   "durationMs": 5491
+   "startedAt": "2026-12-29T00:29:34.330Z",
+   "durationMs": 6743
   },
   {
    "id": "SCH-10",
@@ -1552,8 +1551,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:52.536Z",
-   "durationMs": 5682
+   "startedAt": "2026-12-29T00:29:59.656Z",
+   "durationMs": 3473
   },
   {
    "id": "SCH-11",
@@ -1571,8 +1570,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:58.505Z",
-   "durationMs": 1921
+   "startedAt": "2026-12-29T00:30:03.180Z",
+   "durationMs": 1134
   },
   {
    "id": "SCH-12",
@@ -1591,8 +1590,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:00.461Z",
-   "durationMs": 3265
+   "startedAt": "2026-12-29T00:30:04.372Z",
+   "durationMs": 3648
   },
   {
    "id": "SCH-13",
@@ -1609,8 +1608,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:03.785Z",
-   "durationMs": 4454
+   "startedAt": "2026-12-29T00:30:08.053Z",
+   "durationMs": 3121
   },
   {
    "id": "SCH-14",
@@ -1627,8 +1626,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:08.296Z",
-   "durationMs": 6271
+   "startedAt": "2026-12-29T00:30:11.218Z",
+   "durationMs": 4673
   },
   {
    "id": "SCH-15",
@@ -1645,8 +1644,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:14.856Z",
-   "durationMs": 3253
+   "startedAt": "2026-12-29T00:30:15.940Z",
+   "durationMs": 2210
   },
   {
    "id": "SCH-16",
@@ -1668,8 +1667,8 @@
      "caption": "Booking hint for the day after a late appointment"
     }
    ],
-   "startedAt": "2026-12-29T00:10:18.252Z",
-   "durationMs": 5711
+   "startedAt": "2026-12-29T00:30:18.206Z",
+   "durationMs": 5197
   },
   {
    "id": "SCH-17",
@@ -1686,8 +1685,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:24.120Z",
-   "durationMs": 5502
+   "startedAt": "2026-12-29T00:30:23.435Z",
+   "durationMs": 3518
   },
   {
    "id": "SCH-18",
@@ -1709,8 +1708,8 @@
      "caption": "Appointments on the day of the clock change"
     }
    ],
-   "startedAt": "2026-12-29T00:09:47.574Z",
-   "durationMs": 4830
+   "startedAt": "2026-12-29T00:29:55.242Z",
+   "durationMs": 4363
   },
   {
    "id": "SCH-19",
@@ -1735,8 +1734,8 @@
      "caption": "Booking form opened from REF-1026"
     }
    ],
-   "startedAt": "2026-12-29T00:09:28.813Z",
-   "durationMs": 6733
+   "startedAt": "2026-12-29T00:29:41.107Z",
+   "durationMs": 7987
   },
   {
    "id": "SCH-20",
@@ -1756,8 +1755,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:35.743Z",
-   "durationMs": 11576
+   "startedAt": "2026-12-29T00:29:49.133Z",
+   "durationMs": 6048
   },
   {
    "id": "INS-01",
@@ -1779,8 +1778,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:11:25.472Z",
-   "durationMs": 146315
+   "startedAt": "2026-12-29T00:31:02.288Z",
+   "durationMs": 10392
   },
   {
    "id": "INS-02",
@@ -1803,8 +1802,8 @@
      "caption": "Policy set to Verified by the Billing User"
     }
    ],
-   "startedAt": "2026-12-29T00:13:51.997Z",
-   "durationMs": 4391
+   "startedAt": "2026-12-29T00:31:12.738Z",
+   "durationMs": 2579
   },
   {
    "id": "INS-03",
@@ -1827,8 +1826,8 @@
      "caption": "Referral status report, 3 to 5 December 2026"
     }
    ],
-   "startedAt": "2026-12-29T00:15:02.527Z",
-   "durationMs": 12139
+   "startedAt": "2026-12-29T00:31:43.539Z",
+   "durationMs": 1358
   },
   {
    "id": "INS-04",
@@ -1845,8 +1844,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:13:56.445Z",
-   "durationMs": 5558
+   "startedAt": "2026-12-29T00:31:15.348Z",
+   "durationMs": 2009
   },
   {
    "id": "INS-05",
@@ -1875,8 +1874,8 @@
      "caption": "Policies of WF-10002 afterwards"
     }
    ],
-   "startedAt": "2026-12-29T00:14:02.161Z",
-   "durationMs": 11175
+   "startedAt": "2026-12-29T00:31:17.382Z",
+   "durationMs": 7254
   },
   {
    "id": "INS-06",
@@ -1893,8 +1892,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:14:13.438Z",
-   "durationMs": 15027
+   "startedAt": "2026-12-29T00:31:24.664Z",
+   "durationMs": 2999
   },
   {
    "id": "INS-07",
@@ -1915,8 +1914,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:14:29.026Z",
-   "durationMs": 5882
+   "startedAt": "2026-12-29T00:31:27.764Z",
+   "durationMs": 4002
   },
   {
    "id": "INS-08",
@@ -1934,8 +1933,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:14:34.953Z",
-   "durationMs": 5849
+   "startedAt": "2026-12-29T00:31:31.817Z",
+   "durationMs": 5943
   },
   {
    "id": "INS-09",
@@ -1953,32 +1952,28 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:14:40.910Z",
-   "durationMs": 2560
+   "startedAt": "2026-12-29T00:31:37.872Z",
+   "durationMs": 2273
   },
   {
    "id": "INS-10",
    "run": "R6-final",
    "build": "1.0.1",
    "browser": "chromium 161.0.8219.4",
-   "status": "Failed",
+   "status": "Passed",
    "method": "Automated browser execution",
    "actual": [
     "Status values with filter Pending: [Pending]",
-    "Payers with both filters: [false, true]",
-    "With search: 8",
-    "After clearing: 8",
-    "Totals: 22 policies, 8 pending, 8 pending with this payer"
+    "Payers with both filters: [true]",
+    "With search: 1",
+    "After clearing: 22",
+    "Totals: 22 policies, 8 pending, 3 pending with this payer"
    ],
-   "differences": [
-    "Payers with both filters: observed [false, true], required [true]",
-    "With search: observed 8, required 1",
-    "After clearing: observed 8, required 22"
-   ],
+   "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:14:43.624Z",
-   "durationMs": 3162
+   "startedAt": "2026-12-29T00:31:40.222Z",
+   "durationMs": 3297
   },
   {
    "id": "INS-11",
@@ -1996,8 +1991,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:11:21.936Z",
-   "durationMs": 3470
+   "startedAt": "2026-12-29T00:30:59.288Z",
+   "durationMs": 2967
   },
   {
    "id": "CON-01",
@@ -2031,8 +2026,8 @@
      "caption": "Restricted record at its direct address"
     }
    ],
-   "startedAt": "2026-12-29T00:12:23.208Z",
-   "durationMs": 17206
+   "startedAt": "2026-12-29T00:31:40.370Z",
+   "durationMs": 11142
   },
   {
    "id": "CON-02",
@@ -2058,8 +2053,8 @@
      "caption": "Saved report after the withdrawal"
     }
    ],
-   "startedAt": "2026-12-29T00:12:40.558Z",
-   "durationMs": 4365
+   "startedAt": "2026-12-29T00:31:51.566Z",
+   "durationMs": 4582
   },
   {
    "id": "CON-03",
@@ -2074,8 +2069,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:12:45.029Z",
-   "durationMs": 2552
+   "startedAt": "2026-12-29T00:31:56.210Z",
+   "durationMs": 3108
   },
   {
    "id": "CON-04",
@@ -2097,8 +2092,8 @@
      "caption": "Consent on its last valid day"
     }
    ],
-   "startedAt": "2026-12-29T00:12:47.631Z",
-   "durationMs": 2771
+   "startedAt": "2026-12-29T00:31:59.408Z",
+   "durationMs": 3492
   },
   {
    "id": "CON-05",
@@ -2123,8 +2118,8 @@
      "caption": "Consent form validation"
     }
    ],
-   "startedAt": "2026-12-29T00:12:50.479Z",
-   "durationMs": 4982
+   "startedAt": "2026-12-29T00:32:02.932Z",
+   "durationMs": 4805
   },
   {
    "id": "CON-06",
@@ -2142,8 +2137,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:12:55.554Z",
-   "durationMs": 3953
+   "startedAt": "2026-12-29T00:32:07.762Z",
+   "durationMs": 2346
   },
   {
    "id": "CON-07",
@@ -2168,8 +2163,8 @@
      "caption": "Record marked as restricted"
     }
    ],
-   "startedAt": "2026-12-29T00:12:59.662Z",
-   "durationMs": 6258
+   "startedAt": "2026-12-29T00:32:10.141Z",
+   "durationMs": 4183
   },
   {
    "id": "CON-08",
@@ -2189,8 +2184,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:13:06.247Z",
-   "durationMs": 1857
+   "startedAt": "2026-12-29T00:32:14.399Z",
+   "durationMs": 1701
   },
   {
    "id": "CON-09",
@@ -2208,8 +2203,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:13:08.266Z",
-   "durationMs": 6604
+   "startedAt": "2026-12-29T00:32:16.132Z",
+   "durationMs": 5411
   },
   {
    "id": "RB-01",
@@ -2240,8 +2235,8 @@
      "caption": "Billing User opens the schedule address"
     }
    ],
-   "startedAt": "2026-12-29T00:10:41.046Z",
-   "durationMs": 39277
+   "startedAt": "2026-12-29T00:30:22.037Z",
+   "durationMs": 40184
   },
   {
    "id": "RB-02",
@@ -2267,8 +2262,8 @@
      "caption": "Insurance details as Billing User"
     }
    ],
-   "startedAt": "2026-12-29T00:11:20.900Z",
-   "durationMs": 2326
+   "startedAt": "2026-12-29T00:31:02.325Z",
+   "durationMs": 1463
   },
   {
    "id": "RB-03",
@@ -2301,8 +2296,8 @@
      "caption": "Referral report as Billing User"
     }
    ],
-   "startedAt": "2026-12-29T00:11:23.352Z",
-   "durationMs": 4823
+   "startedAt": "2026-12-29T00:31:03.850Z",
+   "durationMs": 5229
   },
   {
    "id": "RB-04",
@@ -2321,8 +2316,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:11:28.275Z",
-   "durationMs": 3686
+   "startedAt": "2026-12-29T00:31:09.140Z",
+   "durationMs": 2267
   },
   {
    "id": "RB-05",
@@ -2345,8 +2340,8 @@
      "caption": "Open page after the role change"
     }
    ],
-   "startedAt": "2026-12-29T00:11:32.088Z",
-   "durationMs": 5574
+   "startedAt": "2026-12-29T00:31:11.479Z",
+   "durationMs": 4893
   },
   {
    "id": "RB-06",
@@ -2363,8 +2358,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:11:38.115Z",
-   "durationMs": 8014
+   "startedAt": "2026-12-29T00:31:16.431Z",
+   "durationMs": 4319
   },
   {
    "id": "RB-07",
@@ -2390,8 +2385,8 @@
      "caption": "REF-1024 as Records Viewer"
     }
    ],
-   "startedAt": "2026-12-29T00:11:46.320Z",
-   "durationMs": 5885
+   "startedAt": "2026-12-29T00:31:20.803Z",
+   "durationMs": 3847
   },
   {
    "id": "RB-08",
@@ -2414,8 +2409,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:12:00.169Z",
-   "durationMs": 3706
+   "startedAt": "2026-12-29T00:31:28.900Z",
+   "durationMs": 3647
   },
   {
    "id": "RB-09",
@@ -2432,8 +2427,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:12:04.004Z",
-   "durationMs": 18882
+   "startedAt": "2026-12-29T00:31:32.572Z",
+   "durationMs": 7682
   },
   {
    "id": "RB-10",
@@ -2455,8 +2450,8 @@
      "caption": "Cancelled appointment as Records Viewer"
     }
    ],
-   "startedAt": "2026-12-29T00:11:52.349Z",
-   "durationMs": 7632
+   "startedAt": "2026-12-29T00:31:24.699Z",
+   "durationMs": 4140
   },
   {
    "id": "RB-11",
@@ -2480,8 +2475,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:13:15.336Z",
-   "durationMs": 9040
+   "startedAt": "2026-12-29T00:32:21.580Z",
+   "durationMs": 7298
   },
   {
    "id": "REP-01",
@@ -2498,8 +2493,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:15:14.865Z",
-   "durationMs": 4897
+   "startedAt": "2026-12-29T00:31:44.942Z",
+   "durationMs": 3477
   },
   {
    "id": "REP-02",
@@ -2517,8 +2512,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:15:19.903Z",
-   "durationMs": 8724
+   "startedAt": "2026-12-29T00:31:48.445Z",
+   "durationMs": 1743
   },
   {
    "id": "REP-03",
@@ -2537,8 +2532,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:15:28.761Z",
-   "durationMs": 8264
+   "startedAt": "2026-12-29T00:31:50.210Z",
+   "durationMs": 3085
   },
   {
    "id": "REP-04",
@@ -2555,8 +2550,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:15:37.177Z",
-   "durationMs": 961
+   "startedAt": "2026-12-29T00:31:53.358Z",
+   "durationMs": 410
   },
   {
    "id": "REP-05",
@@ -2574,8 +2569,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:15:38.195Z",
-   "durationMs": 3071
+   "startedAt": "2026-12-29T00:31:53.809Z",
+   "durationMs": 3689
   },
   {
    "id": "REP-06",
@@ -2599,8 +2594,8 @@
      "caption": "Print layout of the referral report"
     }
    ],
-   "startedAt": "2026-12-29T00:15:41.338Z",
-   "durationMs": 4805
+   "startedAt": "2026-12-29T00:31:57.550Z",
+   "durationMs": 4915
   },
   {
    "id": "REP-07",
@@ -2620,8 +2615,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:15:46.249Z",
-   "durationMs": 7719
+   "startedAt": "2026-12-29T00:32:02.493Z",
+   "durationMs": 5950
   },
   {
    "id": "REP-08",
@@ -2643,8 +2638,8 @@
      "caption": "Message for a reversed date range"
     }
    ],
-   "startedAt": "2026-12-29T00:08:59.034Z",
-   "durationMs": 2196
+   "startedAt": "2026-12-29T00:29:15.115Z",
+   "durationMs": 2091
   },
   {
    "id": "REP-09",
@@ -2662,8 +2657,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:01.297Z",
-   "durationMs": 2295
+   "startedAt": "2026-12-29T00:29:17.239Z",
+   "durationMs": 1448
   },
   {
    "id": "REP-10",
@@ -2686,8 +2681,8 @@
      "caption": "Report after typing a date"
     }
    ],
-   "startedAt": "2026-12-29T00:15:54.205Z",
-   "durationMs": 8687
+   "startedAt": "2026-12-29T00:32:08.480Z",
+   "durationMs": 9864
   },
   {
    "id": "REP-11",
@@ -2710,8 +2705,8 @@
      "caption": "Export after a timeout leads to the login dialog"
     }
    ],
-   "startedAt": "2026-12-29T00:16:02.974Z",
-   "durationMs": 12884
+   "startedAt": "2026-12-29T00:32:18.418Z",
+   "durationMs": 9052
   },
   {
    "id": "AUD-01",
@@ -2734,8 +2729,8 @@
      "caption": "Audit log after the actions"
     }
    ],
-   "startedAt": "2026-12-29T00:09:49.227Z",
-   "durationMs": 7157
+   "startedAt": "2026-12-29T00:29:58.510Z",
+   "durationMs": 6289
   },
   {
    "id": "AUD-02",
@@ -2752,8 +2747,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:56.543Z",
-   "durationMs": 2207
+   "startedAt": "2026-12-29T00:30:04.887Z",
+   "durationMs": 1657
   },
   {
    "id": "AUD-03",
@@ -2772,8 +2767,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:58.801Z",
-   "durationMs": 9603
+   "startedAt": "2026-12-29T00:30:06.589Z",
+   "durationMs": 6635
   },
   {
    "id": "AUD-04",
@@ -2790,8 +2785,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:08.686Z",
-   "durationMs": 2153
+   "startedAt": "2026-12-29T00:30:13.359Z",
+   "durationMs": 1072
   },
   {
    "id": "USR-01",
@@ -2809,8 +2804,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:39.034Z",
-   "durationMs": 1835
+   "startedAt": "2026-12-29T00:30:21.080Z",
+   "durationMs": 871
   },
   {
    "id": "USR-02",
@@ -2828,8 +2823,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:11.034Z",
-   "durationMs": 9170
+   "startedAt": "2026-12-29T00:30:14.473Z",
+   "durationMs": 4939
   },
   {
    "id": "UX-01",
@@ -2857,8 +2852,8 @@
      "caption": "Dashboard at 390 pixels"
     }
    ],
-   "startedAt": "2026-12-29T00:10:21.370Z",
-   "durationMs": 36242
+   "startedAt": "2026-12-29T00:30:19.910Z",
+   "durationMs": 28762
   },
   {
    "id": "UX-02",
@@ -2880,8 +2875,8 @@
      "caption": "Referral at 320 pixels"
     }
    ],
-   "startedAt": "2026-12-29T00:10:57.742Z",
-   "durationMs": 8744
+   "startedAt": "2026-12-29T00:30:48.706Z",
+   "durationMs": 5672
   },
   {
    "id": "UX-03",
@@ -2906,8 +2901,8 @@
      "caption": "Visible focus on Save referral"
     }
    ],
-   "startedAt": "2026-12-29T00:11:06.618Z",
-   "durationMs": 7467
+   "startedAt": "2026-12-29T00:30:54.430Z",
+   "durationMs": 3935
   },
   {
    "id": "UX-04",
@@ -2925,8 +2920,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:11:14.307Z",
-   "durationMs": 5022
+   "startedAt": "2026-12-29T00:30:58.432Z",
+   "durationMs": 1807
   },
   {
    "id": "UX-05",
@@ -2943,8 +2938,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:12:18.182Z",
-   "durationMs": 48705
+   "startedAt": "2026-12-29T00:31:44.944Z",
+   "durationMs": 27583
   },
   {
    "id": "UX-06",
@@ -2961,8 +2956,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:13:07.183Z",
-   "durationMs": 2135
+   "startedAt": "2026-12-29T00:32:12.572Z",
+   "durationMs": 1329
   },
   {
    "id": "UX-07",
@@ -2981,8 +2976,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:13:09.464Z",
-   "durationMs": 11179
+   "startedAt": "2026-12-29T00:32:13.925Z",
+   "durationMs": 5664
   },
   {
    "id": "UX-08",
@@ -3004,8 +2999,8 @@
      "caption": "Save while the server cannot be reached"
     }
    ],
-   "startedAt": "2026-12-29T00:15:49.913Z",
-   "durationMs": 4952
+   "startedAt": "2026-12-29T00:35:40.427Z",
+   "durationMs": 4493
   },
   {
    "id": "UX-09",
@@ -3022,8 +3017,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:15:55.030Z",
-   "durationMs": 4691
+   "startedAt": "2026-12-29T00:35:45.047Z",
+   "durationMs": 7576
   },
   {
    "id": "UX-10",
@@ -3047,8 +3042,8 @@
      "caption": "Warning about unsaved changes"
     }
    ],
-   "startedAt": "2026-12-29T00:15:59.807Z",
-   "durationMs": 2480
+   "startedAt": "2026-12-29T00:35:52.667Z",
+   "durationMs": 5023
   },
   {
    "id": "UX-11",
@@ -3066,8 +3061,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:16:02.364Z",
-   "durationMs": 4511
+   "startedAt": "2026-12-29T00:35:57.728Z",
+   "durationMs": 6603
   },
   {
    "id": "UX-13",
@@ -3086,8 +3081,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:11:19.578Z",
-   "durationMs": 3635
+   "startedAt": "2026-12-29T00:31:00.401Z",
+   "durationMs": 2486
   },
   {
    "id": "UX-14",
@@ -3108,8 +3103,8 @@
      "caption": "Long name at 390 pixels"
     }
    ],
-   "startedAt": "2026-12-29T00:11:23.276Z",
-   "durationMs": 4140
+   "startedAt": "2026-12-29T00:31:02.938Z",
+   "durationMs": 3048
   },
   {
    "id": "UX-15",
@@ -3132,8 +3127,8 @@
      "caption": "Typed address is kept after timeout and conflict"
     }
    ],
-   "startedAt": "2026-12-29T00:11:27.461Z",
-   "durationMs": 14013
+   "startedAt": "2026-12-29T00:31:06.148Z",
+   "durationMs": 12317
   },
   {
    "id": "UX-16",
@@ -3159,8 +3154,8 @@
      "caption": "Question before logging out with unsaved work"
     }
    ],
-   "startedAt": "2026-12-29T00:11:41.597Z",
-   "durationMs": 15407
+   "startedAt": "2026-12-29T00:31:18.645Z",
+   "durationMs": 11159
   },
   {
    "id": "UX-17",
@@ -3177,8 +3172,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:11:57.608Z",
-   "durationMs": 20130
+   "startedAt": "2026-12-29T00:31:29.929Z",
+   "durationMs": 14963
   },
   {
    "id": "CMP-01",
@@ -3205,8 +3200,8 @@
      "caption": "Schedule in Chrome"
     }
    ],
-   "startedAt": "2026-12-29T00:16:39.092Z",
-   "durationMs": 7975
+   "startedAt": "2026-12-29T00:37:07.160Z",
+   "durationMs": 10056
   },
   {
    "id": "CMP-02",
@@ -3233,8 +3228,8 @@
      "caption": "Schedule in Edge"
     }
    ],
-   "startedAt": "2026-12-29T00:17:03.375Z",
-   "durationMs": 10743
+   "startedAt": "2026-12-29T00:37:22.961Z",
+   "durationMs": 10470
   },
   {
    "id": "CMP-03",
@@ -3248,7 +3243,7 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:08:50.880Z",
+   "startedAt": "2026-12-29T00:29:12.295Z",
    "durationMs": 0
   },
   {
@@ -3276,8 +3271,8 @@
      "caption": "Schedule in WebKit"
     }
    ],
-   "startedAt": "2026-12-29T00:17:28.701Z",
-   "durationMs": 11161
+   "startedAt": "2026-12-29T00:37:45.448Z",
+   "durationMs": 13141
   },
   {
    "id": "SMK-01",
@@ -3298,8 +3293,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:16:06.930Z",
-   "durationMs": 18694
+   "startedAt": "2026-12-29T00:36:04.594Z",
+   "durationMs": 44366
   },
   {
    "id": "SMK-02",
@@ -3323,8 +3318,8 @@
      "caption": "Banner of the controlled faulty build"
     }
    ],
-   "startedAt": "2026-12-29T00:16:25.762Z",
-   "durationMs": 7302
+   "startedAt": "2026-12-29T00:36:49.109Z",
+   "durationMs": 10367
   },
   {
    "id": "E2E-01",
@@ -3349,8 +3344,8 @@
      "caption": "Complete history from creation to discharge"
     }
    ],
-   "startedAt": "2026-12-29T00:11:01.786Z",
-   "durationMs": 19665
+   "startedAt": "2026-12-29T00:30:46.969Z",
+   "durationMs": 12211
   },
   {
    "id": "E2E-02",
@@ -3367,8 +3362,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:30.751Z",
-   "durationMs": 11895
+   "startedAt": "2026-12-29T00:29:46.827Z",
+   "durationMs": 8102
   },
   {
    "id": "REG-01",
@@ -3389,8 +3384,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:29.745Z",
-   "durationMs": 31852
+   "startedAt": "2026-12-29T00:30:26.992Z",
+   "durationMs": 19873
   },
   {
    "id": "REG-02",
@@ -3406,7 +3401,7 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:10:41.046Z",
+   "startedAt": "2026-12-29T00:30:22.037Z",
    "durationMs": 0
   },
   {
@@ -3424,8 +3419,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:42.768Z",
-   "durationMs": 2509
+   "startedAt": "2026-12-29T00:29:54.966Z",
+   "durationMs": 1112
   },
   {
    "id": "REG-04",
@@ -3443,8 +3438,8 @@
    "differences": [],
    "stopped": "",
    "evidence": [],
-   "startedAt": "2026-12-29T00:09:45.570Z",
-   "durationMs": 3373
+   "startedAt": "2026-12-29T00:29:56.191Z",
+   "durationMs": 2252
   }
  ]
 }

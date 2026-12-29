@@ -87,7 +87,8 @@ export class Person {
     return { status: res.status(), body, text };
   }
   async open(path: string) { usage.screens++; await this.page.goto(this.url + path); await this.page.locator('h1').first().waitFor(); await this.page.waitForTimeout(40); await this.page.locator('.skeleton').first().waitFor({ state: 'detached' }).catch(() => {}); await this.page.locator('h1').first().waitFor(); }
-  h1 = async () => (await this.page.locator('h1').first().innerText()).trim();
+  /** Heading of the page, read until it no longer changes. */
+  h1 = async () => { const read = async () => (await this.page.locator('h1').first().innerText()).trim(); let last = await read(); for (let same = 0, n = 0; same < 2 && n < 40; n++) { await this.page.waitForTimeout(100); const now = await read(); same = now === last ? same + 1 : 0; last = now; } return last; };
   status = async () => (await this.page.locator('.status-line .badge').innerText()).trim();
   text = async () => await this.page.locator('#content').innerText();
   toast = async () => { const t = this.page.locator('.toast div'); await t.waitFor(); return (await t.innerText()).trim(); };

@@ -47,5 +47,6 @@ The reviewer also checked that no controlled fault can become active in the norm
 | The check of forbidden status changes (ADM-12) could not tell a wrong status from an outdated page. It was noticed because a controlled fault was detected on screen but not in the direct request | The script sends the current version and accepts only a refusal because of the status |
 | UX-03 reported a missing focus mark on date fields. A picture showed that the browser draws its own mark there | False alarm. The check was corrected, no defect was entered |
 | UX-11 failed on the candidate, because the script looked for the loading state too early | Script corrected. The failure stays in the record of run R4 |
+| The first attempt of the final run had six failures, a later one had one (PAT-01). In all seven the script read the page before the refreshed content had arrived, while other programs used the computer fully | The scripts now wait for outstanding answers and a stable heading. The whole run was repeated, PAT-01 once more. Its first attempt is kept in the record |
 | Typing a date by hand cleared the field, although scripted cases passed | WF-013 and a case that types key by key |
 
