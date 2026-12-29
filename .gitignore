@@ -19,3 +19,4 @@ playwright-report/
 /.qa-tmp/
 # Local notes
 private*/
+/ci-results/
